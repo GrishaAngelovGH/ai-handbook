@@ -26,13 +26,13 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
             <Link
               to="/story-mode"
-              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-[220px] cursor-pointer"
+              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
             >
               Story Mode
             </Link>
             <Link
               to="/glossary"
-              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-[220px] cursor-pointer"
+              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
             >
               Glossary
             </Link>

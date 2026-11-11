@@ -1,4 +1,4 @@
-export default function Card({ className, children }) {
+export default function Card({ className, progress, children }) {
   return (
     <div
       className={`
@@ -12,8 +12,18 @@ export default function Card({ className, children }) {
         ${className || ''}
       `.trim()}
     >
-      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-purple-500 via-blue-500 to-pink-500 opacity-60" />
-      <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+      <div className="absolute top-0 left-0 right-0 h-3 bg-gray-100 dark:bg-gray-800 opacity-60" />
+      <div
+        className="absolute top-0 left-0 h-3 bg-linear-to-r from-purple-600 via-blue-500 to-pink-600 opacity-90 transition-all duration-300 flex items-center justify-center"
+        style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
+      >
+        {progress > 0 && (
+          <span className="text-[10px] font-bold text-white px-1">
+            {Math.round(progress)}%
+          </span>
+        )}
+      </div>
+      <div className="pt-4 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
         {children}
       </div>
     </div>

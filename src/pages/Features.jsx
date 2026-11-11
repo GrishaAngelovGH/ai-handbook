@@ -22,12 +22,14 @@ export default function Features() {
   const isFirst = index === 0
   const isLast = index === topics.length - 1
 
+  const progress = ((index + 1) / topics.length) * 100
+
   useKeyboardNavigation(index, isFirst, isLast, topics.length, setIndex)
 
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center">
-        <Card className="max-w-3xl w-full">
+        <Card className="max-w-3xl w-full" progress={progress}>
           <MarkdownRenderer>{topic.content}</MarkdownRenderer>
         </Card>
 
