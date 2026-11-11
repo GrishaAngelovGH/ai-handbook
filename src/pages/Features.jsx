@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Card from '../components/Card.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 
@@ -15,14 +16,34 @@ const topics = Object.entries(topicModules)
   .sort((a, b) => a.id.localeCompare(b.id))
 
 export default function Features() {
-  const topic = topics[0] ?? { content: '' }
+  const [index, setIndex] = useState(0)
+  const topic = topics[index]
+  const isFirst = index === 0
+  const isLast = index === topics.length - 1
 
   return (
-    <section className="flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center">
         <Card className="max-w-3xl w-full">
           <MarkdownRenderer>{topic.content}</MarkdownRenderer>
         </Card>
+
+        <div className="mt-10 flex w-full justify-between items-center max-w-3xl">
+          <button
+            disabled={isFirst}
+            onClick={() => setIndex((i) => Math.max(i - 1, 0))}
+            className="px-8 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Previous
+          </button>
+          <button
+            disabled={isLast}
+            onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
+            className="px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          >
+            Next
+          </button>
+        </div>
       </main>
     </section>
   )
