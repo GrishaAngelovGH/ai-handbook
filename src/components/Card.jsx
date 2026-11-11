@@ -7,7 +7,7 @@ export default function Card({ className, children }) {
         rounded-3xl
         border border-gray-200/60 dark:border-gray-800/60
         bg-white dark:bg-gray-900
-        p-8
+        p-5
         shadow-md
         ${className || ''}
       `.trim()}
