@@ -1,15 +1,15 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
+import StoryMode from './pages/StoryMode.jsx'
+import Glossary from './pages/Glossary.jsx'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/story-mode" element={<StoryMode />} />
+        <Route path="/glossary" element={<Glossary />} />
       </Routes>
     </BrowserRouter>
   )
