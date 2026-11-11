@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation.jsx'
 import Card from '../components/Card.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 
@@ -20,6 +21,8 @@ export default function Features() {
   const topic = topics[index]
   const isFirst = index === 0
   const isLast = index === topics.length - 1
+
+  useKeyboardNavigation(index, isFirst, isLast, topics.length, setIndex)
 
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
