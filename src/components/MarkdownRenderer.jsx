@@ -47,6 +47,21 @@ const components = {
       {children}
     </a>
   ),
+  table: ({ children }) => (
+    <table className="w-full border-collapse border border-gray-200 dark:border-gray-700 mb-4">
+      {children}
+    </table>
+  ),
+  th: ({ children }) => (
+    <th className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-left text-gray-900 dark:text-white">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => (
+    <td className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-gray-600 dark:text-gray-300">
+      {children}
+    </td>
+  ),
 }
 
 export default function MarkdownRenderer({ children }) {
