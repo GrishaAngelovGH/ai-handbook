@@ -51,8 +51,6 @@ skills/
 
 The API endpoint skill might contain:
 
-markdown
-
 ```markdown
 # Create API Endpoint
 

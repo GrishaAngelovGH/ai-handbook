@@ -2,8 +2,6 @@
 
 For our task management application, we could start with:
 
-markdown
-
 ```markdown
 # Project Instructions
 

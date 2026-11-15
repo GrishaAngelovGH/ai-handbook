@@ -20,8 +20,6 @@ Instead, we can organize instructions by responsibility.
 
 For example:
 
-text
-
 ```text
 task-manager/
 │

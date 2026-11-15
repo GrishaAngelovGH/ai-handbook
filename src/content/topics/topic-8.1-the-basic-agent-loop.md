@@ -2,8 +2,6 @@
 
 An agentic development loop looks like this:
 
-text
-
 ```text
         OBJECTIVE
             |

@@ -12,8 +12,6 @@ We answer these questions.
 
 The agent then prepares a specification:
 
-markdown
-
 ```markdown
 # Feature: Create Project
 

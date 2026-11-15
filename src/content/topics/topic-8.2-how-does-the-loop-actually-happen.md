@@ -14,8 +14,6 @@ We ask:
 
 The process might look like this:
 
-text
-
 ```text
 USER
  |

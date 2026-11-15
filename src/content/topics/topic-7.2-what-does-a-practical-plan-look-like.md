@@ -2,8 +2,6 @@
 
 For our application, a proposed plan might look like this:
 
-text
-
 ```text
 Objective: Implement project management.
 

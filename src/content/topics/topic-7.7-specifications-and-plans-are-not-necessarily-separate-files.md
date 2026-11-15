@@ -4,8 +4,6 @@ For small projects, a short feature specification might be enough.
 
 For larger projects, we may want separate documents:
 
-text
-
 ```text
 docs/
 │

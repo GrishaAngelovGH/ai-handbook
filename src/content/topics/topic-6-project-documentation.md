@@ -22,7 +22,6 @@ We need documentation.
 
 A possible documentation structure:
 
-text
 
 ```text
 docs/
