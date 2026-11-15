@@ -14,7 +14,14 @@ const topics = Object.entries(topicModules)
     id: path.split('/').pop()?.replace(/\.md$/, '') || 'topic',
     content: content || '',
   }))
-  .sort((a, b) => a.id.localeCompare(b.id))
+  .sort((a, b) => {
+    const numA = parseFloat(a.id.replace(/^topic-/, ''))
+    const numB = parseFloat(b.id.replace(/^topic-/, ''))
+    if (!isNaN(numA) && !isNaN(numB) && numA !== numB) {
+      return numA - numB
+    }
+    return a.id.localeCompare(b.id)
+  })
 
 export default function Features() {
   const [index, setIndex] = useState(0)
