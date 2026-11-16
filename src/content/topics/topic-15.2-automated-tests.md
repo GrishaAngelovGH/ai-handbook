@@ -36,3 +36,9 @@ Refreshes the page
      v
 Task remains completed
 ```
+
+A passing test is only as meaningful as the test itself.
+
+If the agent writes both the code and its tests, the tests may simply confirm what the code already does, including its mistakes. That is why the acceptance criteria matter: they come from us, not from the implementation.
+
+When reviewing, ask whether the tests would actually fail if the feature were broken.
