@@ -6,6 +6,8 @@ That is generally not how modern agentic development environments work.
 
 The agent runtime usually manages the technical execution loop.
 
+Every action the agent takes in this loop, such as reading a file, editing code, or running tests, is done through a **tool**. We will look at tools properly in the next part. For now, think of a tool as something the agent can ask the runtime to do on its behalf.
+
 Let's look at an actual example.
 
 We ask:
