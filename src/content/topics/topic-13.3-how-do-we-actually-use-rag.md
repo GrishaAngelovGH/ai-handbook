@@ -38,8 +38,9 @@ For a larger application, we might build a dedicated retrieval pipeline.
 
 For example:
 
-
 ```text
+Preparing the knowledge (done ahead of time)
+
 Documentation
      |
      v
@@ -53,15 +54,22 @@ Embedding Model
      |
      v
 Vector Database
+
+Using it (each time the agent needs information)
+
+AI Agent asks a question
      |
      v
 Retrieval Service
      |
      v
-AI Agent
+Vector Database
      |
      v
-Relevant Context
+Relevant sections
+     |
+     v
+Returned to the AI Agent as context
 ```
 
 The agent can query this service whenever it needs additional knowledge.
