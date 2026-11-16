@@ -31,4 +31,10 @@ The skill provides reusable knowledge and procedure.
 
 The hook provides an automatically triggered action.
 
+There is an important difference in reliability.
+
+Instructions and skills are requests. The agent usually follows them, but it can forget, misread, or decide they don't apply. A hook is not a request. When the event happens, it runs.
+
+So when something must happen every time, such as formatting files or blocking edits to protected files, a hook is a safer choice than hoping the agent remembers.
+
 Hooks are environment-specific, and not every agent supports the same events or configuration options.
