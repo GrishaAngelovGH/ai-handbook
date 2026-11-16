@@ -35,3 +35,9 @@ However, compaction is not perfect memory.
 Some details may be lost or summarized incorrectly.
 
 This is another reason why important decisions should be recorded in project documentation, and why long tasks benefit from clear milestones and checkpoints.
+
+In practice, a few habits help:
+
+- **Start a fresh session for each new task.** Old debugging history in the window only distracts the agent from the new work.
+- **Don't rely on compaction to preserve decisions.** Write important decisions into project documentation as you go.
+- **Break long work into checkpoints.** Finish and commit one piece, then continue from a clean state.
