@@ -34,6 +34,12 @@ For example:
 
 The exact permission model depends on the system and its risk.
 
+Approval only works if the human actually looks.
+
+If the agent asks for permission for every small action, people quickly begin approving without reading. So it is better to let routine, low-risk actions run automatically and save human attention for the decisions that matter.
+
+The same applies to reviewing the agent's code. A change that looks plausible isn't necessarily correct, and the developer remains responsible for what gets merged.
+
 The important principle is:
 
 **An agent should have enough autonomy to be useful, but not unlimited authority.**
