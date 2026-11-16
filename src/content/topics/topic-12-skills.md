@@ -54,6 +54,11 @@ skills/
 The API endpoint skill might contain:
 
 ```markdown
+---
+name: create-api-endpoint
+description: Use when adding or changing an API endpoint, to follow our conventions for services, controllers, validation, and tests.
+---
+
 # Create API Endpoint
 
 ## Procedure
@@ -75,3 +80,11 @@ The API endpoint skill might contain:
 - Keep controllers thin.
 - Follow existing response conventions.
 ```
+
+### How does the agent know which skill to use?
+
+The short description at the top is what the agent sees first. The full instructions are loaded only when the agent decides the skill matches the current task.
+
+This is why skills are different from putting everything in the instruction file. Fifty skills don't fill the agent's context. Only their short descriptions are there until one is needed.
+
+It also means the description matters. A vague description means the agent won't recognize when to use the skill.
