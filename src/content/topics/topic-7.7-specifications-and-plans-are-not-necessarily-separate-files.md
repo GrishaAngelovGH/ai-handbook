@@ -2,7 +2,9 @@
 
 For small projects, a short feature specification might be enough.
 
-For larger projects, we may want separate documents:
+For larger projects, we may want separate documents.
+
+Earlier, our requirements lived in a single `requirements.md`. As the project grows, that file can be split into one document per feature:
 
 ```text
 docs/
@@ -13,9 +15,9 @@ docs/
 │   └── tasks.md
 │
 └── plans/
-    ├── authentication-implementation.md
-    ├── projects-implementation.md
-    └── tasks-implementation.md
+    ├── authentication.md
+    ├── projects.md
+    └── tasks.md
 ```
 
 The specification describes what should happen.
