@@ -222,6 +222,10 @@ Check:
 
 Use human approval for important decisions.
 
+Keep each feature on its own branch, and commit in small steps. If the agent takes a wrong turn, we can go back to the last good point without losing everything.
+
+Before changes are merged, automated checks such as tests, linting, and type checking should run on their own, without relying on anyone to remember them. The agent's work and the human's review are both safer with that automatic gate in place.
+
 ### Step 14: Deliver and maintain
 
 After implementation:
