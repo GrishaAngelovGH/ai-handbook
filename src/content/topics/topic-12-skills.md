@@ -1,3 +1,5 @@
+# Part 5 — Organizing Knowledge and Reusable Expertise
+
 ## 12. Skills: Teaching the Agent How to Perform a Particular Type of Work
 
 Our project is growing.
