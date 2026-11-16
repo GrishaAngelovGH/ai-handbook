@@ -70,3 +70,13 @@ For example:
 This becomes valuable when an agent joins the project weeks or months later.
 
 It can understand not only what we built, but why we built it that way.
+
+### Does the agent read the docs folder automatically?
+
+Not necessarily.
+
+Creating a `docs/` folder doesn't mean the agent knows it is there, or reads everything in it. In most environments, the agent only sees what is loaded for it or what it decides to open.
+
+So we need to tell it. In our instruction file we add a short note, for example: the requirements are in `docs/requirements.md`, the architecture is in `docs/architecture.md`, and the reasons behind key decisions are in `docs/decisions/`.
+
+Now, when the agent starts a new feature, it knows where to look.
