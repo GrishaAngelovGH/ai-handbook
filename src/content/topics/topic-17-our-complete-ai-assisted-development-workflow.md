@@ -10,6 +10,13 @@ Imagine we are starting a new application today.
 
 We will follow a sequence that can be reused for many different software projects.
 
+Not every step happens in order, or only once. It helps to think of the steps in four groups:
+
+- **Steps 1 to 5: Setup.** We do these once, at the start of the project.
+- **Steps 6 to 8 and 13: The feature cycle.** We repeat these for every feature: plan, implement, verify, review.
+- **Steps 9 to 12: Capabilities.** Tools, skills, retrieval, and subagents are added when the project needs them, not all at once. Basic tools such as the terminal and Git are needed from the start.
+- **Step 14: Delivery and maintenance.** We return to this regularly as the project lives on.
+
 ### Step 1: Define the product
 
 Before writing code, describe the application.
