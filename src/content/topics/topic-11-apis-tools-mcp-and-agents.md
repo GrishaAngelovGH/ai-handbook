@@ -44,13 +44,13 @@ A typical interaction might look like this:
            MCP SERVER
                |
                v
-           APPLICATION
-               |
-               v
               API
                |
                v
-           DATABASE
+           APPLICATION
+               |
+               v
+            DATABASE
 ```
 
 MCP is optional.
