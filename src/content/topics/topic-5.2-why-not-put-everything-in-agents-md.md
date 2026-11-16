@@ -16,6 +16,10 @@ We now have:
 
 If we put every instruction into one enormous file, the document becomes difficult to maintain.
 
+There is a second, more important problem. Instructions like these are typically loaded into the agent's context at the start of its work. An enormous file takes up space the agent needs for the actual task, and the rules that matter most get lost among the ones that rarely apply.
+
+Remember the desk from the context window: the more we pile on it, the harder it is to find what we need.
+
 Instead, we can organize instructions by responsibility.
 
 For example:
