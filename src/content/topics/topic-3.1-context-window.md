@@ -4,6 +4,14 @@ An AI model has a limited amount of information it can consider in one interacti
 
 This capacity is called the **context window**.
 
+The window is measured in **tokens**: small pieces of text, roughly a short word or part of a word. Everything the model sees counts toward the limit, including:
+
+- Your messages and the agent's replies.
+- Project instructions such as AGENTS.md.
+- Every file the agent reads.
+- Every tool result, such as test output or command logs.
+- Tool and integration definitions.
+
 Think of it as the developer's working desk.
 
 You can put documentation, code, requirements, and notes on the desk. The developer can use the information while working.
