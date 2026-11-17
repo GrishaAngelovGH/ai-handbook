@@ -28,9 +28,6 @@ export default function Glossary() {
       <main className="max-w-7xl mx-auto px-6 py-8 md:py-16 flex flex-col">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
-          <span className="inline-block px-4 py-1.5 mb-6 text-xs font-medium tracking-widest uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-full border border-blue-100 dark:border-blue-800">
-            Glossary
-          </span>
           <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 dark:from-white via-gray-800 dark:via-gray-800 to-gray-600 dark:to-gray-400 mb-6 leading-tight">
             AI Agent Glossary
           </h1>
@@ -99,11 +96,10 @@ export default function Glossary() {
           <div className="mt-6 flex flex-wrap gap-2 justify-center">
             <button
               onClick={() => setCategory('all')}
-              className={`px-5 py-2 rounded-xl text-sm font-medium transition-all ${
-                category === 'all'
+              className={`px-5 py-2 rounded-xl text-sm font-medium transition-all ${category === 'all'
                   ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-sm'
                   : 'border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
-              }`}
+                }`}
             >
               All categories ({GLOSSARY_TERMS.length})
             </button>
@@ -113,11 +109,10 @@ export default function Glossary() {
                 <button
                   key={cat.id}
                   onClick={() => setCategory(cat.id)}
-                  className={`px-5 py-2 rounded-xl text-sm font-medium transition-all border ${
-                    category === cat.id
+                  className={`px-5 py-2 rounded-xl text-sm font-medium transition-all border ${category === cat.id
                       ? cat.selected
                       : `${cat.color} bg-white dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700`
-                  }`}
+                    }`}
                 >
                   {cat.label} ({count})
                 </button>
