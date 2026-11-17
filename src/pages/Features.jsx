@@ -97,6 +97,9 @@ export default function Features() {
               Topic {index + 1} of {topics.length}
             </span>
           </div>
+          <span className="text-xs font-bold text-gray-600 dark:text-gray-300">
+            {Math.round(progress)}%
+          </span>
           <button
             onClick={openTopicModal}
             className="px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
