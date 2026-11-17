@@ -329,7 +329,7 @@ You check it against the spec. It matches, so you approve. If it had proposed a 
 
 **3. The agent implements and verifies.** It writes the migration, endpoint and tests, runs `npm test` and `npm run check`, fixes a failing test on its own, and reports the commands pass.
 
-**4. You review the diff and run the app.** This is where your time goes. You read the changes, and you notice that two simultaneous "remove" requests could both pass the negative-stock check. You ask for the check and the insert to run in one database transaction, plus a test for it. The agent fixes it.
+**4. You review the diff and run the app.** This is where your time goes. You read the changes, and you notice that the negative-stock check and the insert are two separate steps, so stock could still go negative if anything changed between them. You ask for both to run in one database transaction, plus a test for it. The agent fixes it.
 
 **5. You commit and update the files.**
 
@@ -344,14 +344,14 @@ The agent ticks task 2.1 in PLAN.md and appends to the log:
 - Done: stock_movements migration, POST /products/:id/movements,
   stock derived as sum of movements
 - Decision: negative-stock check and insert run in one transaction,
-  after review found a race between two removals
+  after review found they were two separate steps
 - Known issue: none
 - Next: 2.2 product detail screen
 ```
 
 **6. You close the session** and start a fresh one for task 2.2, which begins by reading those files. Nothing about the previous conversation is needed.
 
-What this example shows about the process: each file did a specific job (the spec constrained the plan, AGENTS.md supplied the commands and the stock rule, PLAN.md defined "done," the log carried the handoff), and the most valuable catch, the race condition, came from you reading the diff, not from the agent.
+What this example shows about the process: each file did a specific job (the spec constrained the plan, AGENTS.md supplied the commands and the stock rule, PLAN.md defined "done," the log carried the handoff), and the most valuable catch, the gap between the check and the insert, came from you reading the diff, not from the agent.
 
 ## Reality checks and maintenance habits
 
