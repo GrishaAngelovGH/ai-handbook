@@ -4,7 +4,9 @@
 
 Agentic development is a loop of small, verified tasks driven by a few living markdown files, and your time goes mostly into deciding and reviewing, not typing code.
 
-The agent has no memory between sessions, so the files in the repo carry the project's memory: what we are building (SPEC.md), how the agent should behave (AGENTS.md), what to do next (PLAN.md) and what just happened (session-log.md). Each stage below produces one of them or builds on them.
+The agent has no memory between sessions, so the files in the repo carry the project's memory: what we are building (SPEC.md), how the agent should behave (AGENTS.md), what to do next (PLAN.md) and what just happened (SESSION-LOG.md). Each stage below produces one of them or builds on them.
+
+A note on file names. The names used here (SPEC.md, AGENTS.md, PLAN.md and SESSION-LOG.md) are conventions, not requirements. The agent reads whatever you point it to, so SPEC.md could just as well be docs/requirements.md. Other tools use their own names, such as spec.md, plan.md and tasks.md, or requirements.md, design.md and tasks.md. The only name tools look for on their own is the instruction file: AGENTS.md, or CLAUDE.md in Claude Code. What matters is the job each file does, which the quick reference at the end summarizes.
 
 The one-line flow:
 
@@ -50,12 +52,12 @@ What belongs in it:
 - Commands: how to run, test, lint and build
 - Code conventions and things the agent must not do
 - Commit message format and branching rules
-- Workflow rules, for example "run tests before declaring a task done" and "append to session-log.md after each feature"
+- Workflow rules, for example "run tests before declaring a task done" and "append to SESSION-LOG.md after each feature"
 
 How to produce it:
 
 1. Give the agent the SPEC.md and the chosen stack, and ask it to draft AGENTS.md.
-2. Edit the draft by hand, adding your own rules (commit style, session-log habit).
+2. Edit the draft by hand, adding your own rules (commit style, SESSION-LOG habit).
 3. Revisit it whenever the agent repeats a mistake, and trim it regularly. A bloated file gets ignored or contradicts itself.
 
 **Rules versus enforcement.** A rule in markdown is a suggestion; a linter, formatter, pre-commit hook, test or CI check is a guarantee. If tooling can enforce something (formatting, commit message lint, type checks), put it in tooling and mention only the command in AGENTS.md.
@@ -112,10 +114,10 @@ For each task:
 4. **Review the diff.** This is the real bottleneck and should not be skipped.
 5. **Run the app yourself** and check the behavior, not just the tests.
 6. **Commit small:** one task per commit or pull request, following the format in AGENTS.md.
-7. **Update the files:** tick the task in PLAN.md and append an entry to session-log.md.
+7. **Update the files:** tick the task in PLAN.md and append an entry to SESSION-LOG.md.
 8. **Start fresh** for the next task, by clearing the context or opening a new session.
 
-**Why session-log.md matters.** It is a handoff note so a fresh agent session can pick up where the last one stopped. Keep each entry to a few lines: what was done, decisions made, what is next, and known issues.
+**Why SESSION-LOG.md matters.** It is a handoff note so a fresh agent session can pick up where the last one stopped. Keep each entry to a few lines: what was done, decisions made, what is next, and known issues.
 
 ## Worked example: a small inventory app
 
@@ -219,14 +221,14 @@ and PLAN.md for what to do next. Do not build anything listed as a non-goal.
 - Work on one PLAN.md task at a time; stop when its acceptance criteria pass
 - Before saying a task is done: npm test and npm run check must pass
 - For non-trivial tasks, propose a short plan and wait for approval
-- After each task: tick it in PLAN.md and append an entry to session-log.md
+- After each task: tick it in PLAN.md and append an entry to SESSION-LOG.md
 
 ## Commits
 - Format: type(scope): summary, for example feat(api): add stock movement endpoint
 - Types: feat, fix, test, refactor, docs, chore
 - One task per commit; summary in imperative mood, under 72 characters
 
-## session-log.md entry format
+## SESSION-LOG.md entry format
 - Date, task id, what was done
 - Decisions made and why
 - Known issues
@@ -244,7 +246,7 @@ inventory/
   AGENTS.md
   SPEC.md
   PLAN.md
-  session-log.md
+  SESSION-LOG.md
   package.json          (npm workspaces: web, api)
   .github/workflows/ci.yml
   api/
@@ -298,7 +300,7 @@ Suppose Phase 1 is done and committed. Here is task 2.1, the stock model, from s
 **1. You open a fresh session and point at the task.**
 
 ```text
-Read AGENTS.md, session-log.md and PLAN.md. Propose a short plan for
+Read AGENTS.md, SESSION-LOG.md and PLAN.md. Propose a short plan for
 task 2.1. Do not write code yet.
 ```
 
@@ -372,13 +374,13 @@ Four markdown files carry the project's memory between agent sessions.
 | SPEC.md | What are we building, and what are we not? | After the agent interview | When direction changes |
 | AGENTS.md | How should the agent work here? | After the spec, drafted by the agent and edited by you | When the agent repeats a mistake |
 | PLAN.md | What is the work, in what order? | After the scaffold is committed | Ticked off after each task |
-| session-log.md | What just happened, and what is next? | After the first task | Appended after every task |
+| SESSION-LOG.md | What just happened, and what is next? | After the first task | Appended after every task |
 
 Starting checklist for a new project:
 
 - Write the rough brief (users, core actions, stack, constraints)
 - Run the agent interview and capture the answers in SPEC.md
-- Draft and hand-edit AGENTS.md, including commit and session-log rules
+- Draft and hand-edit AGENTS.md, including commit and SESSION-LOG rules
 - Scaffold the project, add CI, review, and commit
 - Write PLAN.md with a vertical-slice Phase 1 and acceptance criteria
 - Run the task loop, reviewing every diff
