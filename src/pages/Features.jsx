@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation.jsx'
 import Card from '../components/Card.jsx'
@@ -40,7 +41,7 @@ export default function Features() {
           <MarkdownRenderer>{topic.content}</MarkdownRenderer>
         </Card>
 
-        <div className="mt-10 flex w-full justify-between items-center max-w-3xl">
+        <div className="mt-10 flex w-full justify-between items-center max-w-3xl gap-4">
           <button
             disabled={isFirst}
             onClick={() => setIndex((i) => Math.max(i - 1, 0))}
@@ -48,6 +49,12 @@ export default function Features() {
           >
             Previous
           </button>
+          <Link
+            to="/"
+            className="px-8 py-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all text-center"
+          >
+            Home
+          </Link>
           <button
             disabled={isLast}
             onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
