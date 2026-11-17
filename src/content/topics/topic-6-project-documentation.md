@@ -37,6 +37,8 @@ docs/
     └── 002-project-ownership.md
 ```
 
+This is the fuller version, for a project that has grown. A small project can start with just a spec, an instruction file, and a plan. The Agentic Workflow page shows that lighter setup, where the specification is called `SPEC.md`, and file names vary between teams.
+
 Let's understand why these documents exist.
 
 ### Product overview
@@ -80,3 +82,15 @@ Creating a `docs/` folder doesn't mean the agent knows it is there, or reads eve
 So we need to tell it. In our instruction file we add a short note, for example: the requirements are in `docs/requirements.md`, the architecture is in `docs/architecture.md`, and the reasons behind key decisions are in `docs/decisions/`.
 
 Now, when the agent starts a new feature, it knows where to look.
+
+### What if the project already exists?
+
+Until now we've imagined starting from an empty folder. Often the code already exists, and so does the knowledge about it, which sits in people's heads.
+
+A good first step is to let the agent explore. We might ask it for a high-level overview of the codebase, an explanation of how the backend is structured, or a list of the main parts and how they connect.
+
+Then we read what it says and correct it. The agent can misread code, and we usually know things the code doesn't show: why something was done, what must not change, which parts are being replaced.
+
+What survives the review goes into our instruction file and documentation. A confirmed overview becomes the start of `docs/architecture.md`, and the rules it uncovered become instructions.
+
+From then on, the agent no longer meets the project cold, and neither will the next session.
