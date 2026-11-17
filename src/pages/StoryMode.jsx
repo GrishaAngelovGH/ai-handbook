@@ -9,7 +9,7 @@ export default function StoryMode() {
             Story Mode
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-10 max-w-xl mx-auto">
-            A hands-on walkthrough of building an AI agent from the ground up.
+            A step-by-step story of building software with an AI agent, from the first prompt to a working project.
           </p>
           <Link
             to="/features"
