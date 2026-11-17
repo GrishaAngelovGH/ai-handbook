@@ -31,6 +31,12 @@ export default function Home() {
               Story Mode
             </Link>
             <Link
+              to="/agentic-workflow"
+              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-600 dark:bg-rose-500 text-white hover:bg-rose-700 dark:hover:bg-rose-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
+            >
+              Agentic Workflow
+            </Link>
+            <Link
               to="/glossary"
               className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
             >
