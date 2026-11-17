@@ -367,14 +367,14 @@ The process above is the clean version; in practice, expect the following.
 
 ## Quick reference
 
-Four markdown files carry the project's memory between agent sessions.
-
-| File | Answers | Written | Updated |
-| --- | --- | --- | --- |
-| SPEC.md | What are we building, and what are we not? | After the agent interview | When direction changes |
-| AGENTS.md | How should the agent work here? | After the spec, drafted by the agent and edited by you | When the agent repeats a mistake |
-| PLAN.md | What is the work, in what order? | After the scaffold is committed | Ticked off after each task |
-| SESSION-LOG.md | What just happened, and what is next? | After the first task | Appended after every task |
+| File | Answers | Written | Updated | Needed? |
+| --- | --- | --- | --- | --- |
+| SPEC.md | What are we building, and what are we not? | After the agent interview | When direction changes | Essential |
+| AGENTS.md (or CLAUDE.md) | How should the agent work here? | After the spec, drafted by the agent and edited by you | When the agent repeats a mistake | Essential |
+| Design doc (for example docs/architecture.md) | How is the system structured? | Before or during the scaffold | When the structure changes | Optional |
+| PLAN.md | What is the work, in what order? (the task list; some tools call this tasks.md) | After the scaffold is committed | Ticked off after each task | Essential |
+| SESSION-LOG.md | What just happened, and what is next? | After the first task | Appended after every task | Strongly recommended |
+| Decisions log (for example docs/decisions/) | Why did we choose this, and what did we reject? | Whenever a real choice is made | New entries added, old ones never rewritten | Optional |
 
 Starting checklist for a new project:
 
