@@ -55,13 +55,24 @@ export default function Features() {
           >
             Home
           </Link>
-          <button
-            disabled={isLast}
-            onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
-            className="px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-          >
-            Next
-          </button>
+
+          {
+            isLast ? (
+              <Link
+                to="/agentic-workflow"
+                className="px-8 py-3 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-600 dark:bg-rose-500 text-white hover:bg-rose-700 dark:hover:bg-rose-600 transition-all"
+              >
+                Agentic Workflow
+              </Link>
+            ) : (
+              <button
+                onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
+                className="px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              >
+                Next
+              </button>
+            )
+          }
         </div>
       </main>
     </section>
