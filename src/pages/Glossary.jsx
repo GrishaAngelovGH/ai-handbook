@@ -1,19 +1,27 @@
 import { Link } from 'react-router-dom'
 import { useState, useMemo, useCallback } from 'react'
 import { GLOSSARY_TERMS, GLOSSARY_CATEGORIES, getCategoryColor } from '../data/glossary'
+import HighlightText, { getHighlightRegex } from '../components/HighlightText'
 
 export default function Glossary() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
 
   const filteredTerms = useMemo(() => {
-    const query = search.toLowerCase().trim()
+    const trimmed = search.trim()
+    const query = trimmed.toLowerCase()
+    const highlightRegex = getHighlightRegex(trimmed)
+
     return GLOSSARY_TERMS.filter((term) => {
       const matchesSearch =
         !query ||
         term.term.toLowerCase().includes(query) ||
         term.definition.toLowerCase().includes(query) ||
-        term.category.toLowerCase().includes(query)
+        term.category.toLowerCase().includes(query) ||
+        (highlightRegex &&
+          (highlightRegex.phraseRegex.test(term.term) ||
+            highlightRegex.phraseRegex.test(term.definition) ||
+            highlightRegex.phraseRegex.test(term.category)))
       const matchesCategory = category === 'all' || term.category === category
       return matchesSearch && matchesCategory
     })
@@ -168,7 +176,7 @@ export default function Glossary() {
             </div>
           ) : (
             filteredTerms.map((term) => (
-              <GlossaryCard key={term.id} term={term} />
+              <GlossaryCard key={term.id} term={term} searchQuery={search} />
             ))
           )}
         </div>
@@ -178,7 +186,7 @@ export default function Glossary() {
   )
 }
 
-function GlossaryCard({ term }) {
+function GlossaryCard({ term, searchQuery }) {
   const categoryColor = getCategoryColor(term.category)
 
   return (
@@ -199,11 +207,11 @@ function GlossaryCard({ term }) {
         </div>
 
         <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-          {term.term}
+          <HighlightText text={term.term} query={searchQuery} />
         </h3>
 
         <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base mb-4">
-          {term.definition}
+          <HighlightText text={term.definition} query={searchQuery} />
         </p>
       </div>
     </article>
