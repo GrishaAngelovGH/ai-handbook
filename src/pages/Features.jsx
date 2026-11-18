@@ -4,7 +4,7 @@ import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation'
 import { useListNavigation } from '../hooks/useListNavigation'
 import { useBackToTop } from '../hooks/useBackToTop'
 import Card from '../components/Card.jsx'
-import ListenControls from '../components/ListenControls.jsx'
+import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 
 const topicModules = import.meta.glob('../content/topics/*.md', {
@@ -105,25 +105,14 @@ export default function Features() {
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center w-full">
-        <div className="w-full max-w-3xl flex justify-between items-center mb-6">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              Topic {index + 1} of {topics.length}
-            </span>
-          </div>
-          <span className="text-xs font-bold text-gray-600 dark:text-gray-300">
-            {Math.round(progress)}%
-          </span>
-          <button
-            onClick={openTopicModal}
-            className="px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Open topic finder"
-          >
-            Find topic
-          </button>
-        </div>
-
-        <ListenControls containerRef={articleRef} resetKey={index} />
+        <TopicHeader
+          topicIndex={index}
+          totalTopics={topics.length}
+          progress={progress}
+          onOpenFinder={openTopicModal}
+          containerRef={articleRef}
+          resetKey={index}
+        />
 
         <Card className="max-w-3xl w-full" progress={progress}>
           <div ref={articleRef}>
