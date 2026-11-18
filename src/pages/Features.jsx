@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation'
 import { useListNavigation } from '../hooks/useListNavigation'
 import { useBackToTop } from '../hooks/useBackToTop'
+import { useScrollToTop } from '../hooks/useScrollToTop'
 import Card from '../components/Card.jsx'
 import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
@@ -54,9 +55,7 @@ export default function Features() {
   })
 
   // Scroll to top when changing topics so each new topic starts at the top
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [index])
+  useScrollToTop([index])
 
   const {
     highlightedIndex,
