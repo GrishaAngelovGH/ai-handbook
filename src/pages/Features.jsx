@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation'
 import { useListNavigation } from '../hooks/useListNavigation'
-import { useBackToTop } from '../hooks/useBackToTop'
 import { useScrollToTop } from '../hooks/useScrollToTop'
+import BackToTop from '../components/BackToTop'
 import Card from '../components/Card.jsx'
 import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
@@ -50,9 +50,6 @@ export default function Features() {
   useKeyboardNavigation(index, isFirst, isLast, topics.length, setIndex)
 
   const footerRef = useRef(null)
-  const { visible: showScrollTop, scrollToTop } = useBackToTop({
-    hideNearRef: footerRef,
-  })
 
   // Scroll to top when changing topics so each new topic starts at the top
   useScrollToTop([index])
@@ -237,28 +234,7 @@ export default function Features() {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          aria-hidden={!showScrollTop}
-          tabIndex={showScrollTop ? 0 : -1}
-          className={`fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-lg transition-all duration-200 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:focus-visible:ring-offset-gray-950 ${
-            showScrollTop
-              ? 'translate-y-0 opacity-100'
-              : 'pointer-events-none translate-y-2 opacity-0'
-          }`}
-        >
-          <svg
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
+        <BackToTop hideNearRef={footerRef} ringColor="purple" />
       </main>
     </section>
   )

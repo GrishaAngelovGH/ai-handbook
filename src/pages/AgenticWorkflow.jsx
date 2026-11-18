@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Card from '../components/Card.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
+import BackToTop from '../components/BackToTop'
 
 const content = import.meta.glob('../content/Agentic AI Software Development The Real Workflow.md', {
   eager: true,
@@ -25,6 +26,8 @@ export default function AgenticWorkflow() {
         <Card className="max-w-3xl w-full">
           <MarkdownRenderer>{markdownContent}</MarkdownRenderer>
         </Card>
+
+        <BackToTop ringColor="blue" />
       </main>
     </section>
   )
