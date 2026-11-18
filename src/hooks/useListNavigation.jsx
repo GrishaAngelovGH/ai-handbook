@@ -13,23 +13,33 @@ import { useState, useEffect, useRef } from 'react'
  * @param {number} initialIndex - Index to highlight when the list opens
  * @param {Function} onSelect - Called with the selected index on Enter
  * @param {Function} onClose - Called on Escape
+ * @param {boolean} enabled - When false, listeners are detached so the list
+ *   does not hijack global keys (e.g. page scrolling) while it is closed
  */
-export function useListNavigation({ items, initialIndex = 0, onSelect, onClose }) {
+export function useListNavigation({
+  items,
+  initialIndex = 0,
+  onSelect,
+  onClose,
+  enabled = true,
+}) {
   const [highlightedIndex, setHighlightedIndex] = useState(initialIndex)
   const listRef = useRef(null)
 
   // Auto-scroll the highlighted item into view whenever it changes
   useEffect(() => {
-    if (!listRef.current) return
+    if (!enabled || !listRef.current) return
     const buttons = listRef.current.querySelectorAll('button')
     const button = buttons[highlightedIndex]
     if (button) {
       button.scrollIntoView({ block: 'nearest' })
     }
-  }, [highlightedIndex, items.length])
+  }, [enabled, highlightedIndex, items.length])
 
   // Keyboard navigation
   useEffect(() => {
+    if (!enabled) return
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose?.()
@@ -57,7 +67,7 @@ export function useListNavigation({ items, initialIndex = 0, onSelect, onClose }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [items.length, highlightedIndex, onSelect, onClose])
+  }, [enabled, items.length, highlightedIndex, onSelect, onClose])
 
   return { highlightedIndex, setHighlightedIndex, listRef }
 }

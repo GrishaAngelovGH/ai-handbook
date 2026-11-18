@@ -57,6 +57,7 @@ export default function Features() {
   } = useListNavigation({
     items: topics,
     initialIndex: index,
+    enabled: showTopicModal,
     onSelect: (topicIndex) => {
       setIndex(topicIndex)
       setShowTopicModal(false)
