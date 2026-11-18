@@ -17,7 +17,7 @@ export default function AgenticWorkflow() {
         <div className="w-full max-w-3xl flex items-center gap-3 mb-8">
           <Link
             to="/"
-            className="px-6 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm font-medium"
+            className="inline-flex items-center justify-center px-8 py-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white transition-all text-sm font-medium"
           >
             ← Back to home
           </Link>
