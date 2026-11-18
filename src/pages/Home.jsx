@@ -5,9 +5,6 @@ export default function Home() {
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-12 md:py-24">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block px-4 py-1.5 mb-8 text-xs font-medium tracking-widest uppercase text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20 rounded-full border border-purple-100 dark:border-purple-800">
-            Guide
-          </span>
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 dark:from-white via-gray-800 dark:via-gray-800 to-gray-600 dark:to-gray-400 mb-6 leading-tight">
             Introduction to AI Agents
           </h1>
