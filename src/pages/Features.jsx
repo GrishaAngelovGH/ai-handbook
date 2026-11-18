@@ -4,6 +4,7 @@ import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation.jsx'
 import { useListNavigation } from '../hooks/useListNavigation.jsx'
 import { useBackToTop } from '../hooks/useBackToTop.jsx'
 import Card from '../components/Card.jsx'
+import ListenControls from '../components/ListenControls.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 
 const topicModules = import.meta.glob('../content/topics/*.md', {
@@ -41,6 +42,7 @@ export default function Features() {
   const topic = topics[index]
   const isFirst = index === 0
   const isLast = index === topics.length - 1
+  const articleRef = useRef(null)
 
   const progress = ((index + 1) / topics.length) * 100
 
@@ -121,8 +123,12 @@ export default function Features() {
           </button>
         </div>
 
+        <ListenControls containerRef={articleRef} resetKey={index} />
+
         <Card className="max-w-3xl w-full" progress={progress}>
-          <MarkdownRenderer>{topic.content}</MarkdownRenderer>
+          <div ref={articleRef}>
+            <MarkdownRenderer>{topic.content}</MarkdownRenderer>
+          </div>
         </Card>
 
         <div
