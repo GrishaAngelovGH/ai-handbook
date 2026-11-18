@@ -45,6 +45,11 @@ export default function Features() {
 
   useKeyboardNavigation(index, isFirst, isLast, topics.length, setIndex)
 
+  // Scroll to top when changing topics so each new topic starts at the top
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [index])
+
   const {
     highlightedIndex,
     setHighlightedIndex,
