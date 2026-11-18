@@ -22,7 +22,7 @@ export const GLOSSARY_TERMS = [
     id: 'ai-model',
     term: 'AI Model',
     category: 'core',
-    definition: 'The underlying intelligence that processes information and generates responses or decisions. The model itself does not independently open terminals, modify files, or execute database queries; the surrounding agent environment makes those actions possible.',
+    definition: 'The underlying intelligence that processes information and generates responses or decisions. The model itself does not independently open terminals, modify files, or execute database queries; the surrounding agent environment makes those actions possible. In everyday use it is often called an LLM (large language model).',
   },
   {
     id: 'agent-runtime',
@@ -53,6 +53,24 @@ export const GLOSSARY_TERMS = [
     term: 'Agent Autonomy',
     category: 'core',
     definition: 'The degree of independence an agent has to act on its own. An agent should have enough autonomy to be useful, but not unlimited authority — important decisions (product direction, security, privacy, production deploys) remain with the human via human-in-the-loop approvals.',
+  },
+  {
+    id: 'llm',
+    term: 'LLM (Large Language Model)',
+    category: 'core',
+    definition: 'The kind of AI model behind most AI agents, trained on large amounts of text and code to understand and generate language and code. "LLM" is the everyday name for what this guide calls the AI model.',
+  },
+  {
+    id: 'agentic',
+    term: 'Agentic',
+    category: 'core',
+    definition: 'Describes software or a way of working in which an AI model takes multi-step actions toward a goal, using tools and feedback, instead of only answering a single message. "Agentic development" means building software together with such an agent.',
+  },
+  {
+    id: 'vibe-coding',
+    term: 'Vibe Coding',
+    category: 'core',
+    definition: 'An informal style of building software where you describe what you want, accept what the AI generates, and do little reviewing or verifying. It is often contrasted with the agentic development described in this guide, where specifications, plans, verification, and review keep the developer in control.',
   },
 
   // --- Context & Memory ---
@@ -110,6 +128,18 @@ export const GLOSSARY_TERMS = [
     category: 'context',
     definition: 'Keeping relevant information available and current throughout the agent\'s work. Together with prompt engineering ("how do I ask?") and context engineering ("what does the agent need to know?"), it forms the complete picture of working with agent context.',
   },
+  {
+    id: 'prompt',
+    term: 'Prompt',
+    category: 'context',
+    definition: 'The text you send to a model or agent: a request, question, or instruction. In an agent, the model receives much more than the prompt, such as instructions, files, and tool results, which is why the prompt is only one part of the context.',
+  },
+  {
+    id: 'system-prompt',
+    term: 'System Prompt',
+    category: 'context',
+    definition: 'Standing instructions that an AI tool gives the model at the start of every conversation, defining its role, behavior, and rules. It is written by the tool\'s makers. Your project instruction file (AGENTS.md or CLAUDE.md) is added to the context in addition to it.',
+  },
 
   // --- Files & Documentation ---
   {
@@ -122,7 +152,7 @@ export const GLOSSARY_TERMS = [
     id: 'agents-md',
     term: 'AGENTS.md / CLAUDE.md',
     category: 'documentation',
-    definition: 'Standing instructions the agent reads at the start of every session. AGENTS.md is the short operating manual covering stack, commands, conventions, commit format, and workflow rules. Claude Code uses CLAUDE.md instead. The filename depends on the environment; the underlying concept (a persistent place for project instructions) is universal.',
+    definition: 'Standing instructions the agent reads at the start of every session. AGENTS.md is the short operating manual covering stack, commands, conventions, commit format, and workflow rules. Claude Code uses CLAUDE.md instead. The filename depends on the environment; the underlying concept (a persistent place for project instructions) is universal. It is also called the instruction file.',
   },
   {
     id: 'plan-md',
@@ -252,6 +282,18 @@ export const GLOSSARY_TERMS = [
     category: 'process',
     definition: 'A rough initial product description containing who the user is, the core actions, the stack preference, and constraints (hosting, auth, budget, deadline). It is the starting point before the agent interview and SPEC.md.',
   },
+  {
+    id: 'spec-driven-development',
+    term: 'Spec-Driven Development',
+    category: 'process',
+    definition: 'A way of working in which a written specification is created and reviewed before any code, and then guides planning and implementation, commonly as specify, plan, tasks, and implement. The specification, plan, and development loop in this guide follow the same idea in a lightweight form.',
+  },
+  {
+    id: 'agent-interview',
+    term: 'Agent Interview',
+    category: 'process',
+    definition: 'A step where the agent asks the developer questions, one at a time, until it has enough information to write a specification. It surfaces decisions the developer had not considered, such as authentication, the data model, error states, and what happens on empty screens.',
+  },
 
   // --- Tools & Integrations ---
   {
@@ -320,6 +362,30 @@ export const GLOSSARY_TERMS = [
     category: 'tools',
     definition: 'An interface that exposes functionality of an application or service. An MCP server may itself communicate with an ordinary REST API, a database, or another service; the agent interacts through the capabilities exposed by the MCP server rather than the internal API directly.',
   },
+  {
+    id: 'tool-calling',
+    term: 'Tool Calling (Function Calling)',
+    category: 'tools',
+    definition: 'The mechanism by which the model requests an action, such as reading a file or running tests, in a structured form. The agent runtime carries out the request and returns the result to the model. The model never executes anything itself.',
+  },
+  {
+    id: 'sandbox',
+    term: 'Sandbox',
+    category: 'tools',
+    definition: 'An isolated environment in which the agent runs, so that a mistake cannot damage anything important. For example, a container, a virtual machine, or a restricted workspace with limited files and network access.',
+  },
+  {
+    id: 'auto-approve',
+    term: 'Auto-Approve',
+    category: 'tools',
+    definition: 'A setting where the agent\'s actions run without asking the human to approve each one. It saves time on routine work but removes a safeguard, so it is best limited to low-risk actions or to a sandbox.',
+  },
+  {
+    id: 'least-privilege',
+    term: 'Least Privilege',
+    category: 'tools',
+    definition: 'Giving an agent only the access its task requires and nothing more, for example read-only access for investigation and no production credentials for development work.',
+  },
 
   // --- Skills & Hooks ---
   {
@@ -339,6 +405,12 @@ export const GLOSSARY_TERMS = [
     term: 'Hooks',
     category: 'skills',
     definition: 'Actions that execute automatically at specific points in the agent workflow (before a command runs, after a file is modified, before a task completes). Unlike skills, which are requests the agent may forget, hooks run automatically when the event occurs, making them safer for must-always-happen actions like formatting or blocking protected file edits.',
+  },
+  {
+    id: 'progressive-disclosure',
+    term: 'Progressive Disclosure',
+    category: 'skills',
+    definition: 'Loading information in layers: only a short description is visible at first, and the full instructions are loaded when they are needed. Agent skills work this way, so many skills can exist without filling the context window.',
   },
 
   // --- Retrieval & RAG ---
