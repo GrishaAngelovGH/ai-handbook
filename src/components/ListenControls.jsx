@@ -1,4 +1,4 @@
-import { getVoiceGender, useTopicSpeech } from '../hooks/useTopicSpeech.jsx'
+import { getVoiceGender, useTopicSpeech } from '../hooks/useTopicSpeech'
 
 function getVoiceLabel(voice) {
   const gender = getVoiceGender(voice)
