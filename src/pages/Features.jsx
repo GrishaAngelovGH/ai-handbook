@@ -119,17 +119,17 @@ export default function Features() {
           <MarkdownRenderer>{topic.content}</MarkdownRenderer>
         </Card>
 
-        <div className="mt-10 flex w-full justify-between items-center max-w-3xl gap-4">
+        <div className="mt-10 grid w-full grid-cols-3 items-center max-w-3xl gap-4">
           <button
             disabled={isFirst}
             onClick={() => setIndex((i) => Math.max(i - 1, 0))}
-            className="px-8 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full px-8 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-200 dark:bg-gray-700 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800/60 disabled:text-gray-400 dark:disabled:text-gray-500 disabled:border-gray-200 dark:disabled:border-gray-700 disabled:cursor-not-allowed transition-colors"
           >
             Previous
           </button>
           <Link
             to="/"
-            className="px-8 py-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white transition-all text-sm font-medium"
+            className="w-full text-center px-8 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           >
             Home
           </Link>
@@ -137,14 +137,14 @@ export default function Features() {
           {isLast ? (
             <Link
               to="/agentic-workflow"
-              className="px-8 py-3 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-600 dark:bg-rose-500 text-white transition-all text-sm font-medium"
+              className="w-full text-center px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 text-white transition-all text-sm font-medium"
             >
               Agentic Workflow
             </Link>
           ) : (
             <button
               onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
-              className="px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white transition-all text-sm font-medium"
+              className="w-full px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 text-white transition-all text-sm font-medium"
             >
               Next
             </button>

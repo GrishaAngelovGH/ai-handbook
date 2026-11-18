@@ -29,7 +29,7 @@ export default function Home() {
             </Link>
             <Link
               to="/agentic-workflow"
-              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-600 dark:bg-rose-500 text-white hover:bg-rose-700 dark:hover:bg-rose-600 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
+              className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-orange-300 dark:border-orange-700 bg-orange-600 text-white hover:bg-orange-500 hover:shadow-lg hover:-translate-y-1 transition-all min-w-55 cursor-pointer"
             >
               Agentic Workflow
             </Link>
