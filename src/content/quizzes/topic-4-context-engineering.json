@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is context engineering?",
+      "options": [
+        {
+          "text": "Designing, organizing and supplying the information a model needs to perform a task effectively",
+          "correct": true
+        },
+        {
+          "text": "Writing the longest possible instructions for the agent",
+          "correct": false
+        },
+        {
+          "text": "Training the model on the project's source code",
+          "correct": false
+        },
+        {
+          "text": "Increasing the size of the model's context window",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic defines it as designing, organizing and supplying the information the model needs, like designing the agent's working environment."
+    },
+    {
+      "question": "Giving an agent more files and longer instructions has not fixed its mistakes. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Decide what the agent should receive, where it lives, when it loads and how it is organized",
+          "correct": true
+        },
+        {
+          "text": "Keep adding information until the mistakes stop",
+          "correct": false
+        },
+        {
+          "text": "Remove all instructions so the agent can decide freely",
+          "correct": false
+        },
+        {
+          "text": "Switch to a different agent each time a mistake appears",
+          "correct": false
+        }
+      ],
+      "explanation": "Simply giving more does not solve the problem. The topic lists decisions about what, where, when, how, priority and what happens when information changes."
+    },
+    {
+      "question": "A team wants the agent to follow the coding conventions in every session, but to read the payment documentation only when it works on payments. Which decisions from the topic does this show?",
+      "options": [
+        {
+          "text": "Where each kind of information should live, and when it should be loaded",
+          "correct": true
+        },
+        {
+          "text": "Which information takes priority, and what happens when information changes",
+          "correct": false
+        },
+        {
+          "text": "How the agent words its answers, and how long they should be",
+          "correct": false
+        },
+        {
+          "text": "Which model the agent uses, and how large its context window is",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists decisions such as where information should live and when it should be loaded. Conventions that apply to every session belong where they are always loaded, and payment documentation can be loaded only when it is needed."
+    }
+  ]
+}
