@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "According to the topic, which of these does an agent NOT automatically know?",
+      "options": [
+        {
+          "text": "Which architectural decisions you have made",
+          "correct": true
+        },
+        {
+          "text": "How to produce a response from a prompt",
+          "correct": false
+        },
+        {
+          "text": "How to use a tool when one is provided",
+          "correct": false
+        },
+        {
+          "text": "How to interpret the text of an instruction",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists things the model does not automatically know: the application's purpose, your architectural decisions, project conventions, what is already implemented, available services, and expected error behavior."
+    },
+    {
+      "question": "Which behavior illustrates that an agent can be wrong while sounding certain?",
+      "options": [
+        {
+          "text": "It invents a function that does not exist and presents it as real",
+          "correct": true
+        },
+        {
+          "text": "It asks a clarifying question before starting",
+          "correct": false
+        },
+        {
+          "text": "It refuses to perform a task it cannot verify",
+          "correct": false
+        },
+        {
+          "text": "It lists the assumptions it is making",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic gives inventing a function, library, or API that does not exist as an example of an agent being confidently wrong. It can also claim work is finished when it is only partly done."
+    },
+    {
+      "question": "What is the first important realization stated in the topic?",
+      "options": [
+        {
+          "text": "An agent is only as effective as the instructions, context, tools, and feedback available to it",
+          "correct": true
+        },
+        {
+          "text": "An agent is effective mainly when the model is large enough",
+          "correct": false
+        },
+        {
+          "text": "An agent becomes reliable once it has been given a goal",
+          "correct": false
+        },
+        {
+          "text": "An agent should be trusted when it sounds certain",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic closes by stating that an agent is only as effective as the instructions, context, tools, and feedback available to it."
+    },
+    {
+      "question": "You ask the agent for the same feature twice and get two different working solutions. What does the topic suggest this means?",
+      "options": [
+        {
+          "text": "Agent output can vary between runs, so it has to be checked rather than trusted automatically",
+          "correct": true
+        },
+        {
+          "text": "One of the two runs must have had a bug in the model",
+          "correct": false
+        },
+        {
+          "text": "The instructions were too short, so the agent guessed randomly",
+          "correct": false
+        },
+        {
+          "text": "The agent will always converge on the same answer after enough retries",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists giving a different answer to the same request on a different run as one way agents can be wrong, and concludes that their output has to be verified."
+    }
+  ]
+}
