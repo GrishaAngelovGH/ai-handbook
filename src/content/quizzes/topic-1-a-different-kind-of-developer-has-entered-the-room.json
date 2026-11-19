@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What does the chapter compare to having another developer sitting beside you?",
+      "options": [
+        {
+          "text": "Working with an AI agent that inspects the project, creates files, runs commands, and fixes errors",
+          "correct": true
+        },
+        {
+          "text": "Asking a chatbot to explain a piece of code",
+          "correct": false
+        },
+        {
+          "text": "Using an editor plugin that completes a line of code",
+          "correct": false
+        },
+        {
+          "text": "Following a step-by-step tutorial on your own",
+          "correct": false
+        }
+      ],
+      "explanation": "The chapter describes an AI development environment where the agent examines the project, suggests an architecture, creates files, writes code, runs commands, and fixes errors."
+    },
+    {
+      "question": "What important distinction does the chapter draw?",
+      "options": [
+        {
+          "text": "You are not just asking an AI to generate code; you are working with an agent that participates in the work",
+          "correct": true
+        },
+        {
+          "text": "An AI agent replaces the need for a developer entirely",
+          "correct": false
+        },
+        {
+          "text": "An AI agent can only write frontend code",
+          "correct": false
+        },
+        {
+          "text": "An AI agent works without any instructions from the developer",
+          "correct": false
+        }
+      ],
+      "explanation": "The chapter emphasizes that you are not simply requesting generated code. You are working with an AI agent, and that distinction changes how you approach development."
+    },
+    {
+      "question": "A teammate says, \"The agent wrote the files and ran the commands, so I just asked it to generate code.\" What is wrong with that description?",
+      "options": [
+        {
+          "text": "The agent took part in the work by inspecting the project and reacting to errors, which is more than generating code",
+          "correct": true
+        },
+        {
+          "text": "The agent only generated text, and a human actually ran the commands",
+          "correct": false
+        },
+        {
+          "text": "The agent worked alone, so no developer was involved at all",
+          "correct": false
+        },
+        {
+          "text": "The agent can only take actions if it first writes a full specification",
+          "correct": false
+        }
+      ],
+      "explanation": "The chapter's point is that you are working with an agent that participates in the work, not just requesting generated code."
+    }
+  ]
+}
