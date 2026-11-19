@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which statement best defines context for an AI agent?",
+      "options": [
+        {
+          "text": "The information available to the model when it produces its next response or decides on an action",
+          "correct": true
+        },
+        {
+          "text": "The permanent record of everything the model has ever been told",
+          "correct": false
+        },
+        {
+          "text": "The set of data the model was originally trained on",
+          "correct": false
+        },
+        {
+          "text": "The settings that decide which tools the agent may use",
+          "correct": false
+        }
+      ],
+      "explanation": "Context is the information available at a particular point in the agent's work. It is not necessarily permanent memory."
+    },
+    {
+      "question": "You ask an agent to implement task creation, but it does not know which database you use or whether authentication exists. What will it most likely have to do?",
+      "options": [
+        {
+          "text": "Make assumptions, which may not match your project",
+          "correct": true
+        },
+        {
+          "text": "Stop and refuse to continue until the project is finished",
+          "correct": false
+        },
+        {
+          "text": "Look the answers up in its training data about your project",
+          "correct": false
+        },
+        {
+          "text": "Wait until you stop asking questions and then continue",
+          "correct": false
+        }
+      ],
+      "explanation": "Like the new developer in the topic, an agent that lacks answers has to make assumptions."
+    },
+    {
+      "question": "Which of these can be part of an agent's context according to the topic?",
+      "options": [
+        {
+          "text": "Error messages and previous tool results",
+          "correct": true
+        },
+        {
+          "text": "The private files of other users of the model",
+          "correct": false
+        },
+        {
+          "text": "Everything the model learned during training about your company",
+          "correct": false
+        },
+        {
+          "text": "Only the latest message you typed",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists the conversation, the objective, documentation, source code, configuration, previous tool results, error messages, architectural decisions and instructions."
+    }
+  ]
+}
