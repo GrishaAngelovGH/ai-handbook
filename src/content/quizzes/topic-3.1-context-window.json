@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the context window?",
+      "options": [
+        {
+          "text": "The limited amount of information, measured in tokens, that the model can consider in one interaction",
+          "correct": true
+        },
+        {
+          "text": "The period of time an agent is allowed to work on a task",
+          "correct": false
+        },
+        {
+          "text": "The part of the screen where the agent's replies are shown",
+          "correct": false
+        },
+        {
+          "text": "The number of files that exist in the project",
+          "correct": false
+        }
+      ],
+      "explanation": "The context window is the model's limited capacity for information in one interaction, measured in tokens."
+    },
+    {
+      "question": "An agent has read dozens of large files and pasted long test logs into the conversation. What is the likely problem?",
+      "options": [
+        {
+          "text": "Important information becomes harder to find, and the model may lose track of earlier details",
+          "correct": true
+        },
+        {
+          "text": "The agent becomes more accurate because it has seen more",
+          "correct": false
+        },
+        {
+          "text": "The files are removed from the project to make space",
+          "correct": false
+        },
+        {
+          "text": "The agent stops being able to use tools",
+          "correct": false
+        }
+      ],
+      "explanation": "Everything the agent reads and every tool result counts toward the window, so adding too much can bury what matters."
+    },
+    {
+      "question": "Which approach does the topic recommend?",
+      "options": [
+        {
+          "text": "Give the agent the right information at the right time",
+          "correct": true
+        },
+        {
+          "text": "Give the agent as much information as possible at the start",
+          "correct": false
+        },
+        {
+          "text": "Give the agent no documentation so it stays flexible",
+          "correct": false
+        },
+        {
+          "text": "Give the agent one very long message with all the requirements",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic says that giving an agent more information is not automatically better. The goal is the right information at the right time."
+    }
+  ]
+}
