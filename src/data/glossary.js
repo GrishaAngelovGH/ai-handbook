@@ -72,6 +72,12 @@ export const GLOSSARY_TERMS = [
     category: 'core',
     definition: 'An informal style of building software where you describe what you want, accept what the AI generates, and do little reviewing or verifying. It is often contrasted with the agentic development described in this guide, where specifications, plans, verification, and review keep the developer in control.',
   },
+  {
+    id: 'reasoning-mode',
+    term: 'Reasoning Mode (Thinking Mode)',
+    category: 'core',
+    definition: 'A model setting where the model works through a problem step by step before giving its answer, which usually helps on complex or multi-step tasks but takes more time and tokens. It is different from plan mode: reasoning mode changes how the model thinks, while plan mode limits what the agent is allowed to do until you approve its plan. For example, you might turn on extended thinking for a hard debugging task and leave it off for a simple rename.',
+  },
 
   // --- Context & Memory ---
   {
