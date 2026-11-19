@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent was asked to build the whole task app in one request, and the result has inconsistent API names and unrequested features. What does the topic say went wrong?",
+      "options": [
+        {
+          "text": "The agent was given a goal but not enough information to make consistent decisions",
+          "correct": true
+        },
+        {
+          "text": "The agent was not capable enough to write an application of this size",
+          "correct": false
+        },
+        {
+          "text": "The agent should have been asked to build the frontend and the database in separate requests",
+          "correct": false
+        },
+        {
+          "text": "The agent ignored instructions that had been clearly written down for it",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic says the agent had a goal but not enough information to decide consistently, much like a new developer who joins a team with no onboarding."
+    },
+    {
+      "question": "Why does the topic compare the agent to a developer joining an existing team?",
+      "options": [
+        {
+          "text": "Both need onboarding, such as the product, the architecture, the conventions and what counts as finished",
+          "correct": true
+        },
+        {
+          "text": "Both work best when they decide the architecture on their own",
+          "correct": false
+        },
+        {
+          "text": "Both can start without explanation if they are experienced enough",
+          "correct": false
+        },
+        {
+          "text": "Both need to be supervised on every single line of code they write",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists onboarding items a human would receive and says an AI agent needs something similar."
+    },
+    {
+      "question": "Which problem is listed among the results of the first attempt?",
+      "options": [
+        {
+          "text": "The agent created functionality that was never requested",
+          "correct": true
+        },
+        {
+          "text": "The application would not start at all",
+          "correct": false
+        },
+        {
+          "text": "The agent refused to choose a database",
+          "correct": false
+        },
+        {
+          "text": "The application had no frontend",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic says the application might even work, but it contains problems like unrequested functionality, inconsistent conventions and no clear testing strategy."
+    }
+  ]
+}
