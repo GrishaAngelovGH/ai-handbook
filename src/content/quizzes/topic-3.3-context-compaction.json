@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is context compaction?",
+      "options": [
+        {
+          "text": "Summarizing or reducing earlier history while keeping what is important for continuing the task",
+          "correct": true
+        },
+        {
+          "text": "Deleting the project files the agent no longer needs",
+          "correct": false
+        },
+        {
+          "text": "Increasing the size of the context window during long tasks",
+          "correct": false
+        },
+        {
+          "text": "Saving the full conversation to a file so nothing is lost",
+          "correct": false
+        }
+      ],
+      "explanation": "Compaction summarizes or reduces earlier conversation and interaction history while preserving information considered important."
+    },
+    {
+      "question": "An agent has been working for hours and made an important architectural decision early on. What does the topic advise?",
+      "options": [
+        {
+          "text": "Write the decision into the project documentation (for example, the docs folder) instead of relying on compaction to keep it",
+          "correct": true
+        },
+        {
+          "text": "Trust compaction, because it keeps every decision exactly as it was",
+          "correct": false
+        },
+        {
+          "text": "Repeat the decision in every message until the task ends",
+          "correct": false
+        },
+        {
+          "text": "Wait until the context window is full and then summarize it by hand",
+          "correct": false
+        }
+      ],
+      "explanation": "Compaction is not perfect memory. Details can be lost or summarized incorrectly, so important decisions belong in the project documentation."
+    },
+    {
+      "question": "You finish one feature and want to start a different one. Which habit does the topic recommend?",
+      "options": [
+        {
+          "text": "Start a fresh session so old debugging history does not distract the agent",
+          "correct": true
+        },
+        {
+          "text": "Continue in the same session so the agent keeps all the earlier detail",
+          "correct": false
+        },
+        {
+          "text": "Ask the agent to compact the session before every message",
+          "correct": false
+        },
+        {
+          "text": "Switch to a different project folder to reset the agent",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic recommends a fresh session for each new task, along with documenting decisions and using checkpoints."
+    }
+  ]
+}
