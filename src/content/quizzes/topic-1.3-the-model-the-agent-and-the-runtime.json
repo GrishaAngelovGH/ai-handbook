@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which best describes the agent runtime?",
+      "options": [
+        {
+          "text": "The software environment that sends context, executes tools, returns results, manages the loop, and enforces permissions",
+          "correct": true
+        },
+        {
+          "text": "The training process that produced the AI model",
+          "correct": false
+        },
+        {
+          "text": "The user interface where the developer types requests",
+          "correct": false
+        },
+        {
+          "text": "The database where the application stores its data",
+          "correct": false
+        }
+      ],
+      "explanation": "The runtime is the software environment that operates the agent. It handles sending context, receiving responses, executing tools, returning results, managing the loop, enforcing permissions, and coordinating delegated tasks."
+    },
+    {
+      "question": "Which statement about the AI model is correct?",
+      "options": [
+        {
+          "text": "The model does not independently open a terminal, modify files, or query a database; the surrounding environment makes those actions possible",
+          "correct": true
+        },
+        {
+          "text": "The model executes tools directly without a runtime",
+          "correct": false
+        },
+        {
+          "text": "The model stores the project files it modifies",
+          "correct": false
+        },
+        {
+          "text": "The model replaces the agent runtime during long tasks",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic explains that the model is the decision-making intelligence. It does not open your terminal or modify files by itself; the runtime enables those actions."
+    },
+    {
+      "question": "Which mapping matches the analogy used in the topic?",
+      "options": [
+        {
+          "text": "Model = decision-making intelligence, agent = worker performing the task, runtime = environment coordinating the work",
+          "correct": true
+        },
+        {
+          "text": "Model = environment coordinating the work, agent = decision-making intelligence, runtime = worker performing the task",
+          "correct": false
+        },
+        {
+          "text": "Model = worker performing the task, agent = environment coordinating the work, runtime = decision-making intelligence",
+          "correct": false
+        },
+        {
+          "text": "Model = database, agent = model, runtime = user",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic compares the model to decision-making intelligence, the agent to the worker performing the task, and the runtime to the environment coordinating the work."
+    }
+  ]
+}
