@@ -29,12 +29,29 @@ const topics = Object.entries(topicModules)
   })
 
 function extractTitle(markdown) {
-  const headingMatch = markdown.match(/^(#{1,3})\s+(.+)/m)
-  if (headingMatch) {
-    return headingMatch[2].trim().replace(/\*\*/g, '')
+  const headings = []
+  let inCodeFence = false
+
+  for (const line of markdown.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inCodeFence = !inCodeFence
+      continue
+    }
+    if (inCodeFence) continue
+
+    const headingMatch = line.match(/^#{1,3}\s+(.+)/)
+    if (headingMatch) {
+      headings.push(headingMatch[1].trim().replace(/\*\*/g, ''))
+    }
   }
+
+  // Some topic files open with a "# Part N — ..." chapter divider before the
+  // actual topic heading. Skip those so the finder lists the numbered topics.
+  const title = headings.find((heading) => !/^Part\s+\d+\b/i.test(heading))
+  if (title) return title
+
   const firstLine = markdown.trim().split('\n')[0]
-  return firstLine || 'Untitled'
+  return headings[0] || firstLine || 'Untitled'
 }
 
 export default function Features() {
