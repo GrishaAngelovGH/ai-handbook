@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.75,
+  "questions": [
+    {
+      "question": "Which statement best describes an AI agent?",
+      "options": [
+        {
+          "text": "A system that uses a model to interpret goals, use tools, and act toward completing a task",
+          "correct": true
+        },
+        {
+          "text": "A chatbot whose only job is to respond to messages",
+          "correct": false
+        },
+        {
+          "text": "A model that stores its training data in a local database",
+          "correct": false
+        },
+        {
+          "text": "A tool that runs commands without any model involvement",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic defines an agent as a system that uses an AI model to interpret goals, make decisions, use tools, and take actions toward completing a task."
+    },
+    {
+      "question": "Which sequence matches the agent process described in the topic?",
+      "options": [
+        {
+          "text": "Receive an objective → understand the situation → decide → select a tool → execute → observe → decide next",
+          "correct": true
+        },
+        {
+          "text": "Receive an objective → answer immediately → stop",
+          "correct": false
+        },
+        {
+          "text": "Train a model → deploy it → return a single response",
+          "correct": false
+        },
+        {
+          "text": "Collect data → label it → fine-tune the model",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent works through a loop: it receives an objective, understands the situation, decides what to do, selects a tool, acts, observes the result, and decides what to do next."
+    },
+    {
+      "question": "In the task management example, what does the agent do after discovering a compilation error?",
+      "options": [
+        {
+          "text": "Investigates and fixes it, then runs tests to verify the result",
+          "correct": true
+        },
+        {
+          "text": "Stops and asks for a new objective",
+          "correct": false
+        },
+        {
+          "text": "Ignores it and starts the application again",
+          "correct": false
+        },
+        {
+          "text": "Rolls the project back to the previous version",
+          "correct": false
+        }
+      ],
+      "explanation": "The example shows the agent discovering the compilation error, investigating and fixing it, and then running tests to verify the result."
+    },
+    {
+      "question": "An agent runs the project's tests and some of them fail. What makes it an agent rather than a chatbot?",
+      "options": [
+        {
+          "text": "It looks at the failure, decides what to change, fixes the code, and runs the tests again",
+          "correct": true
+        },
+        {
+          "text": "It explains in a message what might be wrong and waits for you to fix it yourself",
+          "correct": false
+        },
+        {
+          "text": "It reports that the tests failed and finishes, because its task was only to run them",
+          "correct": false
+        },
+        {
+          "text": "It repeats the same test run several times in the hope that the result changes",
+          "correct": false
+        }
+      ],
+      "explanation": "An agent observes the result of its action and decides what to do next, continuing the loop until the task is done. A chatbot would mainly respond with a message."
+    }
+  ]
+}
