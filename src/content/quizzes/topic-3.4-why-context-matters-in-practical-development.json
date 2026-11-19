@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You tell an agent \"Implement task creation\" and give it no information about your requirements. What does the topic say could happen?",
+      "options": [
+        {
+          "text": "It might build a simple database operation that misses your actual requirements",
+          "correct": true
+        },
+        {
+          "text": "It will refuse to continue until you provide a full specification",
+          "correct": false
+        },
+        {
+          "text": "It will know your project rules automatically from the name of the task",
+          "correct": false
+        },
+        {
+          "text": "It will produce the same feature as if you had given it every requirement",
+          "correct": false
+        }
+      ],
+      "explanation": "Without the real requirements, such as ownership rules and validation, the agent has to guess and may build something simple that doesn't fit your application. Information it finds itself, like code or git history, helps but can't reveal requirements nobody has written down."
+    },
+    {
+      "question": "Which requirement, if the agent knows it, prevents a user from creating a task in someone else's project?",
+      "options": [
+        {
+          "text": "Users can only create tasks in their own projects",
+          "correct": true
+        },
+        {
+          "text": "Task creation must validate the title",
+          "correct": false
+        },
+        {
+          "text": "The API must return consistent error responses",
+          "correct": false
+        },
+        {
+          "text": "Any logged-in user can create a task in any project",
+          "correct": false
+        }
+      ],
+      "explanation": "The ownership requirement is what lets the agent make the right decision. Title validation and consistent errors matter, but they don't control who may create tasks where."
+    },
+    {
+      "question": "What conclusion does the topic draw?",
+      "options": [
+        {
+          "text": "The quality of an agent's decisions depends heavily on the quality and relevance of its context",
+          "correct": true
+        },
+        {
+          "text": "The quality of an agent's decisions depends mainly on how large its model is",
+          "correct": false
+        },
+        {
+          "text": "Context matters only for large projects and not small ones",
+          "correct": false
+        },
+        {
+          "text": "Agents decide well as long as the task is stated clearly in one sentence",
+          "correct": false
+        }
+      ],
+      "explanation": "With the actual requirements as context, the agent makes decisions based on the real application instead of guessing."
+    }
+  ]
+}
