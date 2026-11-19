@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which pair describes the difference between context and memory?",
+      "options": [
+        {
+          "text": "Context is the information currently available to the model, and memory is information kept for possible later use",
+          "correct": true
+        },
+        {
+          "text": "Context is information kept for later use, and memory is what the model sees right now",
+          "correct": false
+        },
+        {
+          "text": "Context is stored in files, and memory is stored only inside the model",
+          "correct": false
+        },
+        {
+          "text": "They are two names for the same thing",
+          "correct": false
+        }
+      ],
+      "explanation": "Context is what is available now. Memory is retained for use later and can be stored in files, databases or summaries."
+    },
+    {
+      "question": "Which example is memory rather than context?",
+      "options": [
+        {
+          "text": "The project uses PostgreSQL and every database access goes through the repository layer",
+          "correct": true
+        },
+        {
+          "text": "We are currently implementing the task creation API",
+          "correct": false
+        },
+        {
+          "text": "The test that the agent just ran failed with an error",
+          "correct": false
+        },
+        {
+          "text": "The message you just sent to the agent",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic's example of memory is a lasting fact about the project. The task being worked on right now is context."
+    },
+    {
+      "question": "How can memory be useful to an agent working on a task?",
+      "options": [
+        {
+          "text": "The agent retrieves relevant memories and includes them in its current context",
+          "correct": true
+        },
+        {
+          "text": "The agent keeps all memories in context at all times",
+          "correct": false
+        },
+        {
+          "text": "The agent replaces its context with memory when a task starts",
+          "correct": false
+        },
+        {
+          "text": "The agent ignores memory unless the user retypes it",
+          "correct": false
+        }
+      ],
+      "explanation": "Memory becomes useful when the relevant parts are retrieved and brought into the context."
+    }
+  ]
+}
