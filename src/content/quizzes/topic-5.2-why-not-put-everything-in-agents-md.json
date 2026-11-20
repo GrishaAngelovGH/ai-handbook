@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Why is one enormous instruction file a problem, beyond being hard to maintain?",
+      "options": [
+        {
+          "text": "It is loaded at the start and uses part of the context window, even when most of its rules do not apply to the current task",
+          "correct": true
+        },
+        {
+          "text": "Agents refuse to read files that are longer than a few pages",
+          "correct": false
+        },
+        {
+          "text": "Only the first part of a long file is loaded, so later rules are ignored",
+          "correct": false
+        },
+        {
+          "text": "It can only be edited by the first person who created it",
+          "correct": false
+        }
+      ],
+      "explanation": "Instruction files are typically loaded at the start of the work, so a huge file takes space in the context window that the agent needs for the actual task, even when most of the rules are not relevant to it."
+    },
+    {
+      "question": "The project now has a frontend, a backend and a database. How does the topic suggest organizing the instructions in AGENTS.md?",
+      "options": [
+        {
+          "text": "Keep general rules in the root AGENTS.md and put area-specific rules in an AGENTS.md inside each folder",
+          "correct": true
+        },
+        {
+          "text": "Move all rules into the backend file, since it is the largest part",
+          "correct": false
+        },
+        {
+          "text": "Write a separate file for every single feature",
+          "correct": false
+        },
+        {
+          "text": "Keep one file and split it into sections with headings only",
+          "correct": false
+        }
+      ],
+      "explanation": "Instructions are organized by responsibility: general rules at the root and specific rules for the frontend, backend and database."
+    },
+    {
+      "question": "A root AGENTS.md and a backend AGENTS.md both exist. How do the rules in the two files combine?",
+      "options": [
+        {
+          "text": "Some tools combine them, others prefer the closest file or use their own precedence rules, so the behavior should be checked for the chosen tool",
+          "correct": true
+        },
+        {
+          "text": "The root file is always ignored once a folder file exists",
+          "correct": false
+        },
+        {
+          "text": "Every tool combines them in exactly the same way, so there is nothing to check",
+          "correct": false
+        },
+        {
+          "text": "The folder file is only used when the user mentions it by name",
+          "correct": false
+        }
+      ],
+      "explanation": "Instruction files may be inherited, combined or loaded by directory and precedence rules, depending on the environment. The behavior should be checked for the chosen tool."
+    }
+  ]
+}
