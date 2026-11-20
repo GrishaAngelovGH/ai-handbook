@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.75,
+  "questions": [
+    {
+      "question": "In the task management app, where projects contain tasks, you ask the agent to implement deleting a project. Which question can only be answered by the project documentation (for example, docs/requirements.md or SPEC.md)?",
+      "options": [
+        {
+          "text": "Should deleting a project also delete all the tasks inside it?",
+          "correct": true
+        },
+        {
+          "text": "Which test runner does the codebase use?",
+          "correct": false
+        },
+        {
+          "text": "Which command starts the development server?",
+          "correct": false
+        },
+        {
+          "text": "What is the codebase's file naming style?",
+          "correct": false
+        }
+      ],
+      "explanation": "Whether deleting a project also deletes its tasks, or can be reversed, is a product and architectural question that the project documentation, such as the requirements or specification file, has to answer."
+    },
+    {
+      "question": "What does an Architecture Decision Record (ADR) capture?",
+      "options": [
+        {
+          "text": "An important decision, its context, the alternatives considered, and the reason for the choice",
+          "correct": true
+        },
+        {
+          "text": "A list of the tasks completed during a work session",
+          "correct": false
+        },
+        {
+          "text": "The current state of all open bugs",
+          "correct": false
+        },
+        {
+          "text": "A summary of the project's folder structure",
+          "correct": false
+        }
+      ],
+      "explanation": "An ADR records why a decision was made, which helps an agent that joins the project weeks or months later."
+    },
+    {
+      "question": "You create a docs folder with docs/requirements.md and docs/architecture.md. Will the agent automatically read them?",
+      "options": [
+        {
+          "text": "Not necessarily. You tell it where they are in the instruction file (AGENTS.md)",
+          "correct": true
+        },
+        {
+          "text": "Yes, agents always scan the docs folder at the start",
+          "correct": false
+        },
+        {
+          "text": "Only if the file names start with a number",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only the first file in the folder",
+          "correct": false
+        }
+      ],
+      "explanation": "In most environments, the agent only sees what is loaded for it or what it decides to open, so the instruction file should point to the documents."
+    },
+    {
+      "question": "You join a project that already has code but no documentation. What is a good first step?",
+      "options": [
+        {
+          "text": "Let the agent explore and summarize the codebase, then review its summary, before writing it down as documentation",
+          "correct": true
+        },
+        {
+          "text": "Trust the agent's overview without changes, because it read all the code",
+          "correct": false
+        },
+        {
+          "text": "Delete the code that is not documented and start again",
+          "correct": false
+        },
+        {
+          "text": "Write a complete set of documents before letting the agent look at anything",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent can misread code, and people know things the code doesn't show, such as why something was done. After the summary is reviewed, it becomes the project documentation and goes into the instruction file."
+    }
+  ]
+}
