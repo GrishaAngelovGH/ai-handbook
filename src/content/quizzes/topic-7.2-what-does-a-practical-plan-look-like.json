@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "In the example plan, why are tests written before the implementation steps?",
+      "options": [
+        {
+          "text": "They describe what working means, so the agent can check its own progress as it builds",
+          "correct": true
+        },
+        {
+          "text": "Writing tests first makes the implementation shorter",
+          "correct": false
+        },
+        {
+          "text": "The tests replace the need to run the application later",
+          "correct": false
+        },
+        {
+          "text": "The developer cannot review the plan without them",
+          "correct": false
+        }
+      ],
+      "explanation": "Agents need something to check their work against. Without tests, they can report done without evidence."
+    },
+    {
+      "question": "Why does the developer review the plan before the agent starts?",
+      "options": [
+        {
+          "text": "To catch problems before significant changes are made and avoid rework",
+          "correct": true
+        },
+        {
+          "text": "Because the agent cannot start without approval of each step",
+          "correct": false
+        },
+        {
+          "text": "Because plans written by agents are usually incorrect",
+          "correct": false
+        },
+        {
+          "text": "To make the plan shorter before it begins",
+          "correct": false
+        }
+      ],
+      "explanation": "Reviewing the plan lets the developer adjust it early, which for large changes can prevent substantial rework."
+    },
+    {
+      "question": "When is a separate planning phase likely unnecessary?",
+      "options": [
+        {
+          "text": "For a small task",
+          "correct": true
+        },
+        {
+          "text": "For a major architectural change",
+          "correct": false
+        },
+        {
+          "text": "For any task that touches the database",
+          "correct": false
+        },
+        {
+          "text": "For a task done in a new project",
+          "correct": false
+        }
+      ],
+      "explanation": "For a small task a separate planning phase may be unnecessary. For a major change, it can prevent substantial rework."
+    }
+  ]
+}
