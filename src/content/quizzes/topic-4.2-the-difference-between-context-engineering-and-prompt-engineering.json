@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which question belongs to context engineering rather than prompt engineering?",
+      "options": [
+        {
+          "text": "What does the agent need to know to do this task?",
+          "correct": true
+        },
+        {
+          "text": "How should I word this request so it is clear?",
+          "correct": false
+        },
+        {
+          "text": "Which phrasing makes the answer shorter?",
+          "correct": false
+        },
+        {
+          "text": "How polite should the request sound?",
+          "correct": false
+        }
+      ],
+      "explanation": "Prompt engineering asks how to ask. Context engineering asks what the agent needs to know."
+    },
+    {
+      "question": "You write a very clear prompt: \"Create a responsive dashboard using our existing component library.\" The agent builds its own components anyway. What is the most likely cause?",
+      "options": [
+        {
+          "text": "The agent did not know which component library exists or which components to reuse",
+          "correct": true
+        },
+        {
+          "text": "The prompt was too short to be understood",
+          "correct": false
+        },
+        {
+          "text": "The agent ignored the instruction on purpose",
+          "correct": false
+        },
+        {
+          "text": "The word \"responsive\" should have been written in capital letters",
+          "correct": false
+        }
+      ],
+      "explanation": "A well-written prompt cannot compensate for missing project knowledge, such as which library exists and which components to reuse."
+    },
+    {
+      "question": "What does context management ask, according to the topic?",
+      "options": [
+        {
+          "text": "How do I keep the information relevant and available throughout the work?",
+          "correct": true
+        },
+        {
+          "text": "How do I ask the first question?",
+          "correct": false
+        },
+        {
+          "text": "What does the agent need to know at the start?",
+          "correct": false
+        },
+        {
+          "text": "How do I increase the size of the context window?",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic separates three questions: how to ask (prompt), what the agent needs to know (context engineering) and how to keep it relevant and available (context management)."
+    }
+  ]
+}
