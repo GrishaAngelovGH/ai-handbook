@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "In the example AGENTS.md from the topic, which of these belongs in the Working Rules section?",
+      "options": [
+        {
+          "text": "Ask before introducing major dependencies",
+          "correct": true
+        },
+        {
+          "text": "Use TypeScript strict mode",
+          "correct": false
+        },
+        {
+          "text": "Controllers should handle HTTP requests",
+          "correct": false
+        },
+        {
+          "text": "Users can create projects and manage tasks",
+          "correct": false
+        }
+      ],
+      "explanation": "Working rules describe how the agent should behave. TypeScript strict mode is a coding standard, controllers belong to architecture and the last option is the project overview."
+    },
+    {
+      "question": "Why does the topic say a file like this helps?",
+      "options": [
+        {
+          "text": "The agent has a consistent set of instructions, so you don't repeat the rules every time",
+          "correct": true
+        },
+        {
+          "text": "The agent learns the rules permanently by reading them once",
+          "correct": false
+        },
+        {
+          "text": "The agent no longer needs to read the source code",
+          "correct": false
+        },
+        {
+          "text": "The file replaces the need for any tests",
+          "correct": false
+        }
+      ],
+      "explanation": "Instructions in the file give the agent consistent guidance without repeating the rules in each request."
+    },
+    {
+      "question": "Which type of information does the example put under Architecture?",
+      "options": [
+        {
+          "text": "Keep business logic in the service layer and database access in repositories",
+          "correct": true
+        },
+        {
+          "text": "Write tests for new business logic",
+          "correct": false
+        },
+        {
+          "text": "The task management application is built with React",
+          "correct": false
+        },
+        {
+          "text": "Explain important architectural decisions",
+          "correct": false
+        }
+      ],
+      "explanation": "Architecture rules describe how the code is structured: services, controllers, repositories and reuse of components."
+    }
+  ]
+}
