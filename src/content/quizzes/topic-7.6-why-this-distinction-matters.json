@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent decides that deleting a project should permanently delete all its tasks, but your product needs archived projects. What does the topic say about this?",
+      "options": [
+        {
+          "text": "The implementation can be technically correct and still not be what the product needs",
+          "correct": true
+        },
+        {
+          "text": "The agent made a coding mistake that tests would have caught",
+          "correct": false
+        },
+        {
+          "text": "The agent should have chosen archiving, because it is the safer option",
+          "correct": false
+        },
+        {
+          "text": "Product decisions are the agent's job when no one has specified them",
+          "correct": false
+        }
+      ],
+      "explanation": "A technically reasonable choice can still contradict what the product requires. The agent can't reliably decide business questions without guidance, so the developer must state them."
+    },
+    {
+      "question": "What should the agent NOT do when it helps with requirements?",
+      "options": [
+        {
+          "text": "Silently invent important product decisions",
+          "correct": true
+        },
+        {
+          "text": "Ask clarifying questions about unclear behavior",
+          "correct": false
+        },
+        {
+          "text": "Suggest edge cases that have been missed",
+          "correct": false
+        },
+        {
+          "text": "Structure the developer's intent into requirements",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent can help formulate requirements, but it should not silently decide important product questions."
+    },
+    {
+      "question": "Who is responsible for deciding what a feature should do, according to the topic?",
+      "options": [
+        {
+          "text": "The developer, with the agent helping turn that intent into requirements and implementation steps",
+          "correct": true
+        },
+        {
+          "text": "The agent, because it writes the final implementation",
+          "correct": false
+        },
+        {
+          "text": "Whoever wrote the last version of the specification",
+          "correct": false
+        },
+        {
+          "text": "The test suite, because it decides whether the feature is complete",
+          "correct": false
+        }
+      ],
+      "explanation": "The developer owns the intended outcome, meaning the developer is responsible for what the feature should achieve. The agent helps translate that intent into structured requirements and implementation steps, but it should not silently decide important product questions."
+    }
+  ]
+}
