@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent drafts a specification for project creation. It includes a rule that projects can be shared between users, which you never asked for. What should you do?",
+      "options": [
+        {
+          "text": "Review the draft and remove or correct what doesn't match what you want, before any implementation planning",
+          "correct": true
+        },
+        {
+          "text": "Accept it, because the agent knows the product better than you do",
+          "correct": false
+        },
+        {
+          "text": "Start implementation and remove the extra rule later if it causes problems",
+          "correct": false
+        },
+        {
+          "text": "Discard the draft and write the whole specification by hand",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent can help structure the specification, but the developer reviews and confirms it. Requirements the developer didn't ask for must be caught before planning, because they become part of what gets built."
+    },
+    {
+      "question": "Who writes the specification, according to the topic?",
+      "options": [
+        {
+          "text": "The agent can help create it by asking questions and suggesting edge cases, and the developer reviews and confirms it",
+          "correct": true
+        },
+        {
+          "text": "The developer must write it entirely by hand before using an agent",
+          "correct": false
+        },
+        {
+          "text": "The agent writes it alone, and no review is needed",
+          "correct": false
+        },
+        {
+          "text": "The product owner writes it, and the agent only reads it",
+          "correct": false
+        }
+      ],
+      "explanation": "The developer does not have to write the specification manually. The agent can help, and the developer reviews and confirms."
+    },
+    {
+      "question": "When is the implementation plan usually created?",
+      "options": [
+        {
+          "text": "After the requirements are sufficiently clear",
+          "correct": true
+        },
+        {
+          "text": "Before the product intent is defined",
+          "correct": false
+        },
+        {
+          "text": "At the same moment as the first line of code",
+          "correct": false
+        },
+        {
+          "text": "After the feature has been implemented",
+          "correct": false
+        }
+      ],
+      "explanation": "The product intent, the specification and the implementation plan are separate stages, and the plan follows clear requirements."
+    }
+  ]
+}
