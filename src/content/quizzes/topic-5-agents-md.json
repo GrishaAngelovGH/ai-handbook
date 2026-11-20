@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "At the start of every session you repeat the same rules to the agent: use TypeScript, follow the naming conventions, and run the test suite before saying a task is done. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Write the rules down in an instruction file that lives in the project",
+          "correct": true
+        },
+        {
+          "text": "Keep repeating them, because the agent will remember them anyway",
+          "correct": false
+        },
+        {
+          "text": "Put them into the first prompt of each task and nowhere else",
+          "correct": false
+        },
+        {
+          "text": "Wait until the agent breaks a rule, then correct it",
+          "correct": false
+        }
+      ],
+      "explanation": "Writing rules down gives the project a persistent place for working instructions, so they do not need to be repeated."
+    },
+    {
+      "question": "Which statement about the filename AGENTS.md is correct?",
+      "options": [
+        {
+          "text": "The filename and loading behavior depend on the development environment",
+          "correct": true
+        },
+        {
+          "text": "Every agent environment loads a file with exactly this name automatically",
+          "correct": false
+        },
+        {
+          "text": "The file is read only from the user's home folder, never from the project",
+          "correct": false
+        },
+        {
+          "text": "The file is read only when the user mentions it in a message",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic says that not every agent automatically recognizes this exact filename, but the concept of a persistent instruction place is universal."
+    },
+    {
+      "question": "What is the underlying concept the topic wants you to remember?",
+      "options": [
+        {
+          "text": "A persistent place where project-specific working instructions can live",
+          "correct": true
+        },
+        {
+          "text": "A filename that all agents must follow",
+          "correct": false
+        },
+        {
+          "text": "A list of everything the agent is forbidden to do",
+          "correct": false
+        },
+        {
+          "text": "A copy of the project's source code for the agent to read",
+          "correct": false
+        }
+      ],
+      "explanation": "The concept is universal even when filenames differ: a persistent place for project-specific instructions."
+    }
+  ]
+}
