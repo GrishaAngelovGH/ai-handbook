@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You want to see what the agent would do before it changes any files. Which approach fits?",
+      "options": [
+        {
+          "text": "Ask it to inspect the project and propose a plan, without modifying files yet",
+          "correct": true
+        },
+        {
+          "text": "Let it start implementing and review the code afterwards",
+          "correct": false
+        },
+        {
+          "text": "Ask it to write the tests and the code in a single step",
+          "correct": false
+        },
+        {
+          "text": "Give it a very short task and trust it to plan internally",
+          "correct": false
+        }
+      ],
+      "explanation": "Option 2 in the topic asks the agent to investigate and propose a plan, explicitly without modifying any files."
+    },
+    {
+      "question": "What does Plan Mode do, when an environment provides it?",
+      "options": [
+        {
+          "text": "The agent focuses on understanding and proposing a plan, and implementation begins after the developer reviews it",
+          "correct": true
+        },
+        {
+          "text": "The agent plans and implements in one pass so the developer saves time",
+          "correct": false
+        },
+        {
+          "text": "The agent writes a plan only after the implementation is finished",
+          "correct": false
+        },
+        {
+          "text": "The developer writes the plan and the agent only reads it",
+          "correct": false
+        }
+      ],
+      "explanation": "Plan Mode separates understanding and planning from implementation, and the developer reviews the plan before changes begin."
+    },
+    {
+      "question": "Your tool has no dedicated Plan Mode. What does the topic say?",
+      "options": [
+        {
+          "text": "The principle still applies: separate planning from implementation when the task is complex enough",
+          "correct": true
+        },
+        {
+          "text": "You must switch to a tool that has one",
+          "correct": false
+        },
+        {
+          "text": "Planning is not possible without it",
+          "correct": false
+        },
+        {
+          "text": "The agent will always plan on its own without being asked",
+          "correct": false
+        }
+      ],
+      "explanation": "Not every environment has Plan Mode, but the underlying principle is the same, and you can ask the agent for a plan directly."
+    }
+  ]
+}
