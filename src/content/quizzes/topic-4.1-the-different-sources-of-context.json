@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You want the agent to know why the system was designed a certain way. Which source answers that?",
+      "options": [
+        {
+          "text": "Project documentation (the docs folder)",
+          "correct": true
+        },
+        {
+          "text": "Source code",
+          "correct": false
+        },
+        {
+          "text": "Conversation",
+          "correct": false
+        },
+        {
+          "text": "Tool results",
+          "correct": false
+        }
+      ],
+      "explanation": "In the topic, documentation answers the question: why was the system designed this way?"
+    },
+    {
+      "question": "Which source tells the agent how it should work, such as rules and conventions?",
+      "options": [
+        {
+          "text": "Project instructions (an instruction file such as AGENTS.md)",
+          "correct": true
+        },
+        {
+          "text": "Git history",
+          "correct": false
+        },
+        {
+          "text": "External systems",
+          "correct": false
+        },
+        {
+          "text": "Source code",
+          "correct": false
+        }
+      ],
+      "explanation": "Project instructions answer: how should we work? They provide rules and conventions."
+    },
+    {
+      "question": "The agent needs to know what already exists in the application. Which source should it use?",
+      "options": [
+        {
+          "text": "Source code",
+          "correct": true
+        },
+        {
+          "text": "Memory",
+          "correct": false
+        },
+        {
+          "text": "Instructions",
+          "correct": false
+        },
+        {
+          "text": "Conversation",
+          "correct": false
+        }
+      ],
+      "explanation": "Source code answers: what already exists?"
+    }
+  ]
+}
