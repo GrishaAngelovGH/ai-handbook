@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the difference between a specification and a plan?",
+      "options": [
+        {
+          "text": "The specification describes what should happen, and the plan describes how we intend to make it happen",
+          "correct": true
+        },
+        {
+          "text": "The specification describes how it will be built, and the plan describes what it should do",
+          "correct": false
+        },
+        {
+          "text": "The specification is for humans, and the plan is for the agent",
+          "correct": false
+        },
+        {
+          "text": "The specification is written once, and the plan is rewritten each session",
+          "correct": false
+        }
+      ],
+      "explanation": "The specification covers the required behavior. The plan covers the intended implementation."
+    },
+    {
+      "question": "Your project is small. How many documents does the topic say you need?",
+      "options": [
+        {
+          "text": "A short feature specification may be enough",
+          "correct": true
+        },
+        {
+          "text": "At least one specification and one plan per feature",
+          "correct": false
+        },
+        {
+          "text": "A separate requirements and plans folder from the start",
+          "correct": false
+        },
+        {
+          "text": "None, because small projects do not need requirements",
+          "correct": false
+        }
+      ],
+      "explanation": "Small projects can use a short specification. Larger projects may split requirements and plans into separate documents."
+    },
+    {
+      "question": "In a larger project, the specification and the plan are kept in separate documents (docs/requirements/ and docs/plans/). Why does that help?",
+      "options": [
+        {
+          "text": "You can change implementation details without losing sight of the original requirements",
+          "correct": true
+        },
+        {
+          "text": "It lets the agent skip reading the requirements",
+          "correct": false
+        },
+        {
+          "text": "It makes every document shorter than one page",
+          "correct": false
+        },
+        {
+          "text": "It means the plan never needs to change",
+          "correct": false
+        }
+      ],
+      "explanation": "The specification describes what should happen and the plan describes how we intend to make it happen. In separate documents, the plan can change while the requirements stay clearly recorded. In a small project, one short specification may be enough."
+    }
+  ]
+}
