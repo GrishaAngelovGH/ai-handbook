@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You tell the agent \"I want users to create projects.\" What is a good way for the agent to respond, according to the topic?",
+      "options": [
+        {
+          "text": "Ask clarifying questions about unclear behavior, then prepare a specification for you to review",
+          "correct": true
+        },
+        {
+          "text": "Start building the simplest version and adjust it later",
+          "correct": false
+        },
+        {
+          "text": "Decide the answers to its own questions and continue",
+          "correct": false
+        },
+        {
+          "text": "Reject the request until you write a complete specification yourself",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent can ask clarifying questions, such as whether projects can be shared or what happens when one is deleted, and then prepare a specification. The developer reviews it before implementation planning. Building straight away or deciding the answers itself risks inventing product decisions, and refusing ignores that the agent can help write the specification."
+    },
+    {
+      "question": "Which item in the example specification is an acceptance criterion, a check that shows the feature works, rather than a requirement?",
+      "options": [
+        {
+          "text": "Invalid input returns a validation error",
+          "correct": true
+        },
+        {
+          "text": "A project belongs to exactly one user",
+          "correct": false
+        },
+        {
+          "text": "A project can have an optional description",
+          "correct": false
+        },
+        {
+          "text": "A project must have a name",
+          "correct": false
+        }
+      ],
+      "explanation": "Acceptance criteria describe observable results you can check, such as an error returned for invalid input. The other items are requirements: rules about what a project is and how it behaves."
+    },
+    {
+      "question": "What happens after the specification is prepared?",
+      "options": [
+        {
+          "text": "The developer reviews it and confirms it represents what they want, and then planning begins",
+          "correct": true
+        },
+        {
+          "text": "The agent immediately starts implementing the first requirement",
+          "correct": false
+        },
+        {
+          "text": "The agent saves it for later and writes the code from memory",
+          "correct": false
+        },
+        {
+          "text": "The developer rewrites the specification in their own words",
+          "correct": false
+        }
+      ],
+      "explanation": "Only after the developer confirms the specification do we move to implementation planning."
+    }
+  ]
+}
