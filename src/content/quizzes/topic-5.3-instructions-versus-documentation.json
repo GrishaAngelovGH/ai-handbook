@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which statement belongs in the instruction file (AGENTS.md), because it tells the agent what to do, and not in the project documentation (the docs folder), which explains the system?",
+      "options": [
+        {
+          "text": "\"Always send database queries through the repository layer.\"",
+          "correct": true
+        },
+        {
+          "text": "\"The repository layer isolates database access from business logic.\"",
+          "correct": false
+        },
+        {
+          "text": "\"Services can work independently of the underlying database.\"",
+          "correct": false
+        },
+        {
+          "text": "\"Keeping database access in one layer makes it easier to change the database later.\"",
+          "correct": false
+        }
+      ],
+      "explanation": "An instruction tells the agent what to do, for example \"always send database queries through the repository layer\". The other statements explain how or why the system works as it does, which belongs in the documentation."
+    },
+    {
+      "question": "What is the main difference between the instruction file (AGENTS.md) and the project documentation (the docs folder)?",
+      "options": [
+        {
+          "text": "AGENTS.md tells the agent how to work, and the documentation explains the system and why it works that way",
+          "correct": true
+        },
+        {
+          "text": "AGENTS.md is written for humans, and the documentation is written for agents",
+          "correct": false
+        },
+        {
+          "text": "AGENTS.md describes the past, and the documentation describes future plans",
+          "correct": false
+        },
+        {
+          "text": "AGENTS.md is optional, and the documentation is required",
+          "correct": false
+        }
+      ],
+      "explanation": "The instruction file should primarily say how to work. The documentation should explain the system. Both are useful for different purposes."
+    },
+    {
+      "question": "You find a long explanation of why the repository layer exists inside AGENTS.md. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Move the explanation into the project documentation (the docs folder) and keep only the rule in AGENTS.md",
+          "correct": true
+        },
+        {
+          "text": "Leave it, because explanations make instructions more reliable",
+          "correct": false
+        },
+        {
+          "text": "Delete both the explanation and the rule",
+          "correct": false
+        },
+        {
+          "text": "Move the rule into the docs folder and keep the explanation in AGENTS.md",
+          "correct": false
+        }
+      ],
+      "explanation": "AGENTS.md should tell the agent what to do. The reasons belong in the project documentation."
+    }
+  ]
+}
