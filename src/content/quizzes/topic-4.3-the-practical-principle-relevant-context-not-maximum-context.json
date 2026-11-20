@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You ask the agent to implement authentication. Which information does it probably need?",
+      "options": [
+        {
+          "text": "Authentication requirements, the existing user model and the security requirements",
+          "correct": true
+        },
+        {
+          "text": "The complete documentation for every module in the project",
+          "correct": false
+        },
+        {
+          "text": "The documentation for an unrelated reporting module",
+          "correct": false
+        },
+        {
+          "text": "Only the one-sentence task description",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent needs what relates to authentication. It probably does not need unrelated documentation such as a reporting module."
+    },
+    {
+      "question": "Why does the topic say context engineering is also about selection?",
+      "options": [
+        {
+          "text": "The agent should see enough to decide well without being overwhelmed by unrelated information",
+          "correct": true
+        },
+        {
+          "text": "Selecting less information always makes the agent faster",
+          "correct": false
+        },
+        {
+          "text": "Agents can only process one document at a time",
+          "correct": false
+        },
+        {
+          "text": "Selection removes the need to write documentation",
+          "correct": false
+        }
+      ],
+      "explanation": "The goal is enough information for good decisions, without burying the agent in unrelated material."
+    },
+    {
+      "question": "Which statement matches the principle in the title?",
+      "options": [
+        {
+          "text": "Relevant context beats maximum context",
+          "correct": true
+        },
+        {
+          "text": "More context always gives better results",
+          "correct": false
+        },
+        {
+          "text": "Context should be given only after the agent makes a mistake",
+          "correct": false
+        },
+        {
+          "text": "Context is only needed for the first task in a project",
+          "correct": false
+        }
+      ],
+      "explanation": "The principle is to supply what is relevant, not as much as possible."
+    }
+  ]
+}
