@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is task decomposition?",
+      "options": [
+        {
+          "text": "Dividing a large task into smaller, understandable tasks",
+          "correct": true
+        },
+        {
+          "text": "Assigning each task to a different agent",
+          "correct": false
+        },
+        {
+          "text": "Writing the tests for a task before the code",
+          "correct": false
+        },
+        {
+          "text": "Removing tasks that are not needed",
+          "correct": false
+        }
+      ],
+      "explanation": "Decomposition breaks a large task into smaller pieces that are easier to understand, implement, test, review, correct and track."
+    },
+    {
+      "question": "A teammate says \"implement authentication\" is a single task. How does the topic see it?",
+      "options": [
+        {
+          "text": "As several pieces of work, such as registration, login, session management and password recovery",
+          "correct": true
+        },
+        {
+          "text": "As a single task, because it has one goal",
+          "correct": false
+        },
+        {
+          "text": "As a task that should be done only by the developer, not by the agent",
+          "correct": false
+        },
+        {
+          "text": "As one task that should be tested only at the end",
+          "correct": false
+        }
+      ],
+      "explanation": "Authentication involves registration, password hashing, login, sessions, authorization, recovery, forms and security testing, each handled separately."
+    },
+    {
+      "question": "Which is NOT a reason the topic gives for splitting work into smaller tasks?",
+      "options": [
+        {
+          "text": "Smaller tasks need no review",
+          "correct": true
+        },
+        {
+          "text": "Smaller tasks are easier to test",
+          "correct": false
+        },
+        {
+          "text": "Smaller tasks are easier to correct",
+          "correct": false
+        },
+        {
+          "text": "Smaller tasks are easier to track",
+          "correct": false
+        }
+      ],
+      "explanation": "Smaller tasks are easier to understand, implement, test, review, correct and track. They still need review."
+    }
+  ]
+}
