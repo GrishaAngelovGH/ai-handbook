@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent has an instruction file (AGENTS.md) with its working rules and project documentation (the docs folder) describing the system, and you ask it to build project management functionality. What problem remains?",
+      "options": [
+        {
+          "text": "It still needs an approach: what to inspect first, what to build in what order, and whether to test",
+          "correct": true
+        },
+        {
+          "text": "It still doesn't know what the application is supposed to do",
+          "correct": false
+        },
+        {
+          "text": "It cannot create files without a plan from a human developer",
+          "correct": false
+        },
+        {
+          "text": "It must be retrained on the new documentation",
+          "correct": false
+        }
+      ],
+      "explanation": "Knowledge is not enough. The agent also needs a workflow, such as a human developer would follow."
+    },
+    {
+      "question": "Which question is about the process rather than about knowledge?",
+      "options": [
+        {
+          "text": "Should it implement the backend before the frontend?",
+          "correct": true
+        },
+        {
+          "text": "What database does the project use?",
+          "correct": false
+        },
+        {
+          "text": "How are API endpoints named?",
+          "correct": false
+        },
+        {
+          "text": "Who are the users of the application?",
+          "correct": false
+        }
+      ],
+      "explanation": "The order of work is a process question. The other questions are answered by instructions and documentation."
+    },
+    {
+      "question": "What does the topic say an AI agent benefits from?",
+      "options": [
+        {
+          "text": "The same discipline a human developer follows in a development process",
+          "correct": true
+        },
+        {
+          "text": "Freedom to choose its own order of work without any structure",
+          "correct": false
+        },
+        {
+          "text": "A larger context window than a human developer needs",
+          "correct": false
+        },
+        {
+          "text": "A rule that it must never create files before asking",
+          "correct": false
+        }
+      ],
+      "explanation": "A human developer follows a process, and the agent benefits from the same discipline. This leads to planning."
+    }
+  ]
+}
