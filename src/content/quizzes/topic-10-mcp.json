@@ -1,0 +1,49 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You want the agent to read open issues and update their status in your issue tracker. Why does the topic bring in MCP?",
+      "options": [
+        {
+          "text": "So that several AI clients can use the same integration, instead of building a different one for each client",
+          "correct": true
+        },
+        {
+          "text": "So that the agent can understand the issues better than it could with a custom integration",
+          "correct": false
+        },
+        {
+          "text": "So that the issue tracker does not need an API",
+          "correct": false
+        },
+        {
+          "text": "So that the agent no longer needs permissions to use the tracker",
+          "correct": false
+        }
+      ],
+      "explanation": "A custom integration works for one client, but building a different one for every AI client doesn't scale. MCP offers a standard way to connect them all."
+    },
+    {
+      "question": "Which of these does the topic list as something the agent might need to do with the issue tracker?",
+      "options": [
+        {
+          "text": "Retrieve information about a pull request",
+          "correct": true
+        },
+        {
+          "text": "Rewrite the issue tracker's source code",
+          "correct": false
+        },
+        {
+          "text": "Train a new model on the issues",
+          "correct": false
+        },
+        {
+          "text": "Delete the tracker's database",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic lists reading open issues, creating a development task, updating an issue's status and retrieving information about a pull request."
+    }
+  ]
+}
