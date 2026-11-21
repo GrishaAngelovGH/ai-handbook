@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is a tool, according to the topic?",
+      "options": [
+        {
+          "text": "A capability that lets the agent interact with something outside its own text generation, such as files, commands or a database",
+          "correct": true
+        },
+        {
+          "text": "A kind of instruction file that tells the agent how to work",
+          "correct": false
+        },
+        {
+          "text": "A larger AI model the agent can ask for help",
+          "correct": false
+        },
+        {
+          "text": "A test the agent runs to verify its answers",
+          "correct": false
+        }
+      ],
+      "explanation": "Tools let an agent read and write files, search code, run commands, execute tests, query databases, call APIs and open a browser."
+    },
+    {
+      "question": "Why does the topic compare the agent to a developer who knows SQL but still needs a database client?",
+      "options": [
+        {
+          "text": "Knowing how to do something is different from having a way to actually do it",
+          "correct": true
+        },
+        {
+          "text": "Both need to be trained again every time the database changes",
+          "correct": false
+        },
+        {
+          "text": "Both can only work with databases",
+          "correct": false
+        },
+        {
+          "text": "Both are limited by how much they remember",
+          "correct": false
+        }
+      ],
+      "explanation": "A developer who knows SQL still needs a client to interact with PostgreSQL. In the same way, an agent needs tools to act."
+    },
+    {
+      "question": "Before this topic, the agent had received information, understood requirements and followed a loop. What was still missing?",
+      "options": [
+        {
+          "text": "A way to actually do anything outside generating text",
+          "correct": true
+        },
+        {
+          "text": "A larger amount of project documentation",
+          "correct": false
+        },
+        {
+          "text": "A more detailed set of acceptance criteria",
+          "correct": false
+        },
+        {
+          "text": "A second agent to review its work",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic asks how the agent actually does anything, and answers: it needs tools."
+    }
+  ]
+}
