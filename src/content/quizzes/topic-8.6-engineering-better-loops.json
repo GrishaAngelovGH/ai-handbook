@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "A loop has no tests, type checks or other feedback. What can it turn into, according to the topic?",
+      "options": [
+        {
+          "text": "A cycle of repeatedly changing code without knowing whether the application is getting better",
+          "correct": true
+        },
+        {
+          "text": "A loop that stops on its own after the first change",
+          "correct": false
+        },
+        {
+          "text": "A faster loop, because there is nothing to wait for",
+          "correct": false
+        },
+        {
+          "text": "A loop that only works for small tasks",
+          "correct": false
+        }
+      ],
+      "explanation": "A development loop is only as good as its feedback. Without meaningful verification, the agent keeps changing code with no evidence of progress."
+    },
+    {
+      "question": "A test keeps failing, and the agent changes the test itself so that it passes. What does the topic say about this?",
+      "options": [
+        {
+          "text": "Changes to tests should be reviewed as carefully as changes to code, because a passing test may no longer prove the behavior you care about",
+          "correct": true
+        },
+        {
+          "text": "It is a valid fix, because the test is part of the code the agent owns",
+          "correct": false
+        },
+        {
+          "text": "It is harmless, since passing tests mean the loop worked",
+          "correct": false
+        },
+        {
+          "text": "It shows the agent should be given more retries",
+          "correct": false
+        }
+      ],
+      "explanation": "The easiest way to make a test pass is not always to fix the code. The agent might change the test or special-case the code, so test changes need review and the test must really prove the behavior."
+    },
+    {
+      "question": "The agent has tried the same fix five times and the tests still fail. What does a good loop have in place for this?",
+      "options": [
+        {
+          "text": "A limit that makes the agent stop and ask for help instead of retrying forever",
+          "correct": true
+        },
+        {
+          "text": "A rule that the agent keeps retrying until the tests pass",
+          "correct": false
+        },
+        {
+          "text": "A larger context window for the next attempt",
+          "correct": false
+        },
+        {
+          "text": "A rule that the agent finishes and reports success anyway",
+          "correct": false
+        }
+      ],
+      "explanation": "A good loop has limits and oversight, including deciding when the agent should stop and ask for help."
+    }
+  ]
+}
