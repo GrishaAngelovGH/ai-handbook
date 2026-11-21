@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent says \"Implementation completed.\" Why shouldn't you simply believe it?",
+      "options": [
+        {
+          "text": "Writing code is not the same as successfully implementing a feature, since the code, migration or API may still be wrong",
+          "correct": true
+        },
+        {
+          "text": "Agents are required to report completion after every step",
+          "correct": false
+        },
+        {
+          "text": "The agent can only judge completion if you review each line",
+          "correct": false
+        },
+        {
+          "text": "A completed message means only the frontend has been finished",
+          "correct": false
+        }
+      ],
+      "explanation": "The code might contain errors, a migration might fail, the API might return wrong data, or the frontend might not reach the backend."
+    },
+    {
+      "question": "What does the topic mean by loop engineering?",
+      "options": [
+        {
+          "text": "Deliberately designing the repeated cycle in which an agent acts, observes results, evaluates them and improves its work",
+          "correct": true
+        },
+        {
+          "text": "A standardized technical specification for how agents must run",
+          "correct": false
+        },
+        {
+          "text": "Writing code that repeats the same action many times",
+          "correct": false
+        },
+        {
+          "text": "Rebuilding the application each time the agent makes an error",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic says loop engineering is not a universal standard. In this guide it describes designing the act, observe, evaluate, improve cycle."
+    },
+    {
+      "question": "What does a developer need before trusting that a feature works?",
+      "options": [
+        {
+          "text": "Feedback from the real results, such as tests and running the application",
+          "correct": true
+        },
+        {
+          "text": "A confident statement from the agent",
+          "correct": false
+        },
+        {
+          "text": "A longer description of the feature from the agent",
+          "correct": false
+        },
+        {
+          "text": "A second prompt asking the agent whether it is sure",
+          "correct": false
+        }
+      ],
+      "explanation": "A developer needs feedback. That leads to the development loop, where results are observed and evaluated."
+    }
+  ]
+}
