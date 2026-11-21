@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export default function Home() {
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
-      <main className="max-w-5xl mx-auto px-6 py-12 md:py-24">
+      <main className="max-w-5xl mx-auto px-6 py-12">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 dark:from-white via-gray-800 dark:via-gray-800 to-gray-600 dark:to-gray-400 mb-6 leading-tight">
             Introduction to AI Agents
@@ -39,6 +39,28 @@ export default function Home() {
             >
               Glossary
             </Link>
+          </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-3 text-left">
+            <div className="rounded-xl border border-purple-200 dark:border-purple-800 bg-white dark:bg-gray-900 p-5">
+              <h3 className="font-semibold text-purple-700 dark:text-purple-300 mb-2">Story Mode</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                A step-by-step story that builds the ideas in order, from the first
+                prompt to a working project.
+              </p>
+            </div>
+            <div className="rounded-xl border border-orange-300 dark:border-orange-700 bg-white dark:bg-gray-900 p-5">
+              <h3 className="font-semibold text-orange-700 dark:text-orange-300 mb-2">Agentic Workflow</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                A practical walkthrough of the core process: the stages, and the files you create
+                at each one.
+              </p>
+            </div>
+            <div className="rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-gray-900 p-5">
+              <h3 className="font-semibold text-blue-700 dark:text-blue-300 mb-2">Glossary</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Plain-language definitions of the terms used in the guide.
+              </p>
+            </div>
           </div>
         </div>
       </main>
