@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.75,
+  "questions": [
+    {
+      "question": "Which participant is the AI application that provides the environment in which the model operates?",
+      "options": [
+        {
+          "text": "The MCP host",
+          "correct": true
+        },
+        {
+          "text": "The MCP client",
+          "correct": false
+        },
+        {
+          "text": "The MCP server",
+          "correct": false
+        },
+        {
+          "text": "The issue tracker",
+          "correct": false
+        }
+      ],
+      "explanation": "The host is the AI application, for example an AI coding environment."
+    },
+    {
+      "question": "Which participant is the component inside the host that communicates with an MCP server?",
+      "options": [
+        {
+          "text": "The MCP client",
+          "correct": true
+        },
+        {
+          "text": "The MCP host",
+          "correct": false
+        },
+        {
+          "text": "The MCP server",
+          "correct": false
+        },
+        {
+          "text": "The AI model",
+          "correct": false
+        }
+      ],
+      "explanation": "The client lives inside the host and talks to the server."
+    },
+    {
+      "question": "Which participant is a program that exposes tools, resources or prompts through the protocol, for example for GitHub or a database?",
+      "options": [
+        {
+          "text": "The MCP server",
+          "correct": true
+        },
+        {
+          "text": "The MCP client",
+          "correct": false
+        },
+        {
+          "text": "The MCP host",
+          "correct": false
+        },
+        {
+          "text": "The agent runtime",
+          "correct": false
+        }
+      ],
+      "explanation": "The server exposes capabilities, such as access to GitHub, a database, an issue tracker, documentation or internal business systems."
+    },
+    {
+      "question": "Your AI coding environment is connected through MCP to GitHub and to an internal database. Which description is correct?",
+      "options": [
+        {
+          "text": "The coding environment is the host, and the connections to GitHub and the database are MCP servers",
+          "correct": true
+        },
+        {
+          "text": "The coding environment is a server, and GitHub and the database are clients",
+          "correct": false
+        },
+        {
+          "text": "GitHub and the database are hosts, and the coding environment is a client",
+          "correct": false
+        },
+        {
+          "text": "The coding environment, GitHub and the database are all hosts",
+          "correct": false
+        }
+      ],
+      "explanation": "The host is the AI application. Each MCP server exposes one system's capabilities, such as GitHub or a database, and the host's client communicates with those servers."
+    }
+  ]
+}
