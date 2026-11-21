@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "The agent runs the test suite and a test reports \"Expected status: 201, Received status: 500\". What separates a stronger workflow from a weak one?",
+      "options": [
+        {
+          "text": "The agent investigates the error, fixes the cause and reruns the test",
+          "correct": true
+        },
+        {
+          "text": "The agent reports the failing test and stops",
+          "correct": false
+        },
+        {
+          "text": "The agent changes the expected status in the test to 500",
+          "correct": false
+        },
+        {
+          "text": "The agent assumes the failure is a temporary problem and moves on",
+          "correct": false
+        }
+      ],
+      "explanation": "A weak workflow ends at the failure. A stronger one continues: it finds that the authenticated user was not passed to the service, fixes it and runs the test again."
+    },
+    {
+      "question": "What does the loop let the agent do, according to the topic?",
+      "options": [
+        {
+          "text": "Use evidence from results instead of relying only on its initial assumptions",
+          "correct": true
+        },
+        {
+          "text": "Avoid writing tests, because errors are found while running the code",
+          "correct": false
+        },
+        {
+          "text": "Skip the planning stage for complex tasks",
+          "correct": false
+        },
+        {
+          "text": "Work without any human review",
+          "correct": false
+        }
+      ],
+      "explanation": "Each result, such as an error message, gives the agent evidence to base its next step on, not just its first guess."
+    }
+  ]
+}
