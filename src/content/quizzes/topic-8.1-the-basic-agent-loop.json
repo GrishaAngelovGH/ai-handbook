@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.75,
+  "questions": [
+    {
+      "question": "Which order of stages matches the basic agent loop?",
+      "options": [
+        {
+          "text": "Understand, plan, act, observe, evaluate",
+          "correct": true
+        },
+        {
+          "text": "Plan, understand, evaluate, act, observe",
+          "correct": false
+        },
+        {
+          "text": "Understand, act, plan, evaluate, observe",
+          "correct": false
+        },
+        {
+          "text": "Act, observe, understand, plan, evaluate",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent first understands the task and project, plans, acts, observes the results and then evaluates them."
+    },
+    {
+      "question": "In the loop, what is the difference between observing and evaluating?",
+      "options": [
+        {
+          "text": "Observing examines the results of the actions, and evaluating decides whether they satisfy the requirements",
+          "correct": true
+        },
+        {
+          "text": "Observing happens before the action, and evaluating happens after it",
+          "correct": false
+        },
+        {
+          "text": "Observing is done by the developer, and evaluating is done by the agent",
+          "correct": false
+        },
+        {
+          "text": "Observing reads the requirements, and evaluating writes the tests",
+          "correct": false
+        }
+      ],
+      "explanation": "Observe looks at what happened. Evaluate judges whether it meets the requirements."
+    },
+    {
+      "question": "The evaluation shows that the result is not correct. What happens next?",
+      "options": [
+        {
+          "text": "The agent improves the implementation and acts again",
+          "correct": true
+        },
+        {
+          "text": "The agent marks the task complete and mentions the problem",
+          "correct": false
+        },
+        {
+          "text": "The agent starts over from the understand stage with an empty context",
+          "correct": false
+        },
+        {
+          "text": "The agent stops and waits for a new objective",
+          "correct": false
+        }
+      ],
+      "explanation": "If the result is wrong, the loop goes to Improve and then Act again. It leaves the loop only when the result is correct."
+    },
+    {
+      "question": "What does the Understand stage involve?",
+      "options": [
+        {
+          "text": "Examining the task, relevant files, instructions and the current project state",
+          "correct": true
+        },
+        {
+          "text": "Writing code for the first requirement",
+          "correct": false
+        },
+        {
+          "text": "Running the tests to see what fails",
+          "correct": false
+        },
+        {
+          "text": "Choosing which tool to run first",
+          "correct": false
+        }
+      ],
+      "explanation": "Understand is about gathering the task, files, instructions and project state. Acting and tool use come later."
+    }
+  ]
+}
