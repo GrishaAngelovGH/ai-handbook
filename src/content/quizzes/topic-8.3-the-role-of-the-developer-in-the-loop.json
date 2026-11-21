@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "If the runtime manages the technical loop, what does the developer do, according to the topic?",
+      "options": [
+        {
+          "text": "Designs the conditions under which the loop produces good results, such as objectives, context, tools, permissions and tests",
+          "correct": true
+        },
+        {
+          "text": "Approves every tool request before the runtime runs it",
+          "correct": false
+        },
+        {
+          "text": "Writes the code while the agent only reviews it",
+          "correct": false
+        },
+        {
+          "text": "Nothing, once the first prompt has been sent",
+          "correct": false
+        }
+      ],
+      "explanation": "The developer sets up what the loop needs: clear objectives, relevant context, acceptance criteria, tools, permissions, automated tests, constraints and review of important decisions."
+    },
+    {
+      "question": "Which of these is something the developer provides so the agent can check its own work?",
+      "options": [
+        {
+          "text": "Automated tests and acceptance criteria",
+          "correct": true
+        },
+        {
+          "text": "A longer prompt describing how confident the agent should be",
+          "correct": false
+        },
+        {
+          "text": "A larger context window",
+          "correct": false
+        },
+        {
+          "text": "A list of the files the agent is not allowed to read",
+          "correct": false
+        }
+      ],
+      "explanation": "Tests and acceptance criteria give the agent something to check results against. Permissions limit what the agent may do, which is a different job."
+    },
+    {
+      "question": "A prompt tells the agent to inspect the existing code first, follow the project instructions, run the tests afterwards and report what was verified. What does this prompt do?",
+      "options": [
+        {
+          "text": "It establishes expectations for the workflow, while the runtime handles the tool interactions",
+          "correct": true
+        },
+        {
+          "text": "It replaces the need for acceptance criteria",
+          "correct": false
+        },
+        {
+          "text": "It makes the runtime execute the steps in that order",
+          "correct": false
+        },
+        {
+          "text": "It guarantees that the agent will not make mistakes",
+          "correct": false
+        }
+      ],
+      "explanation": "The developer can describe the desired workflow. The prompt sets expectations, and the runtime carries out the actual tool operations."
+    }
+  ]
+}
