@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the difference between acting and verifying?",
+      "options": [
+        {
+          "text": "Acting makes the change, and verifying checks with evidence that the change does what it should",
+          "correct": true
+        },
+        {
+          "text": "Acting is done by the agent, and verifying is always done by the developer",
+          "correct": false
+        },
+        {
+          "text": "Acting is writing tests, and verifying is writing the implementation",
+          "correct": false
+        },
+        {
+          "text": "Acting happens before planning, and verifying happens after the release",
+          "correct": false
+        }
+      ],
+      "explanation": "Acting is creating or changing something. Verifying is checking, with tests or other evidence, that the result works as intended."
+    },
+    {
+      "question": "While working on the authentication feature, which of these is verifying and not just acting?",
+      "options": [
+        {
+          "text": "Running the login tests and checking that invalid credentials are rejected",
+          "correct": true
+        },
+        {
+          "text": "Adding a new test file for the login behavior",
+          "correct": false
+        },
+        {
+          "text": "Editing the login function to handle invalid credentials",
+          "correct": false
+        },
+        {
+          "text": "Creating the endpoint that protected pages will call",
+          "correct": false
+        }
+      ],
+      "explanation": "Verifying means checking, with evidence, that the result works. Writing a test, editing code and creating an endpoint all make or change something. A test only becomes verification when it is run and its result is observed."
+    },
+    {
+      "question": "The agent tells you the feature is complete. What makes the statement trustworthy?",
+      "options": [
+        {
+          "text": "It lists what was run and checked, such as tests and specific behaviors",
+          "correct": true
+        },
+        {
+          "text": "It is written confidently and in detail",
+          "correct": false
+        },
+        {
+          "text": "It says that the code follows best practices",
+          "correct": false
+        },
+        {
+          "text": "It comes from the same agent that wrote the code",
+          "correct": false
+        }
+      ],
+      "explanation": "A claim becomes meaningful when it is supported by verification: what was run, and what was observed."
+    }
+  ]
+}
