@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "An agent knows how a testing framework works, but its environment gives it no way to run commands. What can it do?",
+      "options": [
+        {
+          "text": "Explain how to run the tests, but not run them itself",
+          "correct": true
+        },
+        {
+          "text": "Run the tests, because it knows how",
+          "correct": false
+        },
+        {
+          "text": "Run the tests only if you ask in capital letters",
+          "correct": false
+        },
+        {
+          "text": "Run the tests after it has read the documentation again",
+          "correct": false
+        }
+      ],
+      "explanation": "Knowing how to run tests is not the same as being able to run them. A tool for running commands is what turns the knowledge into an action."
+    },
+    {
+      "question": "What do tools do, according to the topic?",
+      "options": [
+        {
+          "text": "They turn capabilities into actions",
+          "correct": true
+        },
+        {
+          "text": "They replace the need for knowledge",
+          "correct": false
+        },
+        {
+          "text": "They give the agent a larger context window",
+          "correct": false
+        },
+        {
+          "text": "They make the agent's answers more certain",
+          "correct": false
+        }
+      ],
+      "explanation": "Knowing something and being able to do it are separate. Tools connect the two."
+    }
+  ]
+}
