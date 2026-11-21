@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You ask the agent to implement task creation, run the tests and fix any failures. Do you need to send a new message after each tool operation?",
+      "options": [
+        {
+          "text": "No. The runtime executes the model's requests and returns the results, and the model decides what to do next",
+          "correct": true
+        },
+        {
+          "text": "Yes. The agent stops after every action and waits for your next instruction",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only after the tests fail",
+          "correct": false
+        },
+        {
+          "text": "No. The model runs the commands itself without any runtime",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent runtime usually manages the technical loop: the model requests an action, the runtime executes it, and the result goes back to the model, which decides the next step."
+    },
+    {
+      "question": "In the example, what does the agent runtime do?",
+      "options": [
+        {
+          "text": "It executes the operations the model requests, such as reading files, editing code and running tests, and returns the results",
+          "correct": true
+        },
+        {
+          "text": "It decides which part of the code should be changed next",
+          "correct": false
+        },
+        {
+          "text": "It writes the tests and the implementation",
+          "correct": false
+        },
+        {
+          "text": "It reviews the results and approves the final change",
+          "correct": false
+        }
+      ],
+      "explanation": "The model decides what to do and requests a tool. The runtime performs the operation and returns the result."
+    },
+    {
+      "question": "Why do the tests in the example run more than once?",
+      "options": [
+        {
+          "text": "Two tests failed, so the agent investigated, changed the implementation and ran them again until they passed",
+          "correct": true
+        },
+        {
+          "text": "The runtime always runs tests twice to be sure",
+          "correct": false
+        },
+        {
+          "text": "You asked the agent to rerun them after each message",
+          "correct": false
+        },
+        {
+          "text": "The first run only checked that the test command works",
+          "correct": false
+        }
+      ],
+      "explanation": "The result of the first run showed two failures. The model used that evidence to fix the implementation and the tests were run again."
+    }
+  ]
+}
