@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is a hook, according to the topic?",
+      "options": [
+        {
+          "text": "An action configured to run automatically at a specific point in the agent's workflow, such as after a file is modified",
+          "correct": true
+        },
+        {
+          "text": "A reusable package of instructions the agent loads when a task matches",
+          "correct": false
+        },
+        {
+          "text": "A rule in the instruction file that the agent is asked to follow",
+          "correct": false
+        },
+        {
+          "text": "A tool that lets the agent connect to external systems",
+          "correct": false
+        }
+      ],
+      "explanation": "Hooks run automatically at specific points, for example before a command, after a file change, or before a task is completed. Skills, instruction files and tools are different things."
+    },
+    {
+      "question": "Your team must always format files after the agent edits them. Why might a hook be a safer choice than a line in the instruction file?",
+      "options": [
+        {
+          "text": "An instruction is a request that the agent can forget or misread, while a hook runs whenever the event happens",
+          "correct": true
+        },
+        {
+          "text": "A hook can format files better than the agent can",
+          "correct": false
+        },
+        {
+          "text": "Instruction files are not loaded when the agent edits files",
+          "correct": false
+        },
+        {
+          "text": "A hook is read by the agent more carefully than an instruction",
+          "correct": false
+        }
+      ],
+      "explanation": "Instructions and skills are requests, so the agent usually follows them but can forget or decide they don't apply. A hook is not a request. When the event happens, it runs."
+    },
+    {
+      "question": "A skill says \"whenever you implement an API endpoint, run the relevant tests\". How does a hook differ from that skill?",
+      "options": [
+        {
+          "text": "The skill provides reusable knowledge and procedure, while a hook is an automatically triggered action",
+          "correct": true
+        },
+        {
+          "text": "The skill runs automatically, while a hook must be requested by the agent",
+          "correct": false
+        },
+        {
+          "text": "The hook gives the agent the procedure, and the skill only runs it",
+          "correct": false
+        },
+        {
+          "text": "They are the same, but the hook is stored in a different file",
+          "correct": false
+        }
+      ],
+      "explanation": "A skill is knowledge the agent applies when it decides to. A hook is an action that fires on an event, whether or not the agent remembers."
+    }
+  ]
+}
