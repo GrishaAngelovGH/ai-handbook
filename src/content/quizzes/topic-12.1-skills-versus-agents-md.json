@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "Which of these belongs in a skill and not in AGENTS.md?",
+      "options": [
+        {
+          "text": "The step-by-step procedure for writing a database migration",
+          "correct": true
+        },
+        {
+          "text": "Use TypeScript strict mode in this project",
+          "correct": false
+        },
+        {
+          "text": "Ask before introducing major dependencies",
+          "correct": false
+        },
+        {
+          "text": "Follow the existing naming conventions",
+          "correct": false
+        }
+      ],
+      "explanation": "AGENTS.md holds the general rules of how we work. A skill describes how to perform one particular type of work, such as a migration."
+    },
+    {
+      "question": "Which of these describes how the application itself works, as opposed to how we work or how to perform a procedure?",
+      "options": [
+        {
+          "text": "The project documentation (the docs folder)",
+          "correct": true
+        },
+        {
+          "text": "AGENTS.md",
+          "correct": false
+        },
+        {
+          "text": "A skill",
+          "correct": false
+        },
+        {
+          "text": "The current task",
+          "correct": false
+        }
+      ],
+      "explanation": "AGENTS.md is how we work in this organization, documentation is how the application works, a skill is how to perform a specific procedure, and the current task is what to accomplish right now. Skill formats and loading differ between tools."
+    }
+  ]
+}
