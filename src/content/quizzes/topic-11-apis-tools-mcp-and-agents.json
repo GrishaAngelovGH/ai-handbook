@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent needs to create a project in the task management app, using MCP. In which order does the request pass through the layers?",
+      "options": [
+        {
+          "text": "Agent, tool, MCP client, MCP server, API, application, database",
+          "correct": true
+        },
+        {
+          "text": "Agent, MCP server, MCP client, tool, application, API, database",
+          "correct": false
+        },
+        {
+          "text": "Agent, tool, API, MCP client, MCP server, application, database",
+          "correct": false
+        },
+        {
+          "text": "Agent, application, tool, MCP client, MCP server, API, database",
+          "correct": false
+        }
+      ],
+      "explanation": "The agent decides, a tool provides the capability, the MCP client and server standardize how the tool is exposed, an API carries the request to the application, and the application validates it and stores the project in the database. MCP is optional, and an agent can use tools through other mechanisms."
+    },
+    {
+      "question": "A teammate asks whether MCP, tools and APIs compete with each other. What does the topic say?",
+      "options": [
+        {
+          "text": "They are not competing technologies. They solve different problems",
+          "correct": true
+        },
+        {
+          "text": "MCP replaces both tools and APIs",
+          "correct": false
+        },
+        {
+          "text": "APIs replace tools once MCP is used",
+          "correct": false
+        },
+        {
+          "text": "Only one of the three can be used in a project",
+          "correct": false
+        }
+      ],
+      "explanation": "Each has a different responsibility: tools provide capabilities, MCP standardizes how they are exposed, and APIs are how an application is reached."
+    },
+    {
+      "question": "Does an agent need MCP to use tools?",
+      "options": [
+        {
+          "text": "No. MCP is optional, and tools can be provided through other integration mechanisms",
+          "correct": true
+        },
+        {
+          "text": "Yes. Tools only work when exposed through MCP",
+          "correct": false
+        },
+        {
+          "text": "Yes. Without MCP the agent cannot call an API",
+          "correct": false
+        },
+        {
+          "text": "No. Agents never use tools directly",
+          "correct": false
+        }
+      ],
+      "explanation": "The important idea is that an agent needs some way to interact with the environment it works in. MCP is one standard way to do it."
+    }
+  ]
+}
