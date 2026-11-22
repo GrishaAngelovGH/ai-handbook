@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the difference between an API and MCP, according to the topic?",
+      "options": [
+        {
+          "text": "An API exposes functionality through an interface, and MCP is a protocol that standardizes how AI applications discover and use capabilities",
+          "correct": true
+        },
+        {
+          "text": "An API is for humans, and MCP is for databases",
+          "correct": false
+        },
+        {
+          "text": "MCP is a newer version of an API",
+          "correct": false
+        },
+        {
+          "text": "They are two names for the same thing",
+          "correct": false
+        }
+      ],
+      "explanation": "An API is an interface to some functionality. MCP defines a standard way for AI applications to find and interact with capabilities."
+    },
+    {
+      "question": "An MCP server connects the agent to the issue tracker. What might the server itself use to talk to the tracker?",
+      "options": [
+        {
+          "text": "An ordinary REST API, a database, or another service",
+          "correct": true
+        },
+        {
+          "text": "Nothing. An MCP server cannot call an API",
+          "correct": false
+        },
+        {
+          "text": "Only another MCP server",
+          "correct": false
+        },
+        {
+          "text": "The AI model, which calls the tracker directly",
+          "correct": false
+        }
+      ],
+      "explanation": "An MCP server can communicate with an ordinary REST API, a database or another service. The agent interacts through the capabilities the server exposes."
+    },
+    {
+      "question": "In the diagram, which component comes directly between the MCP client and the issue tracker's API?",
+      "options": [
+        {
+          "text": "The MCP server",
+          "correct": true
+        },
+        {
+          "text": "The AI agent",
+          "correct": false
+        },
+        {
+          "text": "The issue tracker",
+          "correct": false
+        },
+        {
+          "text": "The MCP host",
+          "correct": false
+        }
+      ],
+      "explanation": "The chain is AI agent, MCP client, MCP server, issue tracker API, issue tracker."
+    }
+  ]
+}
