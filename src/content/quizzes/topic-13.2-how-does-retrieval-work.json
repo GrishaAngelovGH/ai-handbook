@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Which order matches how a typical RAG system prepares and uses its knowledge?",
+      "options": [
+        {
+          "text": "Collect documents, split them into chunks, convert chunks into embeddings, store them in an index, then embed the query, retrieve relevant sections and supply them to the model",
+          "correct": true
+        },
+        {
+          "text": "Embed the query, collect documents, split them into chunks, store them in an index, then retrieve relevant sections",
+          "correct": false
+        },
+        {
+          "text": "Split documents into chunks, supply them all to the model, then convert them into embeddings",
+          "correct": false
+        },
+        {
+          "text": "Collect documents, retrieve relevant sections, then split them into chunks and store them",
+          "correct": false
+        }
+      ],
+      "explanation": "The knowledge is prepared ahead of time, with collecting, splitting, embedding and indexing. Each query is then embedded, relevant sections are retrieved and supplied to the model."
+    },
+    {
+      "question": "What is an embedding?",
+      "options": [
+        {
+          "text": "A numerical representation of information that helps systems compare semantic similarity",
+          "correct": true
+        },
+        {
+          "text": "A short summary of a document written by the model",
+          "correct": false
+        },
+        {
+          "text": "A copy of a document stored in the context window",
+          "correct": false
+        },
+        {
+          "text": "A keyword used to look up a document",
+          "correct": false
+        }
+      ],
+      "explanation": "Embeddings let a system compare information by meaning."
+    },
+    {
+      "question": "You search for \"who is allowed to delete a project\" and RAG finds a section titled \"Authorization rules for removing projects\". Why can it find it without sharing exact words?",
+      "options": [
+        {
+          "text": "Retrieval compares the meaning of the query and the sections, not just exact keyword matches",
+          "correct": true
+        },
+        {
+          "text": "The model rewrites the titles of the sections before searching",
+          "correct": false
+        },
+        {
+          "text": "RAG only searches titles that match a list of known synonyms",
+          "correct": false
+        },
+        {
+          "text": "RAG always returns every section and lets the model pick",
+          "correct": false
+        }
+      ],
+      "explanation": "Because queries and sections are compared as embeddings, retrieval works on meaning, not only on exact keyword matches."
+    }
+  ]
+}
