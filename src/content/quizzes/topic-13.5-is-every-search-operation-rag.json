@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "An agent uses a text-search tool to find a function name in the codebase. Is that a dedicated RAG implementation?",
+      "options": [
+        {
+          "text": "Not necessarily. It is retrieval in a broad sense, but a dedicated RAG implementation usually uses semantic search, often with embeddings",
+          "correct": true
+        },
+        {
+          "text": "Yes. Any search the agent runs is RAG",
+          "correct": false
+        },
+        {
+          "text": "No. Searching files is not retrieval at all",
+          "correct": false
+        },
+        {
+          "text": "Yes, as long as the search results are supplied to the model",
+          "correct": false
+        }
+      ],
+      "explanation": "Text search retrieves information, but a dedicated RAG implementation usually retrieves by meaning with semantic search and supplies the results to the model."
+    },
+    {
+      "question": "Why does the topic say this distinction matters?",
+      "options": [
+        {
+          "text": "We don't want to build a complex RAG system when ordinary code search is already sufficient",
+          "correct": true
+        },
+        {
+          "text": "Text search cannot be used by agents",
+          "correct": false
+        },
+        {
+          "text": "RAG is always faster than ordinary search",
+          "correct": false
+        },
+        {
+          "text": "Ordinary search cannot find anything in large codebases",
+          "correct": false
+        }
+      ],
+      "explanation": "Knowing the difference stops us from building more than the task needs."
+    },
+    {
+      "question": "Which feature usually separates a dedicated RAG system from ordinary text search?",
+      "options": [
+        {
+          "text": "It retrieves by meaning, using semantic search and often embeddings",
+          "correct": true
+        },
+        {
+          "text": "It only searches file names",
+          "correct": false
+        },
+        {
+          "text": "It searches the web instead of the project",
+          "correct": false
+        },
+        {
+          "text": "It requires a human to choose the results",
+          "correct": false
+        }
+      ],
+      "explanation": "Semantic search finds content with similar meaning, not just exact matches."
+    }
+  ]
+}
