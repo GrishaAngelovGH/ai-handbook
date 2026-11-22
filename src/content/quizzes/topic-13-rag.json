@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "The application has grown to hundreds of documentation files, thousands of API descriptions and a large internal knowledge base. Why can't we simply include everything in the agent's context each time?",
+      "options": [
+        {
+          "text": "It would not reasonably fit in the context window, and the agent only needs the information relevant to the current task",
+          "correct": true
+        },
+        {
+          "text": "The agent would have to be told to ignore most of it, which is not possible",
+          "correct": false
+        },
+        {
+          "text": "A large knowledge base can only be used by a separate, specially trained model",
+          "correct": false
+        },
+        {
+          "text": "Documentation changes too often for the agent to read it",
+          "correct": false
+        }
+      ],
+      "explanation": "We cannot reasonably include everything every time. We need a way to retrieve only the information relevant to the task, which is what RAG provides."
+    },
+    {
+      "question": "What does RAG stand for?",
+      "options": [
+        {
+          "text": "Retrieval-Augmented Generation",
+          "correct": true
+        },
+        {
+          "text": "Reasoning and Generation",
+          "correct": false
+        },
+        {
+          "text": "Random Access Generation",
+          "correct": false
+        },
+        {
+          "text": "Resource-Aware Gateway",
+          "correct": false
+        }
+      ],
+      "explanation": "RAG is Retrieval-Augmented Generation: information is retrieved and supplied to the model when it generates an answer."
+    }
+  ]
+}
