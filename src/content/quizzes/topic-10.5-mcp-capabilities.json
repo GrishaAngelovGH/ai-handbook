@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "An MCP server lets the agent create an issue in the tracker. Which MCP capability is that?",
+      "options": [
+        {
+          "text": "A tool, an action the model can invoke",
+          "correct": true
+        },
+        {
+          "text": "A resource, data exposed to the AI application",
+          "correct": false
+        },
+        {
+          "text": "A prompt, a reusable template exposed by a server",
+          "correct": false
+        },
+        {
+          "text": "A client, the part of the host that talks to servers",
+          "correct": false
+        }
+      ],
+      "explanation": "Tools are actions, such as creating an issue. Resources are data, such as project documentation. Prompts are reusable templates, such as one that generates a bug report."
+    },
+    {
+      "question": "You connect ten MCP servers \"just in case\", but your current task uses only one. What is the cost, according to the topic?",
+      "options": [
+        {
+          "text": "Each server's description of what it can do takes up space in the context window, which can crowd out what the agent needs for the task",
+          "correct": true
+        },
+        {
+          "text": "The agent can use only one server at a time, so nine are wasted",
+          "correct": false
+        },
+        {
+          "text": "The servers slow down the issue tracker",
+          "correct": false
+        },
+        {
+          "text": "There is no cost, because unused servers are ignored",
+          "correct": false
+        }
+      ],
+      "explanation": "Each connected server tells the agent what it can do, and those descriptions use context window space. Connect only what the work needs."
+    },
+    {
+      "question": "Why should you check where an MCP server comes from before connecting it?",
+      "options": [
+        {
+          "text": "It is software that acts on your behalf, so a server from an unknown source could expose sensitive data or behave unexpectedly",
+          "correct": true
+        },
+        {
+          "text": "Servers from unknown sources cannot be installed",
+          "correct": false
+        },
+        {
+          "text": "An unknown server makes the agent forget its instructions",
+          "correct": false
+        },
+        {
+          "text": "Only servers from the AI vendor follow the protocol",
+          "correct": false
+        }
+      ],
+      "explanation": "The same principle as with permissions applies: trust only servers whose source you know."
+    }
+  ]
+}
