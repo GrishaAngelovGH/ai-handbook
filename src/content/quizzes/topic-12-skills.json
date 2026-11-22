@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "Every time you add an API endpoint, you repeat the same steps: inspect existing endpoints, add validation, write tests, update the API documentation. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Create a skill, a reusable package of instructions for this type of task",
+          "correct": true
+        },
+        {
+          "text": "Add the steps to every prompt you write",
+          "correct": false
+        },
+        {
+          "text": "Move all the steps into the project documentation",
+          "correct": false
+        },
+        {
+          "text": "Wait for the agent to learn the procedure on its own",
+          "correct": false
+        }
+      ],
+      "explanation": "A skill is a reusable package of instructions, knowledge and sometimes supporting resources that helps an agent perform a particular type of task."
+    },
+    {
+      "question": "How does the agent decide whether to use a skill?",
+      "options": [
+        {
+          "text": "It sees the skill's short description first, and the full instructions are loaded only when the skill matches the task",
+          "correct": true
+        },
+        {
+          "text": "It reads every skill in full at the start of each session",
+          "correct": false
+        },
+        {
+          "text": "It uses a skill only when you name it in your message",
+          "correct": false
+        },
+        {
+          "text": "It chooses the skill with the longest instructions",
+          "correct": false
+        }
+      ],
+      "explanation": "Only the short descriptions are in the context until a skill is needed. That is why fifty skills do not fill the agent's context."
+    },
+    {
+      "question": "A skill's description just says \"Helps with code\". What is the likely problem?",
+      "options": [
+        {
+          "text": "The agent won't recognize when the skill applies to the current task",
+          "correct": true
+        },
+        {
+          "text": "The skill's instructions will be loaded twice",
+          "correct": false
+        },
+        {
+          "text": "The agent will use the skill for every task",
+          "correct": false
+        },
+        {
+          "text": "The skill cannot be saved",
+          "correct": false
+        }
+      ],
+      "explanation": "The description is how the agent matches a skill to a task, so a vague description means the agent will not recognize when to use it."
+    }
+  ]
+}
