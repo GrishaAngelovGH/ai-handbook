@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent is asked to find the highest-priority open issues and implement the simplest one. Who decides which issue to implement?",
+      "options": [
+        {
+          "text": "The agent, which evaluates the issues it received and chooses one",
+          "correct": true
+        },
+        {
+          "text": "The MCP server, which picks the simplest issue",
+          "correct": false
+        },
+        {
+          "text": "The issue tracker, which ranks the issues by difficulty",
+          "correct": false
+        },
+        {
+          "text": "The MCP client, which chooses based on the standard",
+          "correct": false
+        }
+      ],
+      "explanation": "MCP does not make the agent intelligent. It provides access to the issues, and the agent still interprets the information and decides what to do."
+    },
+    {
+      "question": "In the example, what does the MCP server do?",
+      "options": [
+        {
+          "text": "It communicates with the issue tracker and returns the results to the agent",
+          "correct": true
+        },
+        {
+          "text": "It reads the codebase and implements the feature",
+          "correct": false
+        },
+        {
+          "text": "It evaluates the issues and chooses a task",
+          "correct": false
+        },
+        {
+          "text": "It decides which tools the agent is allowed to use",
+          "correct": false
+        }
+      ],
+      "explanation": "The server is the connection to the issue tracker. The agent evaluates the issues and inspects the codebase."
+    },
+    {
+      "question": "What does MCP provide in the example?",
+      "options": [
+        {
+          "text": "A standardized way to access external capabilities",
+          "correct": true
+        },
+        {
+          "text": "A way to make the agent choose better tasks",
+          "correct": false
+        },
+        {
+          "text": "A replacement for the agent's own tools for reading code",
+          "correct": false
+        },
+        {
+          "text": "A guarantee that the issue tracker returns correct data",
+          "correct": false
+        }
+      ],
+      "explanation": "MCP standardizes access to external capabilities. The agent's decisions stay with the agent."
+    }
+  ]
+}
