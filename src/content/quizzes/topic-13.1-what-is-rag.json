@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is RAG?",
+      "options": [
+        {
+          "text": "An approach where relevant external information is retrieved and supplied to the model when it generates an answer",
+          "correct": true
+        },
+        {
+          "text": "A way of training the model on the project's documentation",
+          "correct": false
+        },
+        {
+          "text": "A larger version of the context window",
+          "correct": false
+        },
+        {
+          "text": "A tool for writing documentation",
+          "correct": false
+        }
+      ],
+      "explanation": "Instead of expecting the model to know everything, we give it access to a knowledge source and supply what is relevant."
+    },
+    {
+      "question": "The agent is asked \"How does our application handle project ownership?\" Which step makes this a RAG example?",
+      "options": [
+        {
+          "text": "A retrieval system searches the documentation and supplies the relevant results to the model as context",
+          "correct": true
+        },
+        {
+          "text": "The model recalls the answer from what it learned during training",
+          "correct": false
+        },
+        {
+          "text": "The agent asks you to paste all the documentation into the conversation",
+          "correct": false
+        },
+        {
+          "text": "The agent rewrites the documentation before answering",
+          "correct": false
+        }
+      ],
+      "explanation": "In the example, retrieval finds the database model, the authorization rules, a decision record and the service implementation, and these are supplied as context for the answer."
+    },
+    {
+      "question": "Why does RAG help when a model doesn't already know your project's details?",
+      "options": [
+        {
+          "text": "The model can answer from the retrieved information, not from what it happens to know",
+          "correct": true
+        },
+        {
+          "text": "The model is updated with the new information permanently",
+          "correct": false
+        },
+        {
+          "text": "The model no longer needs a context window",
+          "correct": false
+        },
+        {
+          "text": "The model becomes less likely to be asked questions",
+          "correct": false
+        }
+      ],
+      "explanation": "The retrieved results are supplied as context, so the answer is based on the retrieved information."
+    }
+  ]
+}
