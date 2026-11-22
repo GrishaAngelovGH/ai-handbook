@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "You ask the agent \"Find where project ownership is validated\" and it searches the codebase and reads the relevant files. Which option from the topic is this?",
+      "options": [
+        {
+          "text": "Using retrieval already provided by the development environment",
+          "correct": true
+        },
+        {
+          "text": "Connecting an existing knowledge source through an integration",
+          "correct": false
+        },
+        {
+          "text": "Building your own RAG system with a vector database",
+          "correct": false
+        },
+        {
+          "text": "Training the model on your codebase",
+          "correct": false
+        }
+      ],
+      "explanation": "File and code search that the environment already provides is retrieval in practice, even if it is not a dedicated semantic RAG implementation."
+    },
+    {
+      "question": "Your company already has an internal knowledge base with search. What is the topic's approach for making it available to the agent?",
+      "options": [
+        {
+          "text": "Connect it through an integration, for example one that exposes a search capability through MCP",
+          "correct": true
+        },
+        {
+          "text": "Copy all its pages into the agent's instruction file",
+          "correct": false
+        },
+        {
+          "text": "Build a new vector database and move the content into it first",
+          "correct": false
+        },
+        {
+          "text": "Retrain the model on the knowledge base",
+          "correct": false
+        }
+      ],
+      "explanation": "The retrieval system already exists, so we are simply making it accessible to the agent. The agent asks it for relevant documentation and uses the results as context."
+    },
+    {
+      "question": "In the custom RAG pipeline, which part happens ahead of time and which part happens each time the agent needs information?",
+      "options": [
+        {
+          "text": "Ahead of time, the documentation is processed, chunked, embedded and stored. Each time, the agent's question is sent to a retrieval service that returns relevant sections",
+          "correct": true
+        },
+        {
+          "text": "Ahead of time, the agent's question is embedded. Each time, the documentation is chunked",
+          "correct": false
+        },
+        {
+          "text": "Everything happens each time the agent asks a question",
+          "correct": false
+        },
+        {
+          "text": "Everything happens once, and the agent never queries the system again",
+          "correct": false
+        }
+      ],
+      "explanation": "Preparing the knowledge is done ahead of time. Using it, by querying the retrieval service, happens whenever the agent needs information."
+    }
+  ]
+}
