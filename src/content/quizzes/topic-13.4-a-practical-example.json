@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "You ask \"How does the billing module calculate subscription renewals?\" and there are 500 pages of internal documentation. What does the retrieval system do?",
+      "options": [
+        {
+          "text": "Finds the relevant documentation sections and provides them to the agent as context",
+          "correct": true
+        },
+        {
+          "text": "Gives the agent all 500 pages so nothing is missed",
+          "correct": false
+        },
+        {
+          "text": "Writes the answer itself and sends it to you",
+          "correct": false
+        },
+        {
+          "text": "Asks you which pages the agent should read",
+          "correct": false
+        }
+      ],
+      "explanation": "Instead of giving the agent every page, retrieval finds only the sections relevant to the question, and the agent uses them to answer or do the work."
+    },
+    {
+      "question": "Why is it better not to give the agent all 500 pages?",
+      "options": [
+        {
+          "text": "They would use up a large part of the context window, leaving less room for the task, and most of what the agent reads would not be relevant",
+          "correct": true
+        },
+        {
+          "text": "Agents are not allowed to read more than 100 pages",
+          "correct": false
+        },
+        {
+          "text": "The agent would have to be retrained on each page",
+          "correct": false
+        },
+        {
+          "text": "Long documentation is not accurate",
+          "correct": false
+        }
+      ],
+      "explanation": "This follows from the context window and relevant-context principles from earlier topics: give the agent the information that is relevant to the current task."
+    }
+  ]
+}
