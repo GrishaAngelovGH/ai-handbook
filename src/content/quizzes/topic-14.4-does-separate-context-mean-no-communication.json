@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "A subagent works in its own context. Does that mean the main agent gets nothing from it?",
+      "options": [
+        {
+          "text": "No. The subagent returns things such as summaries, recommendations, code changes, test results and findings",
+          "correct": true
+        },
+        {
+          "text": "Yes. The contexts are completely isolated, so the main agent must repeat the work",
+          "correct": false
+        },
+        {
+          "text": "Yes. The main agent only learns whether the subagent finished",
+          "correct": false
+        },
+        {
+          "text": "No. The main agent reads the subagent's full context window",
+          "correct": false
+        }
+      ],
+      "explanation": "Separate context does not mean no communication. The main agent still needs information from its subagents, and that information becomes available to it."
+    },
+    {
+      "question": "What does the main agent NOT necessarily need to receive?",
+      "options": [
+        {
+          "text": "The entire detailed interaction history of every subagent",
+          "correct": true
+        },
+        {
+          "text": "The relevant findings of a subagent",
+          "correct": false
+        },
+        {
+          "text": "The test results of a subagent",
+          "correct": false
+        },
+        {
+          "text": "The code changes a subagent made",
+          "correct": false
+        }
+      ],
+      "explanation": "The main agent gets what it needs for the overall task, while the detailed history of each subagent can stay in that subagent's context."
+    }
+  ]
+}
