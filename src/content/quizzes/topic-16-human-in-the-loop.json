@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "If an agent can plan, code, test and fix problems, why does a developer still need to be involved?",
+      "options": [
+        {
+          "text": "Not every decision should be delegated, such as product direction, security, privacy, architecture and production changes",
+          "correct": true
+        },
+        {
+          "text": "Agents cannot run tests without a developer starting them",
+          "correct": false
+        },
+        {
+          "text": "Agents are not allowed to write code without a developer typing it",
+          "correct": false
+        },
+        {
+          "text": "The developer must approve every single action the agent takes",
+          "correct": false
+        }
+      ],
+      "explanation": "Human-in-the-loop means designing the workflow so that a human takes part in important decisions or actions."
+    },
+    {
+      "question": "An agent asks permission for every small action, and the developer has started approving without reading. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Let routine, low-risk actions run automatically and save human attention for the decisions that matter",
+          "correct": true
+        },
+        {
+          "text": "Keep asking for every action, since more approvals are always safer",
+          "correct": false
+        },
+        {
+          "text": "Turn off approvals completely",
+          "correct": false
+        },
+        {
+          "text": "Ask the agent to approve its own actions",
+          "correct": false
+        }
+      ],
+      "explanation": "Approval only works if the human actually looks. Too many requests make people approve without reading."
+    },
+    {
+      "question": "The agent's code change looks plausible and the tests pass. Who is responsible for what gets merged?",
+      "options": [
+        {
+          "text": "The developer, because a change that looks plausible isn't necessarily correct",
+          "correct": true
+        },
+        {
+          "text": "The agent, since it wrote and tested the change",
+          "correct": false
+        },
+        {
+          "text": "The test suite, once it passes",
+          "correct": false
+        },
+        {
+          "text": "Nobody, if the agent had the right permissions",
+          "correct": false
+        }
+      ],
+      "explanation": "The developer remains responsible for what gets merged. An agent should have enough autonomy to be useful, but not unlimited authority."
+    }
+  ]
+}
