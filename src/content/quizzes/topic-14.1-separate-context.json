@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "A backend subagent inspects 30 source files, reads database models and examines services. What does it return to the main agent?",
+      "options": [
+        {
+          "text": "A concise summary: relevant files, existing patterns, recommended changes, constraints and potential problems",
+          "correct": true
+        },
+        {
+          "text": "The full record of everything it read, so nothing is missed",
+          "correct": false
+        },
+        {
+          "text": "Only the final code changes, with no explanation",
+          "correct": false
+        },
+        {
+          "text": "Nothing. The main agent reads the same files itself",
+          "correct": false
+        }
+      ],
+      "explanation": "The subagent does the investigation in its own context and returns a summary, so the main agent receives the result without processing the whole investigation history."
+    },
+    {
+      "question": "What is the benefit of a subagent having its own separate context window?",
+      "options": [
+        {
+          "text": "The main agent's context stays focused on the overall objective",
+          "correct": true
+        },
+        {
+          "text": "The subagent can see everything the main agent has seen",
+          "correct": false
+        },
+        {
+          "text": "The main agent no longer has a context window",
+          "correct": false
+        },
+        {
+          "text": "The subagent doesn't need any instructions",
+          "correct": false
+        }
+      ],
+      "explanation": "The investigation fills the subagent's context, not the main agent's, so the main agent keeps room for the overall task."
+    },
+    {
+      "question": "Does the main agent need every detail the subagent found?",
+      "options": [
+        {
+          "text": "Probably not. It needs the useful result, not the entire investigation",
+          "correct": true
+        },
+        {
+          "text": "Yes. Otherwise it cannot trust the result",
+          "correct": false
+        },
+        {
+          "text": "Yes. Subagents always return everything they read",
+          "correct": false
+        },
+        {
+          "text": "No. It does not need the result at all",
+          "correct": false
+        }
+      ],
+      "explanation": "The main agent needs enough to coordinate the work. Details that only matter for the investigation can stay in the subagent's context."
+    }
+  ]
+}
