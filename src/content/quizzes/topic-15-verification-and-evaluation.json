@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "The agent implements project deletion. The endpoint works and the database removes the project, but data belonging to another user is also removed. What does the topic say about this result?",
+      "options": [
+        {
+          "text": "Technically the operation succeeded, but functionally it is a serious failure",
+          "correct": true
+        },
+        {
+          "text": "It is a success, because the endpoint and the database both worked",
+          "correct": false
+        },
+        {
+          "text": "It is a compilation error that the compiler failed to report",
+          "correct": false
+        },
+        {
+          "text": "It is acceptable as long as the main user's project was removed",
+          "correct": false
+        }
+      ],
+      "explanation": "A feature can compile and run and still be incorrect. We need a way to evaluate the quality of the result."
+    },
+    {
+      "question": "Why is a successful compilation not enough to know the agent did good work?",
+      "options": [
+        {
+          "text": "A feature can compile and still be incorrect",
+          "correct": true
+        },
+        {
+          "text": "Compilation is unreliable for AI-written code",
+          "correct": false
+        },
+        {
+          "text": "Compilation checks only the style of the code",
+          "correct": false
+        },
+        {
+          "text": "Agents do not compile their code",
+          "correct": false
+        }
+      ],
+      "explanation": "Compiling shows the code is valid, not that it does the right thing."
+    },
+    {
+      "question": "Which question does this topic ask?",
+      "options": [
+        {
+          "text": "How do we know the agent is doing good work?",
+          "correct": true
+        },
+        {
+          "text": "How do we make the agent faster?",
+          "correct": false
+        },
+        {
+          "text": "How do we give the agent more tools?",
+          "correct": false
+        },
+        {
+          "text": "How do we reduce the size of the context?",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic introduces verification and evaluation as the way to answer how we know the agent is doing good work."
+    }
+  ]
+}
