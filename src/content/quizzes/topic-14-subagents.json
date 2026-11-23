@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is a subagent?",
+      "options": [
+        {
+          "text": "An agent assigned a more specific task by another agent",
+          "correct": true
+        },
+        {
+          "text": "A smaller AI model that runs inside the main model",
+          "correct": false
+        },
+        {
+          "text": "A tool the agent uses to run commands",
+          "correct": false
+        },
+        {
+          "text": "A second copy of the agent that reviews its output after the work is finished",
+          "correct": false
+        }
+      ],
+      "explanation": "A subagent works on a specific responsibility delegated by another agent, while the main agent coordinates the overall objective."
+    },
+    {
+      "question": "Authentication involves database changes, backend work, login screens, a security review and tests. How would a single agent, without delegation, handle this?",
+      "options": [
+        {
+          "text": "Sequentially, one area after another",
+          "correct": true
+        },
+        {
+          "text": "In parallel, because one agent can work on every area at once",
+          "correct": false
+        },
+        {
+          "text": "By asking you to split the work among several developers",
+          "correct": false
+        },
+        {
+          "text": "By skipping the areas that do not depend on each other",
+          "correct": false
+        }
+      ],
+      "explanation": "A single agent can handle everything sequentially. Delegation is another approach, supported by some environments, where specialized agents take on separate areas."
+    },
+    {
+      "question": "In the example, a backend agent, a frontend agent and a test agent each work on their own area. What does the main agent do?",
+      "options": [
+        {
+          "text": "It coordinates the overall objective while the specialized agents work on their assigned responsibilities",
+          "correct": true
+        },
+        {
+          "text": "It writes the backend code itself and leaves the frontend and tests to the others",
+          "correct": false
+        },
+        {
+          "text": "It waits until all the specialized agents have finished and then ends the task",
+          "correct": false
+        },
+        {
+          "text": "It decides each file the specialized agents are allowed to edit",
+          "correct": false
+        }
+      ],
+      "explanation": "The main agent coordinates the overall objective. The backend agent works on the API and authentication, the frontend agent on the login screens and the test agent on test cases."
+    }
+  ]
+}
