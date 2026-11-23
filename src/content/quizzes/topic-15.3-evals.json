@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the difference between software tests and agent evals?",
+      "options": [
+        {
+          "text": "Tests evaluate the application, while evals evaluate the behavior and performance of the AI system",
+          "correct": true
+        },
+        {
+          "text": "Tests are run by humans, while evals are run by agents",
+          "correct": false
+        },
+        {
+          "text": "Tests check code, while evals check documentation",
+          "correct": false
+        },
+        {
+          "text": "They are the same thing with different names",
+          "correct": false
+        }
+      ],
+      "explanation": "They are related but not identical. Evals measure how well an AI system performs against defined expectations."
+    },
+    {
+      "question": "Which of these is something an eval for an agent might check?",
+      "options": [
+        {
+          "text": "Whether it follows project instructions and avoids unnecessary changes",
+          "correct": true
+        },
+        {
+          "text": "Whether the database schema has enough tables",
+          "correct": false
+        },
+        {
+          "text": "Whether the application compiles on every operating system",
+          "correct": false
+        },
+        {
+          "text": "Whether the user interface looks attractive",
+          "correct": false
+        }
+      ],
+      "explanation": "Agent evals look at how the agent behaves: following instructions, choosing tools, modifying the right files, satisfying acceptance criteria, avoiding unnecessary changes and recovering from errors."
+    },
+    {
+      "question": "What does \"evals\" stand for?",
+      "options": [
+        {
+          "text": "Evaluations",
+          "correct": true
+        },
+        {
+          "text": "Event validators",
+          "correct": false
+        },
+        {
+          "text": "Execution levels",
+          "correct": false
+        },
+        {
+          "text": "Error logs",
+          "correct": false
+        }
+      ],
+      "explanation": "Evals is short for evaluations, a term commonly used in AI development."
+    }
+  ]
+}
