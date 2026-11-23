@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "In the diagram, where does each subagent do its work?",
+      "options": [
+        {
+          "text": "In its own context",
+          "correct": true
+        },
+        {
+          "text": "In the main agent's context window",
+          "correct": false
+        },
+        {
+          "text": "In one shared context for all subagents",
+          "correct": false
+        },
+        {
+          "text": "In the application's database",
+          "correct": false
+        }
+      ],
+      "explanation": "Each subagent has its own context, where it does its investigation or work."
+    },
+    {
+      "question": "In the diagram, what goes back to the main agent from the subagents?",
+      "options": [
+        {
+          "text": "Results or summaries",
+          "correct": true
+        },
+        {
+          "text": "Their complete contexts",
+          "correct": false
+        },
+        {
+          "text": "The code they have written, without review",
+          "correct": false
+        },
+        {
+          "text": "New copies of the instruction file",
+          "correct": false
+        }
+      ],
+      "explanation": "The main agent coordinates the work and receives the information it needs, not everything that happened in each subagent's context."
+    }
+  ]
+}
