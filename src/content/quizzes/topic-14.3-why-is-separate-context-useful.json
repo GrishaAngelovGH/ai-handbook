@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "A task needs a large investigation of an unfamiliar part of a big codebase. Why is a separate context useful?",
+      "options": [
+        {
+          "text": "The investigation can be done in its own context, so it doesn't fill the main agent's context",
+          "correct": true
+        },
+        {
+          "text": "The investigation will always be faster",
+          "correct": false
+        },
+        {
+          "text": "The subagent will know the codebase without reading it",
+          "correct": false
+        },
+        {
+          "text": "The main agent won't need to know the result",
+          "correct": false
+        }
+      ],
+      "explanation": "Separate context keeps the main agent focused, reduces unnecessary context use and isolates specialized investigations. It is particularly useful with large amounts of investigation."
+    },
+    {
+      "question": "Which of these is a benefit of separate contexts, according to the topic?",
+      "options": [
+        {
+          "text": "Independent work can be performed in parallel",
+          "correct": true
+        },
+        {
+          "text": "Subagents never make mistakes",
+          "correct": false
+        },
+        {
+          "text": "The main agent no longer needs instructions",
+          "correct": false
+        },
+        {
+          "text": "Reviews are no longer needed",
+          "correct": false
+        }
+      ],
+      "explanation": "The topic also lists letting different agents explore different parts of a large codebase."
+    }
+  ]
+}
