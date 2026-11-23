@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "A team uses several subagents that edit the same files at the same time. What does the topic say can go wrong?",
+      "options": [
+        {
+          "text": "They may make conflicting assumptions or produce incompatible implementations that need extra review and integration",
+          "correct": true
+        },
+        {
+          "text": "The main agent will stop being able to coordinate",
+          "correct": false
+        },
+        {
+          "text": "Each subagent will lose its context",
+          "correct": false
+        },
+        {
+          "text": "The work always finishes faster, but the code is shorter",
+          "correct": false
+        }
+      ],
+      "explanation": "Subagents may need overlapping context, make conflicting assumptions, modify the same files or produce incompatible implementations."
+    },
+    {
+      "question": "Does using several subagents in parallel always make the work faster?",
+      "options": [
+        {
+          "text": "No. The main agent still has to coordinate, integrate and verify the results, and several agents together usually use more effort overall",
+          "correct": true
+        },
+        {
+          "text": "Yes. Each agent does a part, so the total time is the longest single part",
+          "correct": false
+        },
+        {
+          "text": "Yes, as long as each subagent has its own context window",
+          "correct": false
+        },
+        {
+          "text": "No, but only because tasks are always sequential",
+          "correct": false
+        }
+      ],
+      "explanation": "Parallel work is not automatically faster. Delegation has a cost, since each subagent works in its own context."
+    },
+    {
+      "question": "You want to try subagents for the first time. Which work does the topic suggest starting with?",
+      "options": [
+        {
+          "text": "Work that only reads and reports back, such as investigating part of the codebase or reviewing a change",
+          "correct": true
+        },
+        {
+          "text": "Several agents each rewriting a different part of the same module",
+          "correct": false
+        },
+        {
+          "text": "A large feature, so that the work is divided as much as possible",
+          "correct": false
+        },
+        {
+          "text": "Changes to protected files, since subagents are reliable",
+          "correct": false
+        }
+      ],
+      "explanation": "Several agents changing the same code at once is where most of the trouble starts, so reading and reporting is the safest way to begin."
+    }
+  ]
+}
