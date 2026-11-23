@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "A test checks that a user can log in, create a project, create a task, mark it complete and still see it completed after refreshing the page. What kind of test is this?",
+      "options": [
+        {
+          "text": "An end-to-end test, because it covers a complete user workflow",
+          "correct": true
+        },
+        {
+          "text": "A unit test, because it checks that one feature works",
+          "correct": false
+        },
+        {
+          "text": "An integration test, because it uses more than one function",
+          "correct": false
+        },
+        {
+          "text": "An eval, because it checks the agent's behavior",
+          "correct": false
+        }
+      ],
+      "explanation": "Unit tests check small pieces independently, integration tests check that parts work together, and end-to-end tests check complete user workflows through the application."
+    },
+    {
+      "question": "The agent wrote both the code and its tests, and all the tests pass. Why might that not be enough?",
+      "options": [
+        {
+          "text": "The tests may simply confirm what the code already does, including its mistakes",
+          "correct": true
+        },
+        {
+          "text": "Tests written by an agent cannot be run",
+          "correct": false
+        },
+        {
+          "text": "Passing tests always mean the feature is wrong",
+          "correct": false
+        },
+        {
+          "text": "Tests only matter when a human writes them",
+          "correct": false
+        }
+      ],
+      "explanation": "A passing test is only as meaningful as the test itself. The acceptance criteria come from us, not from the implementation."
+    },
+    {
+      "question": "What should you ask when reviewing tests the agent has written?",
+      "options": [
+        {
+          "text": "Would the tests actually fail if the feature were broken?",
+          "correct": true
+        },
+        {
+          "text": "Are there as many tests as there are files?",
+          "correct": false
+        },
+        {
+          "text": "Did the tests finish in under a second?",
+          "correct": false
+        },
+        {
+          "text": "Does the agent say the tests are correct?",
+          "correct": false
+        }
+      ],
+      "explanation": "A test that would pass even when the feature is broken proves nothing."
+    }
+  ]
+}
