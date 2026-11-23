@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "What is the difference between acceptance criteria and the Definition of Done?",
+      "options": [
+        {
+          "text": "Acceptance criteria describe whether a feature behaves correctly, and the Definition of Done describes the broader conditions for considering work complete",
+          "correct": true
+        },
+        {
+          "text": "Acceptance criteria are for humans, and the Definition of Done is for agents",
+          "correct": false
+        },
+        {
+          "text": "Acceptance criteria describe the whole project, and the Definition of Done describes one feature",
+          "correct": false
+        },
+        {
+          "text": "They are two names for the same list",
+          "correct": false
+        }
+      ],
+      "explanation": "Acceptance criteria are about one feature's behavior. The Definition of Done also includes things such as passing tests, updated documentation, review and reported limitations."
+    },
+    {
+      "question": "Which of these is a general condition for considering any work finished, and not a description of how project deletion should behave?",
+      "options": [
+        {
+          "text": "Documentation is updated where necessary",
+          "correct": true
+        },
+        {
+          "text": "Only the project owner can delete a project",
+          "correct": false
+        },
+        {
+          "text": "Invalid project IDs return an appropriate error",
+          "correct": false
+        },
+        {
+          "text": "Unauthenticated users cannot delete projects",
+          "correct": false
+        }
+      ],
+      "explanation": "The Definition of Done covers broader conditions for finishing work, such as updated documentation, passing tests and review. The other three are acceptance criteria: they describe how project deletion behaves."
+    },
+    {
+      "question": "How can you use the Definition of Done with an agent?",
+      "options": [
+        {
+          "text": "Tell it not to consider the task complete until the acceptance criteria and the Definition of Done are satisfied",
+          "correct": true
+        },
+        {
+          "text": "Keep it to yourself and check it after the agent has finished",
+          "correct": false
+        },
+        {
+          "text": "Wait until the agent asks what \"done\" means",
+          "correct": false
+        },
+        {
+          "text": "Use it only for tasks the agent cannot finish",
+          "correct": false
+        }
+      ],
+      "explanation": "The Definition of Done can be turned into explicit instructions, so the agent knows what finished means."
+    }
+  ]
+}
