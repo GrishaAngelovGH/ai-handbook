@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "What are acceptance criteria?",
+      "options": [
+        {
+          "text": "The conditions that must be satisfied for a task to be considered complete",
+          "correct": true
+        },
+        {
+          "text": "A description of how the code should be structured",
+          "correct": false
+        },
+        {
+          "text": "A list of the tools the agent may use",
+          "correct": false
+        },
+        {
+          "text": "A summary of what the agent did",
+          "correct": false
+        }
+      ],
+      "explanation": "Acceptance criteria describe what must be true when a task is finished, so the agent has something concrete to check."
+    },
+    {
+      "question": "Which of these is an acceptance criterion for project deletion?",
+      "options": [
+        {
+          "text": "Only the project owner can delete a project",
+          "correct": true
+        },
+        {
+          "text": "Use the repository layer for database access",
+          "correct": false
+        },
+        {
+          "text": "Write small, focused functions",
+          "correct": false
+        },
+        {
+          "text": "Explain important architectural decisions",
+          "correct": false
+        }
+      ],
+      "explanation": "An acceptance criterion states a condition about the result that can be checked. The other options are rules about how the agent should work."
+    }
+  ]
+}
