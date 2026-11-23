@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "Your project is a small codebase with a few dozen files. Do you need RAG?",
+      "options": [
+        {
+          "text": "Probably not. The agent can inspect the files directly",
+          "correct": true
+        },
+        {
+          "text": "Yes. Every agent system needs RAG to work",
+          "correct": false
+        },
+        {
+          "text": "Yes, because the agent cannot read files without it",
+          "correct": false
+        },
+        {
+          "text": "No, because RAG only works with documentation, not code",
+          "correct": false
+        }
+      ],
+      "explanation": "For a small codebase, direct inspection is enough. RAG is not a mandatory component of every agent system."
+    },
+    {
+      "question": "When does RAG become more useful?",
+      "options": [
+        {
+          "text": "When the information is large, distributed or difficult to search efficiently",
+          "correct": true
+        },
+        {
+          "text": "When the project has more than one developer",
+          "correct": false
+        },
+        {
+          "text": "When the agent uses more than one tool",
+          "correct": false
+        },
+        {
+          "text": "When the project has no documentation",
+          "correct": false
+        }
+      ],
+      "explanation": "RAG improves access to relevant knowledge when there is too much information, in too many places, to inspect directly."
+    }
+  ]
+}
