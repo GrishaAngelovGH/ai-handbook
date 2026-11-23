@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "An agent produced a surprising result, and you want to understand why. Which information would help?",
+      "options": [
+        {
+          "text": "Which tools it called, which files it changed, which errors occurred and how many iterations it needed",
+          "correct": true
+        },
+        {
+          "text": "How many lines of documentation the project has",
+          "correct": false
+        },
+        {
+          "text": "The names of the developers who wrote the code",
+          "correct": false
+        },
+        {
+          "text": "The agent's opinion of whether the result is good",
+          "correct": false
+        }
+      ],
+      "explanation": "Observability means having enough information about a system's internal behavior to understand what is happening. For agents that includes tool calls, actions, changed files, errors, iterations, approvals and verification results."
+    },
+    {
+      "question": "What happens without observability?",
+      "options": [
+        {
+          "text": "Debugging the agent's behavior becomes difficult",
+          "correct": true
+        },
+        {
+          "text": "The agent stops being able to use tools",
+          "correct": false
+        },
+        {
+          "text": "The agent no longer needs verification",
+          "correct": false
+        },
+        {
+          "text": "The agent's output is always wrong",
+          "correct": false
+        }
+      ],
+      "explanation": "Without information about what the agent did, it is hard to find out why something went wrong."
+    }
+  ]
+}
