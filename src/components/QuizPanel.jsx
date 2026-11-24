@@ -23,9 +23,7 @@ function QuestionIcon() {
 function ChevronIcon({ open }) {
   return (
     <svg
-      className={`h-5 w-5 shrink-0 text-purple-500 transition-transform duration-200 ${
-        open ? 'rotate-180' : ''
-      }`}
+      className={`h-5 w-5 shrink-0 text-purple-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
@@ -89,7 +87,7 @@ export default function QuizPanel({ quiz, open, onToggle }) {
                     {question.options.map((option, optionIndex) => (
                       <label
                         key={optionIndex}
-                        className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/60 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:border-purple-200 hover:bg-purple-50/50 has-[:checked]:border-purple-400 has-[:checked]:bg-purple-50 has-[:checked]:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-[:checked]:border-purple-700 dark:has-[:checked]:bg-purple-950/30 dark:has-[:checked]:text-white"
+                        className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/60 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:border-purple-200 hover:bg-purple-50/50 has-checked:border-purple-400 has-checked:bg-purple-50 has-checked:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-checked:border-purple-700 dark:has-checked:bg-purple-950/30 dark:has-checked:text-white"
                       >
                         <input
                           type="radio"
