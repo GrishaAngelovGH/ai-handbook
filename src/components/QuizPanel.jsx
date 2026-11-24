@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import confetti from 'canvas-confetti'
 import {
   getQuizProgress,
   isPassingScore,
@@ -63,6 +64,17 @@ function shuffle(items) {
   return copy
 }
 
+const CONFETTI_COLORS = ['#7c3aed', '#a78bfa', '#34d399', '#fbbf24', '#f472b6']
+
+function celebratePass() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const base = { colors: CONFETTI_COLORS, disableForReducedMotion: true }
+  confetti({ ...base, particleCount: 120, spread: 75, origin: { y: 0.6 } })
+  confetti({ ...base, particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.8 } })
+  confetti({ ...base, particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.8 } })
+}
+
 function createAttempt(quiz) {
   return quiz.questions.map((question) => ({
     ...question,
@@ -113,6 +125,7 @@ function QuizAttempt({ quiz, topicId, onReview, onAttemptRecorded }) {
     if (!allAnswered) return
     const entry = recordQuizAttempt(topicId, score, total)
     onAttemptRecorded?.(entry)
+    if (passed) celebratePass()
     setSubmitted(true)
   }
 
