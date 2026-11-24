@@ -7,6 +7,8 @@ import BackToTop from '../components/BackToTop'
 import Card from '../components/Card.jsx'
 import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
+import QuizPanel from '../components/QuizPanel.jsx'
+import { getQuiz } from '../data/quizzes'
 
 const topicModules = import.meta.glob('../content/topics/*.md', {
   eager: true,
@@ -57,6 +59,7 @@ function extractTitle(markdown) {
 export default function Features() {
   const [index, setIndex] = useState(0)
   const [showTopicModal, setShowTopicModal] = useState(false)
+  const [openQuizId, setOpenQuizId] = useState(null)
   const topic = topics[index]
   const isFirst = index === 0
   const isLast = index === topics.length - 1
@@ -70,6 +73,11 @@ export default function Features() {
 
   // Scroll to top when changing topics so each new topic starts at the top
   useScrollToTop([index])
+
+  // Close the quiz when the topic changes so it does not reopen on a later visit
+  useEffect(() => {
+    setOpenQuizId(null)
+  }, [topic.id])
 
   const {
     highlightedIndex,
@@ -132,6 +140,15 @@ export default function Features() {
             <MarkdownRenderer>{topic.content}</MarkdownRenderer>
           </div>
         </Card>
+
+        <QuizPanel
+          key={topic.id}
+          quiz={getQuiz(topic.id)}
+          open={openQuizId === topic.id}
+          onToggle={() =>
+            setOpenQuizId((current) => (current === topic.id ? null : topic.id))
+          }
+        />
 
         <div
           ref={footerRef}
