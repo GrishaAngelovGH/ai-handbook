@@ -1,3 +1,5 @@
+import { getQuiz } from '../data/quizzes'
+
 const STORAGE_KEY = 'ai-handbook:quiz-progress:v1'
 
 function readProgress() {
@@ -50,4 +52,26 @@ export function recordQuizAttempt(topicId, score, total) {
   progress[topicId] = entry
   writeProgress(progress)
   return entry
+}
+
+/**
+ * Returns whether a best score meets a quiz's pass ratio.
+ *
+ * @param {number|null|undefined} bestScore - Best score/total ratio, or null when unattempted.
+ * @param {number} passRatio - The quiz's required score/total ratio.
+ */
+export function isPassingScore(bestScore, passRatio) {
+  return bestScore != null && bestScore >= passRatio
+}
+
+/**
+ * Returns whether a topic is complete: its quiz exists and the stored best
+ * score meets the pass ratio. Completion is derived, never stored directly.
+ *
+ * @param {string} topicId - Topic id, matching the markdown filename without `.md`.
+ */
+export function isTopicComplete(topicId) {
+  const quiz = getQuiz(topicId)
+  if (!quiz) return false
+  return isPassingScore(getQuizProgress(topicId)?.bestScore, quiz.passRatio)
 }

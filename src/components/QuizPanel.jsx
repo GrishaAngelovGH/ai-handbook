@@ -1,5 +1,9 @@
 import { useId, useState } from 'react'
-import { recordQuizAttempt } from '../persistence/quizProgress'
+import {
+  getQuizProgress,
+  isPassingScore,
+  recordQuizAttempt,
+} from '../persistence/quizProgress'
 
 const optionBaseClass =
   'flex items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors'
@@ -84,7 +88,7 @@ function getOptionClass({ option, selectedId, submitted }) {
   return `${optionBaseClass} cursor-default ${optionMutedClass}`
 }
 
-function QuizAttempt({ quiz, topicId, onReview }) {
+function QuizAttempt({ quiz, topicId, onReview, onAttemptRecorded }) {
   const id = useId()
   const [questions, setQuestions] = useState(() => createAttempt(quiz))
   const [answers, setAnswers] = useState({})
@@ -107,7 +111,8 @@ function QuizAttempt({ quiz, topicId, onReview }) {
   function handleSubmit(event) {
     event.preventDefault()
     if (!allAnswered) return
-    recordQuizAttempt(topicId, score, total)
+    const entry = recordQuizAttempt(topicId, score, total)
+    onAttemptRecorded?.(entry)
     setSubmitted(true)
   }
 
@@ -268,8 +273,12 @@ function QuizAttempt({ quiz, topicId, onReview }) {
 export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
   const id = useId()
   const panelId = `${id}-quiz-panel`
+  const [progress, setProgress] = useState(() => getQuizProgress(topicId))
 
   if (!quiz) return null
+
+  const bestScore = progress?.bestScore ?? null
+  const completed = isPassingScore(bestScore, quiz.passRatio)
 
   return (
     <div className="mt-6 w-full max-w-3xl">
@@ -289,10 +298,12 @@ export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
           </span>
           <span>
             <span className="block text-sm font-semibold text-gray-900 dark:text-white">
-              {open ? 'Hide quiz' : 'Take a quiz'}
+              {open ? 'Hide quiz' : completed ? 'Retake quiz' : 'Take a quiz'}
             </span>
             <span className="block text-xs text-gray-500 dark:text-gray-400">
-              {quiz.questions.length} questions · {Math.round(quiz.passRatio * 100)}% to pass
+              {completed
+                ? `Completed · best ${Math.round(bestScore * 100)}%`
+                : `${quiz.questions.length} questions · ${Math.round(quiz.passRatio * 100)}% to pass`}
             </span>
           </span>
         </span>
@@ -304,7 +315,12 @@ export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
           id={panelId}
           className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-900 md:p-6"
         >
-          <QuizAttempt quiz={quiz} topicId={topicId} onReview={onReview} />
+          <QuizAttempt
+            quiz={quiz}
+            topicId={topicId}
+            onReview={onReview}
+            onAttemptRecorded={setProgress}
+          />
         </div>
       )}
     </div>
