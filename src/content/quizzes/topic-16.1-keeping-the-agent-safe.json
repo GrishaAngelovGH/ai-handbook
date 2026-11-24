@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.66,
+  "questions": [
+    {
+      "question": "A rule in AGENTS.md says \"never read the .env file\". Another team puts the same rule in their tool's permission settings as a deny rule. What is the difference?",
+      "options": [
+        {
+          "text": "The instruction file is guidance the agent usually follows, while a deny rule in the permission settings is enforced by the tool",
+          "correct": true
+        },
+        {
+          "text": "The instruction file is enforced by the tool, while a deny rule is only guidance",
+          "correct": false
+        },
+        {
+          "text": "Both are enforced the same way, so only one is needed",
+          "correct": false
+        },
+        {
+          "text": "The deny rule only works if the agent also reads it in AGENTS.md",
+          "correct": false
+        }
+      ],
+      "explanation": "Instruction and rules files tell the agent what to do and can be ignored or misread. Permission settings are checked by the tool itself, so a denied action cannot happen."
+    },
+    {
+      "question": "The agent adds a dependency from an unknown source that you did not ask for. What should you do?",
+      "options": [
+        {
+          "text": "Check where it comes from and whether it is needed before accepting the change, like any change that needs human review",
+          "correct": true
+        },
+        {
+          "text": "Accept it, because the tests still pass",
+          "correct": false
+        },
+        {
+          "text": "Accept it, because the agent chose it and would not pick something unsafe",
+          "correct": false
+        },
+        {
+          "text": "Ask the agent whether it is sure, and accept the change if it says yes",
+          "correct": false
+        }
+      ],
+      "explanation": "A new dependency is code from outside the project that will run with the application. Passing tests don't show it is safe, and the agent's confidence isn't evidence. That's why adding a dependency is one of the actions that needs human review."
+    },
+    {
+      "question": "You want the agent to run commands freely, but a mistake must not be able to damage anything important. What does the topic suggest?",
+      "options": [
+        {
+          "text": "Allow only the actions the task needs, and block reading secrets and touching production systems",
+          "correct": true
+        },
+        {
+          "text": "Tell the agent in AGENTS.md to be careful with commands",
+          "correct": false
+        },
+        {
+          "text": "Approve every command automatically so the agent is never interrupted",
+          "correct": false
+        },
+        {
+          "text": "Give it full access and review the results afterwards",
+          "correct": false
+        }
+      ],
+      "explanation": "Instructions are guidance the agent can miss, so the limits should be set in permissions: allow only what the task needs, deny reading secrets, and don't give the agent credentials for production. What the agent has loaded into its context is a separate matter from what it is allowed to do."
+    }
+  ]
+}
