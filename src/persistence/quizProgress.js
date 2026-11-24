@@ -31,6 +31,14 @@ export function getQuizProgress(topicId) {
 }
 
 /**
+ * Returns the full progress map keyed by topic id. Prefer this over repeated
+ * `getQuizProgress` calls when checking many topics in one pass.
+ */
+export function getAllQuizProgress() {
+  return readProgress()
+}
+
+/**
  * Records a submitted quiz attempt and returns the updated entry.
  *
  * @param {string} topicId - Topic id, matching the markdown filename without `.md`.
@@ -69,9 +77,11 @@ export function isPassingScore(bestScore, passRatio) {
  * score meets the pass ratio. Completion is derived, never stored directly.
  *
  * @param {string} topicId - Topic id, matching the markdown filename without `.md`.
+ * @param {object|null} [entry] - Prefetched progress entry from `getAllQuizProgress`;
+ *   pass `null` for topics with no stored entry. Defaults to reading storage.
  */
-export function isTopicComplete(topicId) {
+export function isTopicComplete(topicId, entry = getQuizProgress(topicId)) {
   const quiz = getQuiz(topicId)
   if (!quiz) return false
-  return isPassingScore(getQuizProgress(topicId)?.bestScore, quiz.passRatio)
+  return isPassingScore(entry?.bestScore, quiz.passRatio)
 }

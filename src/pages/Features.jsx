@@ -8,7 +8,10 @@ import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 import QuizPanel from '../components/QuizPanel.jsx'
 import { getQuiz } from '../data/quizzes'
-import { isTopicComplete } from '../persistence/quizProgress'
+import {
+  getAllQuizProgress,
+  isTopicComplete,
+} from '../persistence/quizProgress'
 
 const topicModules = import.meta.glob('../content/topics/*.md', {
   eager: true,
@@ -56,6 +59,25 @@ function extractTitle(markdown) {
   return headings[0] || firstLine || 'Untitled'
 }
 
+function LockIcon() {
+  return (
+    <svg
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+      />
+    </svg>
+  )
+}
+
 export default function Features() {
   const [index, setIndex] = useState(0)
   const [showTopicModal, setShowTopicModal] = useState(false)
@@ -64,7 +86,11 @@ export default function Features() {
   const [, setProgressTick] = useState(0)
   const topic = topics[index]
   const quiz = getQuiz(topic.id)
-  const canAdvance = !quiz || isTopicComplete(topic.id)
+  const progressMap = getAllQuizProgress()
+  const canAdvance = !quiz || isTopicComplete(topic.id, progressMap[topic.id] ?? null)
+  const isSelectableTopic = (topicIndex) =>
+    topicIndex === index ||
+    isTopicComplete(topics[topicIndex].id, progressMap[topics[topicIndex].id] ?? null)
   const isFirst = index === 0
   const isLast = index === topics.length - 1
   const articleRef = useRef(null)
@@ -91,6 +117,7 @@ export default function Features() {
     initialIndex: index,
     enabled: showTopicModal,
     onSelect: (topicIndex) => {
+      if (!isSelectableTopic(topicIndex)) return
       setIndex(topicIndex)
       setShowTopicModal(false)
     },
@@ -275,24 +302,37 @@ export default function Features() {
                 {topics.map((topicItem, topicIndex) => {
                   const isActive = topicIndex === index
                   const isHighlighted = topicIndex === highlightedIndex
-                  const topicClass = isActive
-                    ? 'bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300'
-                    : isHighlighted
-                      ? 'bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white'
-                      : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
+                  const selectable = isSelectableTopic(topicIndex)
+                  const topicClass = !selectable
+                    ? 'bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700/60 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+                    : isActive
+                      ? 'bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300'
+                      : isHighlighted
+                        ? 'bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white'
+                        : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
                   return (
                     <button
                       key={topicItem.id}
                       onClick={() => {
+                        if (!selectable) return
                         setIndex(topicIndex)
                         setShowTopicModal(false)
                       }}
-                      onMouseEnter={() => setHighlightedIndex(topicIndex)}
+                      onMouseEnter={() => {
+                        if (selectable) setHighlightedIndex(topicIndex)
+                      }}
+                      aria-disabled={!selectable || undefined}
+                      title={
+                        selectable
+                          ? undefined
+                          : 'Locked — pass the required quizzes to unlock'
+                      }
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-left transition-colors mb-2 ${
                         topicIndex === topics.length - 1 ? 'mb-0' : ''
                       } ${topicClass}`}
                     >
-                      <span className="text-sm font-medium">
+                      <span className="flex items-center gap-2 text-sm font-medium">
+                        {!selectable && <LockIcon />}
                         {extractTitle(topicItem.content)}
                       </span>
                       <span className="text-[10px] font-bold tracking-wider text-gray-400 dark:text-gray-500">
