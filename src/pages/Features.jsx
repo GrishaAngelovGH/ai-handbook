@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation'
 import { useListNavigation } from '../hooks/useListNavigation'
 import { useScrollToTop } from '../hooks/useScrollToTop'
 import BackToTop from '../components/BackToTop'
@@ -66,8 +65,6 @@ export default function Features() {
   const articleRef = useRef(null)
 
   const progress = ((index + 1) / topics.length) * 100
-
-  useKeyboardNavigation(index, isFirst, isLast, topics.length, setIndex)
 
   const footerRef = useRef(null)
 
