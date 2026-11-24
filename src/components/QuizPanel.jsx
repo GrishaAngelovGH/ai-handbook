@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 
 function QuestionIcon() {
   return (
@@ -31,6 +31,62 @@ function ChevronIcon({ open }) {
     >
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 9l6 6 6-6" />
     </svg>
+  )
+}
+
+function shuffle(items) {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+function createAttempt(quiz) {
+  return quiz.questions.map((question) => ({
+    ...question,
+    options: shuffle(
+      question.options.map((option, index) => ({ ...option, id: index })),
+    ),
+  }))
+}
+
+function QuizAttempt({ quiz }) {
+  const id = useId()
+  const [questions] = useState(() => createAttempt(quiz))
+
+  return (
+    <ol className="space-y-6">
+      {questions.map((question, questionIndex) => (
+        <li key={questionIndex}>
+          <fieldset>
+            <legend className="text-sm font-semibold text-gray-900 dark:text-white">
+              <span className="mr-2 text-purple-600 dark:text-purple-400">
+                {questionIndex + 1}.
+              </span>
+              {question.question}
+            </legend>
+            <div className="mt-3 space-y-2">
+              {question.options.map((option) => (
+                <label
+                  key={option.id}
+                  className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/60 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:border-purple-200 hover:bg-purple-50/50 has-checked:border-purple-400 has-checked:bg-purple-50 has-checked:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-checked:border-purple-700 dark:has-checked:bg-purple-950/30 dark:has-checked:text-white"
+                >
+                  <input
+                    type="radio"
+                    name={`${id}-q${questionIndex}`}
+                    value={option.id}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-purple-600"
+                  />
+                  <span>{option.text}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -73,36 +129,7 @@ export default function QuizPanel({ quiz, open, onToggle }) {
           id={panelId}
           className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-900 md:p-6"
         >
-          <ol className="space-y-6">
-            {quiz.questions.map((question, questionIndex) => (
-              <li key={questionIndex}>
-                <fieldset>
-                  <legend className="text-sm font-semibold text-gray-900 dark:text-white">
-                    <span className="mr-2 text-purple-600 dark:text-purple-400">
-                      {questionIndex + 1}.
-                    </span>
-                    {question.question}
-                  </legend>
-                  <div className="mt-3 space-y-2">
-                    {question.options.map((option, optionIndex) => (
-                      <label
-                        key={optionIndex}
-                        className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/60 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:border-purple-200 hover:bg-purple-50/50 has-checked:border-purple-400 has-checked:bg-purple-50 has-checked:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-checked:border-purple-700 dark:has-checked:bg-purple-950/30 dark:has-checked:text-white"
-                      >
-                        <input
-                          type="radio"
-                          name={`${id}-q${questionIndex}`}
-                          value={optionIndex}
-                          className="mt-0.5 h-4 w-4 shrink-0 accent-purple-600"
-                        />
-                        <span>{option.text}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              </li>
-            ))}
-          </ol>
+          <QuizAttempt quiz={quiz} />
         </div>
       )}
     </div>
