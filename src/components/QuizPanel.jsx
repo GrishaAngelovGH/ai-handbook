@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { recordQuizAttempt } from '../persistence/quizProgress'
 
 const optionBaseClass =
   'flex items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors'
@@ -83,7 +84,7 @@ function getOptionClass({ option, selectedId, submitted }) {
   return `${optionBaseClass} cursor-default ${optionMutedClass}`
 }
 
-function QuizAttempt({ quiz, onReview }) {
+function QuizAttempt({ quiz, topicId, onReview }) {
   const id = useId()
   const [questions, setQuestions] = useState(() => createAttempt(quiz))
   const [answers, setAnswers] = useState({})
@@ -106,6 +107,7 @@ function QuizAttempt({ quiz, onReview }) {
   function handleSubmit(event) {
     event.preventDefault()
     if (!allAnswered) return
+    recordQuizAttempt(topicId, score, total)
     setSubmitted(true)
   }
 
@@ -263,7 +265,7 @@ function QuizAttempt({ quiz, onReview }) {
   )
 }
 
-export default function QuizPanel({ quiz, open, onToggle, onReview }) {
+export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
   const id = useId()
   const panelId = `${id}-quiz-panel`
 
@@ -302,7 +304,7 @@ export default function QuizPanel({ quiz, open, onToggle, onReview }) {
           id={panelId}
           className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-900 md:p-6"
         >
-          <QuizAttempt quiz={quiz} onReview={onReview} />
+          <QuizAttempt quiz={quiz} topicId={topicId} onReview={onReview} />
         </div>
       )}
     </div>

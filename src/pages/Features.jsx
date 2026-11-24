@@ -141,6 +141,7 @@ export default function Features() {
         <QuizPanel
           key={topic.id}
           quiz={getQuiz(topic.id)}
+          topicId={topic.id}
           open={openQuizId === topic.id}
           onToggle={() =>
             setOpenQuizId((current) => (current === topic.id ? null : topic.id))
