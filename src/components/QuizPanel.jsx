@@ -1,5 +1,20 @@
 import { useId, useState } from 'react'
 
+const optionBaseClass =
+  'flex items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors'
+
+const optionIdleClass =
+  'border-gray-200 bg-gray-50/60 text-gray-700 hover:border-purple-200 hover:bg-purple-50/50 has-checked:border-purple-400 has-checked:bg-purple-50 has-checked:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-checked:border-purple-700 dark:has-checked:bg-purple-950/30 dark:has-checked:text-white'
+
+const optionCorrectClass =
+  'border-emerald-400 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-200'
+
+const optionWrongClass =
+  'border-red-400 bg-red-50 text-red-900 dark:border-red-700 dark:bg-red-950/30 dark:text-red-200'
+
+const optionMutedClass =
+  'border-gray-200 bg-gray-50/60 text-gray-500 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-400'
+
 function QuestionIcon() {
   return (
     <svg
@@ -52,45 +67,203 @@ function createAttempt(quiz) {
   }))
 }
 
-function QuizAttempt({ quiz }) {
+function getOptionClass({ option, selectedId, submitted }) {
+  if (!submitted) {
+    return `${optionBaseClass} cursor-pointer ${optionIdleClass}`
+  }
+
+  if (option.correct) {
+    return `${optionBaseClass} cursor-default ${optionCorrectClass}`
+  }
+
+  if (option.id === selectedId) {
+    return `${optionBaseClass} cursor-default ${optionWrongClass}`
+  }
+
+  return `${optionBaseClass} cursor-default ${optionMutedClass}`
+}
+
+function QuizAttempt({ quiz, onReview }) {
   const id = useId()
-  const [questions] = useState(() => createAttempt(quiz))
+  const [questions, setQuestions] = useState(() => createAttempt(quiz))
+  const [answers, setAnswers] = useState({})
+  const [submitted, setSubmitted] = useState(false)
+
+  const total = questions.length
+  const answeredCount = questions.reduce(
+    (count, _question, index) => count + (answers[index] === undefined ? 0 : 1),
+    0,
+  )
+  const allAnswered = answeredCount === total
+
+  const score = questions.reduce((count, question, index) => {
+    const selected = question.options.find((option) => option.id === answers[index])
+    return count + (selected?.correct ? 1 : 0)
+  }, 0)
+  const scorePercent = Math.round((score / total) * 100)
+  const passed = score / total >= quiz.passRatio
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (!allAnswered) return
+    setSubmitted(true)
+  }
+
+  function handleRetry() {
+    setQuestions(createAttempt(quiz))
+    setAnswers({})
+    setSubmitted(false)
+  }
+
+  function handleAnswer(questionIndex, optionId) {
+    if (submitted) return
+    setAnswers((current) => ({ ...current, [questionIndex]: optionId }))
+  }
 
   return (
-    <ol className="space-y-6">
-      {questions.map((question, questionIndex) => (
-        <li key={questionIndex}>
-          <fieldset>
-            <legend className="text-sm font-semibold text-gray-900 dark:text-white">
-              <span className="mr-2 text-purple-600 dark:text-purple-400">
-                {questionIndex + 1}.
-              </span>
-              {question.question}
-            </legend>
-            <div className="mt-3 space-y-2">
-              {question.options.map((option) => (
-                <label
-                  key={option.id}
-                  className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50/60 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:border-purple-200 hover:bg-purple-50/50 has-checked:border-purple-400 has-checked:bg-purple-50 has-checked:text-gray-900 dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300 dark:hover:border-purple-800 dark:hover:bg-purple-950/20 dark:has-checked:border-purple-700 dark:has-checked:bg-purple-950/30 dark:has-checked:text-white"
-                >
-                  <input
-                    type="radio"
-                    name={`${id}-q${questionIndex}`}
-                    value={option.id}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-purple-600"
-                  />
-                  <span>{option.text}</span>
-                </label>
-              ))}
+    <form onSubmit={handleSubmit}>
+      <ol className="space-y-6">
+        {questions.map((question, questionIndex) => {
+          const selectedId = answers[questionIndex]
+          const selectedOption = question.options.find(
+            (option) => option.id === selectedId,
+          )
+          const isCorrect = selectedOption?.correct === true
+
+          return (
+            <li key={questionIndex}>
+              <fieldset disabled={submitted}>
+                <legend className="text-sm font-semibold text-gray-900 dark:text-white">
+                  <span className="mr-2 text-purple-600 dark:text-purple-400">
+                    {questionIndex + 1}.
+                  </span>
+                  {question.question}
+                  {submitted && (
+                    <span
+                      className={`ml-2 inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                        isCorrect
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                          : 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300'
+                      }`}
+                    >
+                      {isCorrect ? 'Correct' : 'Incorrect'}
+                    </span>
+                  )}
+                </legend>
+                <div className="mt-3 space-y-2">
+                  {question.options.map((option) => (
+                    <label
+                      key={option.id}
+                      className={getOptionClass({
+                        option,
+                        selectedId,
+                        submitted,
+                      })}
+                    >
+                      <input
+                        type="radio"
+                        name={`${id}-q${questionIndex}`}
+                        value={option.id}
+                        checked={selectedId === option.id}
+                        onChange={() => handleAnswer(questionIndex, option.id)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-purple-600"
+                      />
+                      <span className="flex-1">{option.text}</span>
+                      {submitted && option.correct && (
+                        <span
+                          className="mt-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                      )}
+                      {submitted && selectedId === option.id && !option.correct && (
+                        <span
+                          className="mt-0.5 text-xs font-bold text-red-600 dark:text-red-400"
+                          aria-hidden="true"
+                        >
+                          ✗
+                        </span>
+                      )}
+                    </label>
+                  ))}
+                </div>
+                {submitted && (
+                  <p className="mt-3 rounded-xl border border-gray-200/70 bg-gray-50/70 px-3 py-2 text-xs leading-relaxed text-gray-600 dark:border-gray-700/70 dark:bg-gray-800/40 dark:text-gray-300">
+                    <span className="font-semibold text-gray-700 dark:text-gray-200">
+                      Explanation:{' '}
+                    </span>
+                    {question.explanation}
+                  </p>
+                )}
+              </fieldset>
+            </li>
+          )
+        })}
+      </ol>
+
+      {!submitted ? (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            {answeredCount} of {total} answered
+          </p>
+          <button
+            type="submit"
+            disabled={!allAnswered}
+            className="inline-flex items-center justify-center rounded-xl bg-purple-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-purple-700 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400"
+          >
+            Check answers
+          </button>
+        </div>
+      ) : (
+        <div
+          className={`mt-6 rounded-2xl border p-4 ${
+            passed
+              ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/20'
+              : 'border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/20'
+          }`}
+          aria-live="polite"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p
+                className={`text-sm font-semibold ${
+                  passed
+                    ? 'text-emerald-700 dark:text-emerald-300'
+                    : 'text-amber-700 dark:text-amber-300'
+                }`}
+              >
+                {passed ? 'You passed this quiz' : 'Not quite yet'}
+              </p>
+              <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {score} of {total} correct ({scorePercent}%) · pass mark{' '}
+                {Math.round(quiz.passRatio * 100)}%
+              </p>
             </div>
-          </fieldset>
-        </li>
-      ))}
-    </ol>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
+              >
+                Try again
+              </button>
+              <button
+                type="button"
+                onClick={onReview}
+                className="inline-flex items-center justify-center rounded-xl border border-purple-200 bg-purple-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-purple-700 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none dark:border-purple-800"
+              >
+                Review this topic
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </form>
   )
 }
 
-export default function QuizPanel({ quiz, open, onToggle }) {
+export default function QuizPanel({ quiz, open, onToggle, onReview }) {
   const id = useId()
   const panelId = `${id}-quiz-panel`
 
@@ -129,7 +302,7 @@ export default function QuizPanel({ quiz, open, onToggle }) {
           id={panelId}
           className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-900 md:p-6"
         >
-          <QuizAttempt quiz={quiz} />
+          <QuizAttempt quiz={quiz} onReview={onReview} />
         </div>
       )}
     </div>

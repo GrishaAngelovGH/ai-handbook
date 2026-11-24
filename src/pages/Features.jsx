@@ -145,6 +145,10 @@ export default function Features() {
           onToggle={() =>
             setOpenQuizId((current) => (current === topic.id ? null : topic.id))
           }
+          onReview={() => {
+            setOpenQuizId(null)
+            articleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }}
         />
 
         <div
