@@ -283,7 +283,14 @@ function QuizAttempt({ quiz, topicId, onReview, onAttemptRecorded }) {
   )
 }
 
-export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
+export default function QuizPanel({
+  quiz,
+  topicId,
+  open,
+  onToggle,
+  onReview,
+  onAttemptSubmitted,
+}) {
   const id = useId()
   const panelId = `${id}-quiz-panel`
   const [progress, setProgress] = useState(() => getQuizProgress(topicId))
@@ -332,7 +339,10 @@ export default function QuizPanel({ quiz, topicId, open, onToggle, onReview }) {
             quiz={quiz}
             topicId={topicId}
             onReview={onReview}
-            onAttemptRecorded={setProgress}
+            onAttemptRecorded={(entry) => {
+              setProgress(entry)
+              onAttemptSubmitted?.()
+            }}
           />
         </div>
       )}

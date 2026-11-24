@@ -8,6 +8,7 @@ import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 import QuizPanel from '../components/QuizPanel.jsx'
 import { getQuiz } from '../data/quizzes'
+import { isTopicComplete } from '../persistence/quizProgress'
 
 const topicModules = import.meta.glob('../content/topics/*.md', {
   eager: true,
@@ -59,7 +60,11 @@ export default function Features() {
   const [index, setIndex] = useState(0)
   const [showTopicModal, setShowTopicModal] = useState(false)
   const [openQuizId, setOpenQuizId] = useState(null)
+  const [gateHint, setGateHint] = useState(false)
+  const [, setProgressTick] = useState(0)
   const topic = topics[index]
+  const quiz = getQuiz(topic.id)
+  const canAdvance = !quiz || isTopicComplete(topic.id)
   const isFirst = index === 0
   const isLast = index === topics.length - 1
   const articleRef = useRef(null)
@@ -74,6 +79,7 @@ export default function Features() {
   // Close the quiz when the topic changes so it does not reopen on a later visit
   useEffect(() => {
     setOpenQuizId(null)
+    setGateHint(false)
   }, [topic.id])
 
   const {
@@ -120,6 +126,20 @@ export default function Features() {
     []
   )
 
+  const openQuizWithHint = useCallback(() => {
+    setOpenQuizId(topic.id)
+    setGateHint(true)
+  }, [topic.id])
+
+  const handleNext = useCallback(() => {
+    if (canAdvance) {
+      setGateHint(false)
+      setIndex((i) => Math.min(i + 1, topics.length - 1))
+    } else {
+      openQuizWithHint()
+    }
+  }, [canAdvance, openQuizWithHint])
+
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center w-full">
@@ -140,17 +160,27 @@ export default function Features() {
 
         <QuizPanel
           key={topic.id}
-          quiz={getQuiz(topic.id)}
+          quiz={quiz}
           topicId={topic.id}
           open={openQuizId === topic.id}
           onToggle={() =>
             setOpenQuizId((current) => (current === topic.id ? null : topic.id))
           }
+          onAttemptSubmitted={() => setProgressTick((tick) => tick + 1)}
           onReview={() => {
             setOpenQuizId(null)
             articleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }}
         />
+
+        {gateHint && !canAdvance && (
+          <p
+            role="status"
+            className="mt-4 w-full max-w-3xl text-center text-sm font-medium text-amber-600 dark:text-amber-400"
+          >
+            Pass the quiz to continue.
+          </p>
+        )}
 
         <div
           ref={footerRef}
@@ -173,13 +203,19 @@ export default function Features() {
           {isLast ? (
             <Link
               to="/agentic-workflow"
+              onClick={(event) => {
+                if (!canAdvance) {
+                  event.preventDefault()
+                  openQuizWithHint()
+                }
+              }}
               className="w-full text-center px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 text-white transition-all text-sm font-medium"
             >
               Agentic Workflow
             </Link>
           ) : (
             <button
-              onClick={() => setIndex((i) => Math.min(i + 1, topics.length - 1))}
+              onClick={handleNext}
               className="w-full px-8 py-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 text-white transition-all text-sm font-medium"
             >
               Next
