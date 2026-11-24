@@ -1,0 +1,49 @@
+{
+  "passRatio": 1,
+  "questions": [
+    {
+      "question": "Does a new project need every directory and file from the example structure on day one?",
+      "options": [
+        {
+          "text": "No. It is an illustrative structure, and you add organization when the project needs it",
+          "correct": true
+        },
+        {
+          "text": "Yes. The example is the required standard",
+          "correct": false
+        },
+        {
+          "text": "Yes, otherwise the agent cannot read the project",
+          "correct": false
+        },
+        {
+          "text": "No. The structure should be created only after the first release",
+          "correct": false
+        }
+      ],
+      "explanation": "The structure is an illustrative example, not a mandatory standard. Start small and add more when needed."
+    },
+    {
+      "question": "In the example project structure, why is there an AGENTS.md in the frontend and backend folders as well as in the root?",
+      "options": [
+        {
+          "text": "The root holds the general rules, and each folder holds the rules specific to that area",
+          "correct": true
+        },
+        {
+          "text": "Each file is a backup copy of the root file",
+          "correct": false
+        },
+        {
+          "text": "The agent can only read an instruction file from the folder it is working in",
+          "correct": false
+        },
+        {
+          "text": "The root file is only used when the folders have no file of their own",
+          "correct": false
+        }
+      ],
+      "explanation": "Instructions are organized by responsibility: general rules at the root, and rules specific to the frontend or the backend in their own folders. How tools combine these files depends on the environment."
+    }
+  ]
+}
