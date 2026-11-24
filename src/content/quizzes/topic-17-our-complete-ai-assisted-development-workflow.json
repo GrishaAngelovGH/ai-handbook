@@ -1,0 +1,93 @@
+{
+  "passRatio": 0.75,
+  "questions": [
+    {
+      "question": "Which steps does the topic say we repeat for every feature?",
+      "options": [
+        {
+          "text": "Plan, implement, verify and review",
+          "correct": true
+        },
+        {
+          "text": "Define the product, requirements, architecture and instructions",
+          "correct": false
+        },
+        {
+          "text": "Introduce tools, skills, retrieval and subagents",
+          "correct": false
+        },
+        {
+          "text": "Deliver and maintain",
+          "correct": false
+        }
+      ],
+      "explanation": "Steps 6 to 8 and 13 are the feature cycle. Steps 1 to 5 are setup done once, steps 9 to 12 are capabilities added when needed, and step 14 is delivery and maintenance."
+    },
+    {
+      "question": "The agent has just set up the initial project structure. What does the topic suggest doing next?",
+      "options": [
+        {
+          "text": "Check that the structure, commands and tests work, then plan and implement one small feature at a time",
+          "correct": true
+        },
+        {
+          "text": "Ask the agent to implement the entire application in one request, then review the result",
+          "correct": false
+        },
+        {
+          "text": "Wait until the documentation is finished before any code is written",
+          "correct": false
+        },
+        {
+          "text": "Add subagents, tools and retrieval so the agent can work on everything at once",
+          "correct": false
+        }
+      ],
+      "explanation": "Don't immediately ask the agent to implement the whole application. First verify the foundations, then choose a small feature, plan it, implement it and verify it. Capabilities such as subagents and retrieval are added when the project needs them."
+    },
+    {
+      "question": "Why keep each feature on its own branch and commit in small steps?",
+      "options": [
+        {
+          "text": "If the agent takes a wrong turn, you can go back to the last good point without losing everything",
+          "correct": true
+        },
+        {
+          "text": "It makes the agent write shorter code",
+          "correct": false
+        },
+        {
+          "text": "Agents can only commit once per feature",
+          "correct": false
+        },
+        {
+          "text": "It replaces the need for review",
+          "correct": false
+        }
+      ],
+      "explanation": "Small commits and separate branches make wrong turns cheap to undo."
+    },
+    {
+      "question": "A small application's knowledge fits in a few files. What does the topic say about retrieval?",
+      "options": [
+        {
+          "text": "Don't introduce a complex retrieval architecture until the project actually needs it",
+          "correct": true
+        },
+        {
+          "text": "Set up a dedicated RAG system from the beginning",
+          "correct": false
+        },
+        {
+          "text": "Retrieval is required in every project",
+          "correct": false
+        },
+        {
+          "text": "Retrieval replaces the project documentation",
+          "correct": false
+        }
+      ],
+      "explanation": "For a small application, direct code search and reading the documentation may be enough. Capabilities are added when the project needs them."
+    }
+  ]
+}
