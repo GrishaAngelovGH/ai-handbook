@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom'
 import { useState, useMemo, useCallback } from 'react'
 import { GLOSSARY_TERMS, GLOSSARY_CATEGORIES, getCategoryColor } from '../data/glossary'
 import HighlightText, { getHighlightRegex } from '../components/HighlightText'
+import GlossaryQuiz from '../components/GlossaryQuiz'
 
 export default function Glossary() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
+  const [quizOpen, setQuizOpen] = useState(false)
+  const closeQuiz = useCallback(() => setQuizOpen(false), [])
 
   const filteredTerms = useMemo(() => {
     const trimmed = search.trim()
@@ -43,12 +46,20 @@ export default function Glossary() {
             Key terms and concepts used throughout the AI agent guide. Search by term, definition, or
             category to explore the vocabulary of AI-assisted software development.
           </p>
-          <Link
-            to="/"
-            className="mt-8 inline-flex items-center justify-center px-8 py-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white transition-all text-sm font-medium"
-          >
-            ← Back to home
-          </Link>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              to="/"
+              className="mt-0 sm:mt-0 inline-flex items-center justify-center px-8 py-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white transition-all text-sm font-medium"
+            >
+              ← Back to home
+            </Link>
+            <button
+              onClick={() => setQuizOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 dark:border-purple-800 bg-linear-to-r from-purple-600 via-purple-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none"
+            >
+              <span aria-hidden="true">✨</span> Generate quiz
+            </button>
+          </div>
         </div>
 
         {/* Search & filters */}
@@ -181,6 +192,7 @@ export default function Glossary() {
           )}
         </div>
 
+        <GlossaryQuiz open={quizOpen} onClose={closeQuiz} />
       </main>
     </section>
   )

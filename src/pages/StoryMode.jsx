@@ -127,9 +127,7 @@ export default function StoryMode() {
                     setProgressTick((t) => t + 1)
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${
-                  'border-red-200 bg-white text-red-600 hover:bg-red-50 dark:border-red-800/50 dark:bg-gray-900 dark:text-red-400 dark:hover:bg-red-950/20'
-                }`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${'border-red-200 bg-white text-red-600 hover:bg-red-50 dark:border-red-800/50 dark:bg-gray-900 dark:text-red-400 dark:hover:bg-red-950/20'}`}
               >
                 <TrashIcon />
                 Clear all progress
@@ -151,7 +149,7 @@ export default function StoryMode() {
                     : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900'
                     }`}
                 >
-                  <span className="block text-sm font-semibold leading-snug text-center text-gray-900 dark:text-white min-h-[2.75rem]">
+                  <span className="block text-sm font-semibold leading-snug text-center text-gray-900 dark:text-white min-h-11">
                     {topicItem.title}
                   </span>
                   <span
