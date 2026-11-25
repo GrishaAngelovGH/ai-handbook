@@ -95,7 +95,10 @@ export default function Features() {
   const isLast = index === topics.length - 1
   const articleRef = useRef(null)
 
-  const progress = ((index + 1) / topics.length) * 100
+  const completedCount = topics.filter((item) =>
+    isTopicComplete(item.id, progressMap[item.id] ?? null),
+  ).length
+  const progress = (completedCount / topics.length) * 100
 
   const footerRef = useRef(null)
 
