@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { topics } from '../data/topics'
 import {
   getAllQuizProgress,
+  clearQuizProgress,
   isTopicComplete,
 } from '../persistence/quizProgress'
 
@@ -24,6 +26,24 @@ function CheckIcon() {
   )
 }
 
+function TrashIcon() {
+  return (
+    <svg
+      className="h-3 w-3 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+      />
+    </svg>
+  )
+}
 function CircleIcon() {
   return (
     <svg
@@ -39,6 +59,7 @@ function CircleIcon() {
 }
 
 export default function StoryMode() {
+  const [, setProgressTick] = useState(0)
   const progressMap = getAllQuizProgress()
   const completedCount = topics.filter((topic) =>
     isTopicComplete(topic.id, progressMap[topic.id] ?? null),
@@ -92,6 +113,29 @@ export default function StoryMode() {
               style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
             />
           </div>
+
+          {completedCount > 0 && (
+            <div className="mb-6">
+              <button
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      `Clear all progress? This will reset ${completedCount} of ${topics.length} completed topics and cannot be undone.`,
+                    )
+                  ) {
+                    clearQuizProgress()
+                    setProgressTick((t) => t + 1)
+                  }
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${
+                  'border-red-200 bg-white text-red-600 hover:bg-red-50 dark:border-red-800/50 dark:bg-gray-900 dark:text-red-400 dark:hover:bg-red-950/20'
+                }`}
+              >
+                <TrashIcon />
+                Clear all progress
+              </button>
+            </div>
+          )}
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {topics.map((topicItem) => {

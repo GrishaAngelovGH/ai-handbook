@@ -73,6 +73,17 @@ export function isPassingScore(bestScore, passRatio) {
 }
 
 /**
+ * Clears all stored quiz progress.
+ */
+export function clearQuizProgress() {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Storage can be unavailable (private mode, quota); progress is best-effort.
+  }
+}
+
+/**
  * Returns whether a topic is complete: its quiz exists and the stored best
  * score meets the pass ratio. Completion is derived, never stored directly.
  *
