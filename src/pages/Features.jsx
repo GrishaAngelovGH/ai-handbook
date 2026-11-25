@@ -8,56 +8,11 @@ import TopicHeader from '../components/TopicHeader.jsx'
 import MarkdownRenderer from '../components/MarkdownRenderer.jsx'
 import QuizPanel from '../components/QuizPanel.jsx'
 import { getQuiz } from '../data/quizzes'
+import { topics } from '../data/topics'
 import {
   getAllQuizProgress,
   isTopicComplete,
 } from '../persistence/quizProgress'
-
-const topicModules = import.meta.glob('../content/topics/*.md', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-})
-
-const topics = Object.entries(topicModules)
-  .map(([path, content]) => ({
-    id: path.split('/').pop()?.replace(/\.md$/, '') || 'topic',
-    content: content || '',
-  }))
-  .sort((a, b) => {
-    const numA = parseFloat(a.id.replace(/^topic-/, ''))
-    const numB = parseFloat(b.id.replace(/^topic-/, ''))
-    if (!isNaN(numA) && !isNaN(numB) && numA !== numB) {
-      return numA - numB
-    }
-    return a.id.localeCompare(b.id)
-  })
-
-function extractTitle(markdown) {
-  const headings = []
-  let inCodeFence = false
-
-  for (const line of markdown.split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      inCodeFence = !inCodeFence
-      continue
-    }
-    if (inCodeFence) continue
-
-    const headingMatch = line.match(/^#{1,3}\s+(.+)/)
-    if (headingMatch) {
-      headings.push(headingMatch[1].trim().replace(/\*\*/g, ''))
-    }
-  }
-
-  // Some topic files open with a "# Part N — ..." chapter divider before the
-  // actual topic heading. Skip those so the finder lists the numbered topics.
-  const title = headings.find((heading) => !/^Part\s+\d+\b/i.test(heading))
-  if (title) return title
-
-  const firstLine = markdown.trim().split('\n')[0]
-  return headings[0] || firstLine || 'Untitled'
-}
 
 function LockIcon() {
   return (
@@ -336,7 +291,7 @@ export default function Features() {
                     >
                       <span className="flex items-center gap-2 text-sm font-medium">
                         {!selectable && <LockIcon />}
-                        {extractTitle(topicItem.content)}
+                        {topicItem.title}
                       </span>
                       <span className="text-[10px] font-bold tracking-wider text-gray-400 dark:text-gray-500">
                         {topicIndex + 1}
