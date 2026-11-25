@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useListNavigation } from '../hooks/useListNavigation'
 import { useScrollToTop } from '../hooks/useScrollToTop'
@@ -34,7 +34,13 @@ function LockIcon() {
 }
 
 export default function Features() {
-  const [index, setIndex] = useState(0)
+  const [searchParams] = useSearchParams()
+  const requestedTopicIndex = topics.findIndex(
+    (item) => item.id === searchParams.get('topic'),
+  )
+  const [index, setIndex] = useState(
+    requestedTopicIndex >= 0 ? requestedTopicIndex : 0,
+  )
   const [showTopicModal, setShowTopicModal] = useState(false)
   const [openQuizId, setOpenQuizId] = useState(null)
   const [gateHint, setGateHint] = useState(false)
@@ -59,6 +65,16 @@ export default function Features() {
 
   // Scroll to top when changing topics so each new topic starts at the top
   useScrollToTop([index])
+
+  // Sync to the topic passed via ?topic= query param (e.g. from Continue button)
+  useEffect(() => {
+    const requestedTopicIndex = topics.findIndex(
+      (item) => item.id === searchParams.get('topic'),
+    )
+    if (requestedTopicIndex >= 0 && requestedTopicIndex !== index) {
+      setIndex(requestedTopicIndex)
+    }
+  }, [searchParams, topics])
 
   // Close the quiz when the topic changes so it does not reopen on a later visit
   useEffect(() => {

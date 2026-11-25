@@ -45,6 +45,20 @@ export default function StoryMode() {
   ).length
   const progress = (completedCount / topics.length) * 100
 
+  const anyComplete = completedCount > 0
+
+  const firstIncompleteTopic = topics.find((topic) =>
+    !isTopicComplete(topic.id, progressMap[topic.id] ?? null)
+  )
+
+  const buttonTo = anyComplete
+    ? `/features?topic=${encodeURIComponent(
+      firstIncompleteTopic?.id ?? topics[topics.length - 1].id
+    )}`
+    : '/features'
+
+  const buttonLabel = anyComplete ? 'Continue' : 'Begin'
+
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-12 md:py-16 w-full">
@@ -56,10 +70,10 @@ export default function StoryMode() {
             A step-by-step story of building software with an AI agent, from the first prompt to a working project.
           </p>
           <Link
-            to="/features"
+            to={buttonTo}
             className="inline-flex items-center justify-center px-10 py-5 text-lg font-semibold rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-600 dark:bg-purple-500 text-white hover:bg-purple-700 dark:hover:bg-purple-600 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer min-w-55"
           >
-            Begin
+            {buttonLabel}
           </Link>
         </div>
 
@@ -88,21 +102,19 @@ export default function StoryMode() {
               return (
                 <div
                   key={topicItem.id}
-                  className={`flex flex-col justify-between items-center h-full rounded-xl border p-4 ${
-                    completed
-                      ? 'border-emerald-300/80 border-l-4 border-l-emerald-500 bg-emerald-50/70 dark:border-emerald-800/70 dark:border-l-emerald-500 dark:bg-emerald-950/20'
-                      : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900'
-                  }`}
+                  className={`flex flex-col justify-between items-center h-full rounded-xl border p-4 ${completed
+                    ? 'border-emerald-300/80 border-l-4 border-l-emerald-500 bg-emerald-50/70 dark:border-emerald-800/70 dark:border-l-emerald-500 dark:bg-emerald-950/20'
+                    : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900'
+                    }`}
                 >
                   <span className="block text-sm font-semibold leading-snug text-center text-gray-900 dark:text-white min-h-[2.75rem]">
                     {topicItem.title}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                      completed
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'
-                    }`}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${completed
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'
+                      }`}
                   >
                     {completed ? <CheckIcon /> : <CircleIcon />}
                     {completed ? 'Completed' : 'Not completed'}
