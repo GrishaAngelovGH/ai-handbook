@@ -148,6 +148,16 @@ export const BRANCH_EXPLANATIONS = {
   whitespace: "Remaining whitespace.",
 };
 
+/**
+ * Same pattern, but every alternative wrapped in a capture group so that
+ * `matchAll` / `exec` tells us *which* alternative produced each match.
+ */
+export function buildBranchRegex(pattern) {
+  const alternatives = splitTopLevelAlternatives(pattern);
+  const annotated = alternatives.map((alt) => `((?:${alt}))`).join("|");
+  return new RegExp(annotated, "gu");
+}
+
 const encoderCache = new Map();
 
 /**
@@ -181,8 +191,44 @@ export function getEncoding(name) {
     vocabSize: wasm.token_byte_values().length,
     ranks,
     wasm,
+    regex: buildBranchRegex(meta.pat_str),
+    branches: splitTopLevelAlternatives(meta.pat_str),
   };
+  enc.branchLabels = enc.branches.map(classifyBranch);
 
   encoderCache.set(name, enc);
   return enc;
+}
+
+/**
+ * Splits text with the vocabulary's pre-tokenizer pattern and records which
+ * branch matched each piece, along with character offsets.
+ */
+export function preTokenize(text, enc) {
+  const pieces = [];
+  let match;
+  let charOffset = 0;
+  enc.regex.lastIndex = 0;
+
+  while ((match = enc.regex.exec(text)) !== null) {
+    const raw = match[0];
+    let branch = 0;
+    for (let g = 1; g < match.length; g++) {
+      if (match[g] !== undefined) {
+        branch = g - 1;
+        break;
+      }
+    }
+    pieces.push({
+      text: raw,
+      start: charOffset,
+      end: charOffset + raw.length,
+      branch,
+      branchLabel: enc.branchLabels[branch] ?? "text",
+    });
+    charOffset += raw.length;
+    if (match[0] === "") enc.regex.lastIndex++; // guard against zero-length matches
+  }
+
+  return pieces;
 }
