@@ -393,6 +393,9 @@ export function analyze(text, encodingName, options = {}) {
     charCursor += segment.text.length;
   }
 
+  const byteLength = new TextEncoder().encode(text).length;
+  const codePoints = [...text].length;
+
   return {
     encoding: encodingName,
     text,
@@ -404,6 +407,16 @@ export function analyze(text, encodingName, options = {}) {
       explanation: BRANCH_EXPLANATIONS[enc.branchLabels[i]] ?? "",
     })),
     specialTokens: enc.specialTokens,
+    stats: {
+      characters: text.length,
+      codePoints,
+      bytes: byteLength,
+      tokens: tokens.length,
+      pieces: pieces.length,
+      charsPerToken: tokens.length ? +(text.length / tokens.length).toFixed(2) : 0,
+      bytesPerToken: tokens.length ? +(byteLength / tokens.length).toFixed(2) : 0,
+      vocabSize: enc.vocabSize,
+    },
     pieces,
     tokens,
     ids: tokens.map((t) => t.id),
