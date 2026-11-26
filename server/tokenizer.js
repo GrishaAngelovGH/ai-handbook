@@ -232,3 +232,50 @@ export function preTokenize(text, enc) {
 
   return pieces;
 }
+
+/**
+ * Greedy BPE exactly as tiktoken does it: repeatedly find the adjacent pair of
+ * parts whose concatenation has the lowest vocabulary id (i.e. was learned
+ * earliest / is most frequent) and merge it. Leftmost wins on ties.
+ */
+export function bytePairEncode(bytes, ranks) {
+  const n = bytes.length;
+  const rounds = [];
+  if (n === 0) return { parts: [], rounds };
+
+  // Each part is a [start, length) slice of the original bytes.
+  let parts = [];
+  for (let i = 0; i < n; i++) parts.push({ start: i, len: 1 });
+
+  for (;;) {
+    let bestIndex = -1;
+    let bestId = Infinity;
+
+    for (let i = 0; i < parts.length - 1; i++) {
+      const a = parts[i];
+      const b = parts[i + 1];
+      const id = ranks.get(bytesKey(bytes.slice(a.start, a.start + a.len + b.len)));
+      if (id !== undefined && id < bestId) {
+        bestId = id;
+        bestIndex = i;
+      }
+    }
+
+    if (bestIndex === -1) break; // no pair can be merged any further
+
+    const left = parts[bestIndex];
+    const right = parts[bestIndex + 1];
+    const merged = { start: left.start, len: left.len + right.len };
+    parts.splice(bestIndex, 2, merged);
+
+    rounds.push({
+      round: rounds.length + 1,
+      left: Array.from(bytes.slice(left.start, left.start + left.len)),
+      right: Array.from(bytes.slice(right.start, right.start + right.len)),
+      merged: Array.from(bytes.slice(merged.start, merged.start + merged.len)),
+      id: bestId,
+    });
+  }
+
+  return { parts, rounds };
+}
