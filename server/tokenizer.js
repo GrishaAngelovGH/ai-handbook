@@ -55,6 +55,30 @@ function bytesKey(bytes) {
   return key;
 }
 
+/**
+ * Decodes bytes for display. A token can legally end inside a multi-byte
+ * UTF-8 character, so its bytes are not always valid text. We try a strict
+ * decode first and fall back to a byte-accurate `\xNN` form when that fails,
+ * so nothing is silently lost.
+ */
+export function decodeBytes(bytes) {
+  const arr = Array.from(bytes);
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(arr));
+    return { text, valid: true };
+  } catch {
+    let out = "";
+    for (const b of arr) {
+      if (b === 0x20 || (b >= 0x21 && b <= 0x7e)) {
+        out += String.fromCharCode(b);
+      } else {
+        out += "\\x" + b.toString(16).padStart(2, "0");
+      }
+    }
+    return { text: out, valid: false };
+  }
+}
+
 const encoderCache = new Map();
 
 /**
