@@ -284,60 +284,113 @@ export function bytePairEncode(bytes, ranks) {
   return { parts, rounds };
 }
 
+function splitOnSpecialTokens(text, specialTokens) {
+  const names = Object.keys(specialTokens).sort((a, b) => b.length - a.length);
+  const segments = [];
+  let buffer = "";
+  let i = 0;
+
+  const flush = () => {
+    if (buffer) {
+      segments.push({ type: "text", text: buffer });
+      buffer = "";
+    }
+  };
+
+  while (i < text.length) {
+    let hit = null;
+    for (const name of names) {
+      if (text.startsWith(name, i)) {
+        hit = name;
+        break;
+      }
+    }
+    if (hit) {
+      flush();
+      segments.push({ type: "special", text: hit, id: specialTokens[hit] });
+      i += hit.length;
+    } else {
+      buffer += text[i];
+      i++;
+    }
+  }
+  flush();
+  return segments;
+}
+
 /**
  * Runs the analysis pipeline and returns the pieces, tokens and ids.
  */
 export function analyze(text, encodingName, options = {}) {
   const { maxRounds = 24, maxDetailedPieces = 300 } = options;
   const enc = getEncoding(encodingName);
+  const segments = splitOnSpecialTokens(text, enc.specialTokens);
 
   const pieces = [];
   const tokens = [];
   let charCursor = 0;
   let tokenCursor = 0;
 
-  for (const piece of preTokenize(text, enc)) {
-    const bytes = Array.from(new TextEncoder().encode(piece.text));
-    const detailed = pieces.length < maxDetailedPieces;
-    const { parts, rounds } = bytePairEncode(bytes, enc.ranks);
-
-    const pieceTokenIds = parts.map((part) => {
-      const slice = bytes.slice(part.start, part.start + part.len);
-      const id = enc.ranks.get(bytesKey(slice));
-      const decoded = decodeBytes(slice);
+  for (const segment of segments) {
+    if (segment.type === "special") {
+      const bytes = Array.from(new TextEncoder().encode(segment.text));
       tokens.push({
-        id,
-        text: decoded.text,
-        hex: hexOf(slice),
-        special: false,
-        pieceIndex: pieces.length,
+        id: segment.id,
+        text: segment.text,
+        hex: hexOf(bytes),
+        special: true,
+        pieceIndex: -1,
         index: tokenCursor++,
       });
-      return id;
-    });
+      charCursor += segment.text.length;
+      continue;
+    }
 
-    pieces.push({
-      index: pieces.length,
-      text: piece.text,
-      start: charCursor + piece.start,
-      end: charCursor + piece.end,
-      branch: piece.branchLabel,
-      byteCount: bytes.length,
-      rounds: detailed
-        ? rounds.slice(0, maxRounds).map((r) => ({
-            round: r.round,
-            left: decodeBytes(r.left),
-            right: decodeBytes(r.right),
-            merged: decodeBytes(r.merged),
-            mergedHex: hexOf(r.merged),
-            id: r.id,
-          }))
-        : [],
-      roundsTruncated: rounds.length > maxRounds,
-      roundsOmitted: !detailed,
-      totalRounds: rounds.length,
-      tokenIds: pieceTokenIds,
-    });
+    for (const piece of preTokenize(segment.text, enc)) {
+      const bytes = Array.from(new TextEncoder().encode(piece.text));
+      const detailed = pieces.length < maxDetailedPieces;
+      const { parts, rounds } = bytePairEncode(bytes, enc.ranks);
+
+      const pieceTokenIds = parts.map((part) => {
+        const slice = bytes.slice(part.start, part.start + part.len);
+        const id = enc.ranks.get(bytesKey(slice));
+        const decoded = decodeBytes(slice);
+        tokens.push({
+          id,
+          text: decoded.text,
+          hex: hexOf(slice),
+          special: false,
+          pieceIndex: pieces.length,
+          index: tokenCursor++,
+        });
+        return id;
+      });
+
+      pieces.push({
+        index: pieces.length,
+        text: piece.text,
+        start: charCursor + piece.start,
+        end: charCursor + piece.end,
+        branch: piece.branchLabel,
+        byteCount: bytes.length,
+        rounds: detailed
+          ? rounds.slice(0, maxRounds).map((r) => ({
+              round: r.round,
+              left: decodeBytes(r.left),
+              right: decodeBytes(r.right),
+              merged: decodeBytes(r.merged),
+              mergedHex: hexOf(r.merged),
+              id: r.id,
+            }))
+          : [],
+        roundsTruncated: rounds.length > maxRounds,
+        roundsOmitted: !detailed,
+        totalRounds: rounds.length,
+        tokenIds: pieceTokenIds,
+      });
+    }
+
+    charCursor += segment.text.length;
   }
 
   return {
@@ -350,6 +403,7 @@ export function analyze(text, encodingName, options = {}) {
       label: enc.branchLabels[i] ?? "text",
       explanation: BRANCH_EXPLANATIONS[enc.branchLabels[i]] ?? "",
     })),
+    specialTokens: enc.specialTokens,
     pieces,
     tokens,
     ids: tokens.map((t) => t.id),
