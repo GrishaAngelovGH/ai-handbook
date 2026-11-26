@@ -79,6 +79,42 @@ export function decodeBytes(bytes) {
   }
 }
 
+/**
+ * Splits a regex pattern on its top-level `|` (ignoring `|` nested inside
+ * groups or character classes) so we can label each pre-token with the
+ * alternative that matched it.
+ */
+export function splitTopLevelAlternatives(pattern) {
+  const parts = [];
+  let depth = 0;
+  let inClass = false;
+  let current = "";
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i];
+    if (ch === "\\") {
+      current += ch + (pattern[i + 1] ?? "");
+      i++;
+      continue;
+    }
+    if (inClass) {
+      if (ch === "]") inClass = false;
+    } else if (ch === "[") {
+      inClass = true;
+    } else if (ch === "(") {
+      depth++;
+    } else if (ch === ")") {
+      depth--;
+    } else if (ch === "|" && depth === 0) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  parts.push(current);
+  return parts;
+}
+
 const encoderCache = new Map();
 
 /**
