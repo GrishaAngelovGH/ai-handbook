@@ -1,0 +1,95 @@
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import { get_encoding } from "tiktoken";
+
+const require = createRequire(import.meta.url);
+
+/** The six vocabularies the visualizer supports. */
+export const SUPPORTED_ENCODINGS = [
+  "o200k_base",
+  "cl100k_base",
+  "p50k_base",
+  "p50k_edit",
+  "r50k_base",
+  "gpt2",
+];
+
+/** Human readable notes about which models use which vocabulary. */
+export const ENCODING_INFO = {
+  o200k_base: {
+    label: "o200k_base",
+    usedBy: "GPT-4o, GPT-4.1, o1, o3, o4-mini, GPT-4.5, GPT-5",
+    vocabSize: 199_998,
+  },
+  cl100k_base: {
+    label: "cl100k_base",
+    usedBy: "GPT-4 / GPT-4 Turbo, GPT-3.5-turbo, text-embedding-3",
+    vocabSize: 100_256,
+  },
+  p50k_base: {
+    label: "p50k_base",
+    usedBy: "Codex, older GPT-3 models (text-davinci-003)",
+    vocabSize: 50_256,
+  },
+  p50k_edit: {
+    label: "p50k_edit",
+    usedBy: "text-davinci-edit-001",
+    vocabSize: 50_256,
+  },
+  r50k_base: {
+    label: "r50k_base",
+    usedBy: "GPT-3 (davinci, curie, babbage, ada)",
+    vocabSize: 50_256,
+  },
+  gpt2: {
+    label: "gpt2",
+    usedBy: "GPT-2 / BERT era tokenizers",
+    vocabSize: 50_257,
+  },
+};
+
+/** Turns a byte array into a string usable as a Map key (1 char per byte). */
+function bytesKey(bytes) {
+  let key = "";
+  for (const b of bytes) key += String.fromCharCode(b);
+  return key;
+}
+
+const encoderCache = new Map();
+
+/**
+ * Loads one encoding's vocabulary from tiktoken.
+ *
+ * Trap: `token_byte_values()` is sorted lexicographically, not by id. We use
+ * `decode_single_token_bytes(id)` which *is* indexed by id, so the ranks map
+ * (bytes -> id) is correct for every vocabulary.
+ */
+export function getEncoding(name) {
+  if (!SUPPORTED_ENCODINGS.includes(name)) {
+    throw new Error(`Unsupported encoding: ${name}`);
+  }
+  if (encoderCache.has(name)) return encoderCache.get(name);
+
+  const metaPath = require.resolve(`tiktoken/encoders/${name}.json`);
+  const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+  const wasm = get_encoding(name);
+
+  const ranks = new Map();
+  for (let id = 0; id < wasm.token_byte_values().length; id++) {
+    const bytes = Array.from(wasm.decode_single_token_bytes(id));
+    if (bytes.length === 0) continue;
+    ranks.set(bytesKey(bytes), id);
+  }
+
+  const enc = {
+    name,
+    patStr: meta.pat_str,
+    specialTokens: meta.special_tokens,
+    vocabSize: wasm.token_byte_values().length,
+    ranks,
+    wasm,
+  };
+
+  encoderCache.set(name, enc);
+  return enc;
+}
