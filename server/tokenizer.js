@@ -115,6 +115,39 @@ export function splitTopLevelAlternatives(pattern) {
   return parts;
 }
 
+/**
+ * Works out what a single alternative of the pre-tokeniser regex does.
+ *
+ * The order of the alternatives differs between vocabularies (cl100k starts
+ * with a contraction branch, o200k folds contractions into its word branches),
+ * so the label has to be derived from the pattern itself, never from its index.
+ */
+export function classifyBranch(pattern) {
+  if (/^\(\?i:'/.test(pattern)) return "contraction";
+  if (/^\\p\{N\}\{1,3\}$/.test(pattern)) return "number";
+  if (pattern.includes("[^\\s\\p{L}\\p{N}]")) return "punctuation";
+  if (pattern.includes("\\s*[\\r\\n]")) return "newlines";
+  if (pattern.includes("(?!\\S)")) return "trailing whitespace";
+  if (/^\\s\+$/.test(pattern)) return "whitespace";
+  // Some vocabularies (o200k) have two word branches: one for words that must
+  // start with a capital letter and one for words that may start lower-case.
+  if (pattern.includes("]+[\\p{Ll}")) return "capitalised word";
+  if (pattern.includes("\\p{L}")) return "word";
+  return "text";
+}
+
+/** A short, human explanation for each branch of the tiktoken regex. */
+export const BRANCH_EXPLANATIONS = {
+  contraction: "A common English contraction ('s, 't, 're …) is kept as one unit.",
+  word: "A run of letters, optionally preceded by one non-letter character (usually a space).",
+  "capitalised word": "A word that has to start with a capital letter, optionally preceded by one non-letter character.",
+  number: "Digits are grouped in blocks of up to three.",
+  punctuation: "A run of punctuation/symbols, optionally preceded by a single space.",
+  newlines: "Whitespace ending in a line break.",
+  "trailing whitespace": "Whitespace at the end of a gap – it is glued to the *next* word.",
+  whitespace: "Remaining whitespace.",
+};
+
 const encoderCache = new Map();
 
 /**
