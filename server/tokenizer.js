@@ -396,6 +396,18 @@ export function analyze(text, encodingName, options = {}) {
   const byteLength = new TextEncoder().encode(text).length;
   const codePoints = [...text].length;
 
+  // Reference encoding straight from the WASM build – used to prove that our
+  // re-implementation matches the real thing.
+  let reference = null;
+  try {
+    reference = Array.from(enc.wasm.encode(text, "all", "all"));
+  } catch {
+    reference = null;
+  }
+  const ourIds = tokens.map((t) => t.id);
+  const matchesReference =
+    reference === null ? null : reference.length === ourIds.length && reference.every((v, i) => v === ourIds[i]);
+
   return {
     encoding: encodingName,
     text,
@@ -419,6 +431,6 @@ export function analyze(text, encodingName, options = {}) {
     },
     pieces,
     tokens,
-    ids: tokens.map((t) => t.id),
+    matchesReference,
   };
 }
