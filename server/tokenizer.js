@@ -55,6 +55,10 @@ function bytesKey(bytes) {
   return key;
 }
 
+function hexOf(bytes) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(" ");
+}
+
 /**
  * Decodes bytes for display. A token can legally end inside a multi-byte
  * UTF-8 character, so its bytes are not always valid text. We try a strict
@@ -278,4 +282,76 @@ export function bytePairEncode(bytes, ranks) {
   }
 
   return { parts, rounds };
+}
+
+/**
+ * Runs the analysis pipeline and returns the pieces, tokens and ids.
+ */
+export function analyze(text, encodingName, options = {}) {
+  const { maxRounds = 24, maxDetailedPieces = 300 } = options;
+  const enc = getEncoding(encodingName);
+
+  const pieces = [];
+  const tokens = [];
+  let charCursor = 0;
+  let tokenCursor = 0;
+
+  for (const piece of preTokenize(text, enc)) {
+    const bytes = Array.from(new TextEncoder().encode(piece.text));
+    const detailed = pieces.length < maxDetailedPieces;
+    const { parts, rounds } = bytePairEncode(bytes, enc.ranks);
+
+    const pieceTokenIds = parts.map((part) => {
+      const slice = bytes.slice(part.start, part.start + part.len);
+      const id = enc.ranks.get(bytesKey(slice));
+      const decoded = decodeBytes(slice);
+      tokens.push({
+        id,
+        text: decoded.text,
+        hex: hexOf(slice),
+        special: false,
+        pieceIndex: pieces.length,
+        index: tokenCursor++,
+      });
+      return id;
+    });
+
+    pieces.push({
+      index: pieces.length,
+      text: piece.text,
+      start: charCursor + piece.start,
+      end: charCursor + piece.end,
+      branch: piece.branchLabel,
+      byteCount: bytes.length,
+      rounds: detailed
+        ? rounds.slice(0, maxRounds).map((r) => ({
+            round: r.round,
+            left: decodeBytes(r.left),
+            right: decodeBytes(r.right),
+            merged: decodeBytes(r.merged),
+            mergedHex: hexOf(r.merged),
+            id: r.id,
+          }))
+        : [],
+      roundsTruncated: rounds.length > maxRounds,
+      roundsOmitted: !detailed,
+      totalRounds: rounds.length,
+      tokenIds: pieceTokenIds,
+    });
+  }
+
+  return {
+    encoding: encodingName,
+    text,
+    patStr: enc.patStr,
+    branches: enc.branches.map((alt, i) => ({
+      index: i,
+      pattern: alt,
+      label: enc.branchLabels[i] ?? "text",
+      explanation: BRANCH_EXPLANATIONS[enc.branchLabels[i]] ?? "",
+    })),
+    pieces,
+    tokens,
+    ids: tokens.map((t) => t.id),
+  };
 }
