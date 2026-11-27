@@ -1,7 +1,23 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import BackToTop from '../components/BackToTop'
+import { useTokenize } from '../hooks/useTokenize'
 
 export default function TokenVisualizer() {
+  const [text, setText] = useState('')
+  const [encoding, setEncoding] = useState('o200k_base')
+  const { result, loading, error } = useTokenize(text, encoding)
+
+  const handleKeyDown = (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault()
+    }
+  }
+
+  const handleClear = () => {
+    setText('')
+  }
+
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col">
@@ -25,20 +41,76 @@ export default function TokenVisualizer() {
         {/* Two-column layout: Input on the left, steps on the right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
-            <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Input</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Text input, controls and presets will be placed here.
-              </p>
+            <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <label htmlFor="token-input" className="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider text-xs">
+                  Input Text
+                </label>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
+                    {text.length.toLocaleString('en-US')} characters
+                  </span>
+                  {text && (
+                    <button
+                      type="button"
+                      onClick={handleClear}
+                      className="text-xs text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <textarea
+                id="token-input"
+                rows={6}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Type or paste text here to see how it tokenizes..."
+                className="w-full p-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 text-gray-900 dark:text-gray-100 text-sm font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 resize-y"
+              />
+
+              {loading && (
+                <div className="text-xs text-blue-600 dark:text-blue-400 flex items-center gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                  Tokenizing...
+                </div>
+              )}
+
+              {error && (
+                <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-xs text-red-600 dark:text-red-400">
+                  {error}
+                </div>
+              )}
             </div>
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Visualization Steps</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Bytes, pre-tokens, merge trace, and final token IDs will appear here.
-              </p>
+              {result ? (
+                <div className="flex flex-col gap-3">
+                  <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
+                    ✓ Analysis ready ({result.tokens.length} tokens, {result.pieces.length} pre-tokens)
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 font-mono text-xs">
+                    {result.tokens.map((tok, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                      >
+                        {tok.text || `[id:${tok.id}]`}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  {text ? 'Waiting for result...' : 'Enter some text on the left to see the step-by-step tokenization process.'}
+                </p>
+              )}
             </div>
           </div>
         </div>
