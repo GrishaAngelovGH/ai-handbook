@@ -1,11 +1,31 @@
 import express from "express";
-import { analyze, SUPPORTED_ENCODINGS, ENCODING_INFO } from "./tokenizer.js";
+import { analyze, getEncoding, SUPPORTED_ENCODINGS, ENCODING_INFO } from "./tokenizer.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
 const MAX_CHARS = 10_000;
 
 app.use(express.json());
+
+/** Token counts for every supported vocabulary – used for the comparison bar. */
+function compareEncodings(text) {
+  return SUPPORTED_ENCODINGS.map((id) => {
+    const enc = getEncoding(id);
+    let count = 0;
+    try {
+      count = enc.wasm.encode(text, "all", "all").length;
+    } catch {
+      count = enc.wasm.encode_ordinary(text).length;
+    }
+    return {
+      id,
+      label: ENCODING_INFO[id].label,
+      count,
+      usedBy: ENCODING_INFO[id].usedBy,
+      vocabSize: ENCODING_INFO[id].vocabSize,
+    };
+  });
+}
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
@@ -40,6 +60,7 @@ app.post("/api/tokenize", (req, res) => {
       ...result,
       truncated,
       originalLength: rawText.length,
+      comparison: compareEncodings(text),
     });
   } catch (error) {
     console.error(error);
