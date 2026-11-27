@@ -86,11 +86,10 @@ export default function TokenVisualizer() {
                         key={idx}
                         type="button"
                         onClick={() => handleSelectExample(ex.text)}
-                        className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
-                          text === ex.text
+                        className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${text === ex.text
                             ? 'bg-blue-50 border-blue-300 text-blue-700 dark:bg-blue-950/60 dark:border-blue-700 dark:text-blue-300 font-medium'
                             : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-gray-300 dark:bg-gray-800/60 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'
-                        }`}
+                          }`}
                       >
                         {ex.label}
                       </button>
@@ -213,18 +212,18 @@ export default function TokenVisualizer() {
                   for <em>your</em> text is shown for each — click any row to switch to it.
                 </p>
                 <div className="mt-3 overflow-x-auto">
-                  <table className="w-full min-w-[34rem] text-sm">
+                  <table className="w-full min-w-136 text-sm">
                     <thead>
                       <tr className="text-left text-[11px] tracking-wider text-gray-500 dark:text-gray-400 uppercase">
                         <th className="py-1 pr-3 font-semibold">Vocabulary</th>
                         <th className="py-1 pr-3 text-right font-semibold">Entries</th>
-                        <th className="py-1 pr-3 text-right font-semibold">This text</th>
+                        <th className="py-1 pr-3 text-center font-semibold">Produced tokens</th>
                         <th className="py-1 font-semibold">Used by</th>
                       </tr>
                     </thead>
                     <tbody>
                       {result.comparison.map((c) => {
-                        const active = c.id === result.encoding
+                        const active = c.id === encoding
                         const isCheapest = countsDiffer && c.count === cheapestCount
                         return (
                           <tr
@@ -236,11 +235,10 @@ export default function TokenVisualizer() {
                                 type="button"
                                 onClick={() => setEncoding(c.id)}
                                 title={`Switch to ${c.label}`}
-                                className={`font-mono text-[12px] transition-colors cursor-pointer ${
-                                  active
+                                className={`font-mono text-[12px] transition-colors cursor-pointer ${active
                                     ? 'font-semibold text-blue-700 dark:text-blue-300'
                                     : 'text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400'
-                                }`}
+                                  }`}
                               >
                                 {c.label}
                               </button>
@@ -248,10 +246,10 @@ export default function TokenVisualizer() {
                             <td className="py-2 pr-3 text-right text-[11px] tabular-nums text-gray-500 dark:text-gray-400">
                               {c.vocabSize.toLocaleString('en-US')}
                             </td>
-                            <td className={`py-2 pr-3 text-right text-[11px] tabular-nums ${active ? 'font-semibold text-blue-700 dark:text-blue-300' : 'text-gray-600 dark:text-gray-400'}`}>
+                            <td className={`py-2 pr-3 text-center text-[11px] tabular-nums ${active ? 'font-semibold text-blue-700 dark:text-blue-300' : 'text-gray-600 dark:text-gray-400'}`}>
                               {c.count.toLocaleString('en-US')}
                               {isCheapest && (
-                                <span className="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">cheapest</span>
+                                <span className="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">fewest</span>
                               )}
                             </td>
                             <td className="py-2 text-[11px] leading-snug text-gray-500 dark:text-gray-400">
