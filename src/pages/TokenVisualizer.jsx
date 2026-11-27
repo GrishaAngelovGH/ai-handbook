@@ -1,12 +1,31 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import BackToTop from '../components/BackToTop'
 import { useTokenize } from '../hooks/useTokenize'
+import { EXAMPLE_TEXTS } from '../data/examples'
 
 export default function TokenVisualizer() {
-  const [text, setText] = useState('')
+  const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
   const [encoding, setEncoding] = useState('o200k_base')
+  const [examples, setExamples] = useState(EXAMPLE_TEXTS)
   const { result, loading, error } = useTokenize(text, encoding)
+
+  useEffect(() => {
+    fetch('/api/encodings')
+      .then((res) => {
+        if (!res.ok) throw new Error('API unavailable')
+        return res.json()
+      })
+      .then((data) => {
+        if (data.examples && data.examples.length > 0) {
+          setExamples(data.examples)
+        }
+      })
+      .catch((err) => {
+        // Fallback to local examples if server is starting or restarting
+        console.warn('API encodings fetch failed, using local presets:', err)
+      })
+  }, [])
 
   const handleKeyDown = (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -16,6 +35,10 @@ export default function TokenVisualizer() {
 
   const handleClear = () => {
     setText('')
+  }
+
+  const handleSelectExample = (exampleText) => {
+    setText(exampleText)
   }
 
   return (
@@ -42,8 +65,33 @@ export default function TokenVisualizer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
             <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <label htmlFor="token-input" className="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider text-xs">
+              {/* Examples row */}
+              {examples.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Examples
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {examples.map((ex, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleSelectExample(ex.text)}
+                        className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                          text === ex.text
+                            ? 'bg-blue-50 border-blue-300 text-blue-700 dark:bg-blue-950/60 dark:border-blue-700 dark:text-blue-300 font-medium'
+                            : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-gray-300 dark:bg-gray-800/60 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'
+                        }`}
+                      >
+                        {ex.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                <label htmlFor="token-input" className="text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">
                   Input Text
                 </label>
                 <div className="flex items-center gap-3">

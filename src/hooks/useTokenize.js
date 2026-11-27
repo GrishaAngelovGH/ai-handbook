@@ -36,9 +36,15 @@ export function useTokenize(text, encoding) {
           signal: controller.signal,
         })
 
-        const data = await res.json()
+        let data = null
+        try {
+          data = await res.json()
+        } catch {
+          // If server is down, Vite proxy returns 504/502 with empty or HTML body
+        }
+
         if (!res.ok) {
-          throw new Error(data.error || 'Tokenization failed')
+          throw new Error(data?.error || `Server unavailable (${res.status}: ${res.statusText || 'No response'})`)
         }
 
         setResult(data)

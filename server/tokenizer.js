@@ -181,8 +181,9 @@ export function getEncoding(name) {
   const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
   const wasm = get_encoding(name);
 
+  const byteValues = wasm.token_byte_values();
   const ranks = new Map();
-  for (let id = 0; id < wasm.token_byte_values().length; id++) {
+  for (let id = 0; id < byteValues.length; id++) {
     const bytes = Array.from(wasm.decode_single_token_bytes(id));
     if (bytes.length === 0) continue;
     ranks.set(bytesKey(bytes), id);
