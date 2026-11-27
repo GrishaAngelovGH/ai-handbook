@@ -32,6 +32,8 @@ const SAMPLES = [
   "\n\n\n",
   "trailing whitespace    ",
   "Mr. O'Neill's 3rd-place 42nd time",
+  "\uD800", // lone surrogate
+  "<|endoftext|><|endofprompt|>", // text made only of special tokens
 ];
 
 const RANDOM_POOL = [
