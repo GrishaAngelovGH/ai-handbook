@@ -5,6 +5,7 @@ import StoryMode from './pages/StoryMode.jsx'
 import Glossary from './pages/Glossary.jsx'
 import Features from './pages/Features.jsx'
 import AgenticWorkflow from './pages/AgenticWorkflow.jsx'
+import TokenVisualizer from './pages/TokenVisualizer.jsx'
 
 function App() {
   useScrollToTop()
@@ -16,6 +17,7 @@ function App() {
       <Route path="/glossary" element={<Glossary />} />
       <Route path="/features" element={<Features />} />
       <Route path="/agentic-workflow" element={<AgenticWorkflow />} />
+      <Route path="/token-visualizer" element={<TokenVisualizer />} />
     </Routes>
   )
 }
