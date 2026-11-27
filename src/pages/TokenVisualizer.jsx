@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import BackToTop from '../components/BackToTop'
 import { useTokenize } from '../hooks/useTokenize'
 import { EXAMPLE_TEXTS } from '../data/examples'
+import TextToBytes from '../components/TextToBytes'
 
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
@@ -194,30 +195,15 @@ export default function TokenVisualizer() {
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Visualization Steps</h2>
-              {result ? (
-                <div className="flex flex-col gap-3">
-                  <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
-                    ✓ Analysis ready ({result.tokens.length} tokens, {result.pieces.length} pre-tokens)
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 font-mono text-xs">
-                    {result.tokens.map((tok, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
-                      >
-                        {tok.text || `[id:${tok.id}]`}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ) : (
+            {!result && (
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {text ? 'Waiting for result...' : 'Enter some text on the left to see the step-by-step tokenization process.'}
+                  {text ? 'Waiting for result…' : 'Enter some text on the left to see the step-by-step tokenization process.'}
                 </p>
-              )}
-            </div>
+              </div>
+            )}
+
+            {result && <TextToBytes result={result} />}
 
             {result && result.comparison && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
