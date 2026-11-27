@@ -11,6 +11,9 @@ export default function TokenVisualizer() {
   const [examples, setExamples] = useState(EXAMPLE_TEXTS)
   const { result, loading, error } = useTokenize(text, encoding)
   const encodingInfo = encodings.find((e) => e.id === encoding)
+  const comparisonCounts = result ? result.comparison.map((c) => c.count) : []
+  const cheapestCount = comparisonCounts.length ? Math.min(...comparisonCounts) : 0
+  const countsDiffer = comparisonCounts.length ? cheapestCount !== Math.max(...comparisonCounts) : false
 
   useEffect(() => {
     fetch('/api/encodings')
@@ -162,6 +165,31 @@ export default function TokenVisualizer() {
                   )}
                 </div>
               )}
+
+              {encodings.length > 0 && (
+                <details className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 p-3">
+                  <summary className="cursor-pointer list-none text-[11px] font-semibold tracking-wider text-gray-500 dark:text-gray-400 uppercase select-none group-open:mb-2">
+                    What is a vocabulary?
+                    <span className="float-right font-normal normal-case group-open:hidden">show</span>
+                    <span className="float-right hidden font-normal normal-case group-open:inline">hide</span>
+                  </summary>
+                  <div className="space-y-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                    <p>
+                      A vocabulary is the model's dictionary: the set of byte sequences it knows, each one
+                      <em> ranked</em> by how often it appeared in the training data. The tokenizer consults it
+                      twice — once to decide where to cut your text into pre-tokens, and again to decide which
+                      byte pairs to merge into a single token.
+                    </p>
+                    <p>
+                      A bigger dictionary means more of your text fits into fewer tokens. That is the only
+                      reason the same sentence can cost 12 tokens on one model and 9 on another.
+                    </p>
+                    <p className="text-gray-400 dark:text-gray-500">
+                      The six options are compared on the right, and the one in use is listed above.
+                    </p>
+                  </div>
+                </details>
+              )}
             </div>
           </div>
 
@@ -190,6 +218,67 @@ export default function TokenVisualizer() {
                 </p>
               )}
             </div>
+
+            {result && result.comparison && (
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+                <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">The six vocabularies</h2>
+                <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                  Each one is a different dictionary with a different pre-tokenisation pattern. The token count
+                  for <em>your</em> text is shown for each — click any row to switch to it.
+                </p>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full min-w-[34rem] text-sm">
+                    <thead>
+                      <tr className="text-left text-[11px] tracking-wider text-gray-500 dark:text-gray-400 uppercase">
+                        <th className="py-1 pr-3 font-semibold">Vocabulary</th>
+                        <th className="py-1 pr-3 text-right font-semibold">Entries</th>
+                        <th className="py-1 pr-3 text-right font-semibold">This text</th>
+                        <th className="py-1 font-semibold">Used by</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {result.comparison.map((c) => {
+                        const active = c.id === result.encoding
+                        const isCheapest = countsDiffer && c.count === cheapestCount
+                        return (
+                          <tr
+                            key={c.id}
+                            className={`border-t border-gray-100 dark:border-gray-800 ${active ? 'bg-blue-50/60 dark:bg-blue-950/40' : ''}`}
+                          >
+                            <td className="py-2 pr-3">
+                              <button
+                                type="button"
+                                onClick={() => setEncoding(c.id)}
+                                title={`Switch to ${c.label}`}
+                                className={`font-mono text-[12px] transition-colors cursor-pointer ${
+                                  active
+                                    ? 'font-semibold text-blue-700 dark:text-blue-300'
+                                    : 'text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400'
+                                }`}
+                              >
+                                {c.label}
+                              </button>
+                            </td>
+                            <td className="py-2 pr-3 text-right text-[11px] tabular-nums text-gray-500 dark:text-gray-400">
+                              {c.vocabSize.toLocaleString('en-US')}
+                            </td>
+                            <td className={`py-2 pr-3 text-right text-[11px] tabular-nums ${active ? 'font-semibold text-blue-700 dark:text-blue-300' : 'text-gray-600 dark:text-gray-400'}`}>
+                              {c.count.toLocaleString('en-US')}
+                              {isCheapest && (
+                                <span className="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">cheapest</span>
+                              )}
+                            </td>
+                            <td className="py-2 text-[11px] leading-snug text-gray-500 dark:text-gray-400">
+                              {c.usedBy}
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
