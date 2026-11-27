@@ -7,8 +7,10 @@ import { EXAMPLE_TEXTS } from '../data/examples'
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
   const [encoding, setEncoding] = useState('o200k_base')
+  const [encodings, setEncodings] = useState([])
   const [examples, setExamples] = useState(EXAMPLE_TEXTS)
   const { result, loading, error } = useTokenize(text, encoding)
+  const encodingInfo = encodings.find((e) => e.id === encoding)
 
   useEffect(() => {
     fetch('/api/encodings')
@@ -19,6 +21,9 @@ export default function TokenVisualizer() {
       .then((data) => {
         if (data.examples && data.examples.length > 0) {
           setExamples(data.examples)
+        }
+        if (data.encodings && data.encodings.length > 0) {
+          setEncodings(data.encodings)
         }
       })
       .catch((err) => {
@@ -130,6 +135,31 @@ export default function TokenVisualizer() {
               {error && (
                 <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-xs text-red-600 dark:text-red-400">
                   {error}
+                </div>
+              )}
+
+              {encodings.length > 0 && (
+                <div className="flex flex-col gap-2 pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <label htmlFor="encoding-select" className="text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">
+                    Vocabulary
+                  </label>
+                  <select
+                    id="encoding-select"
+                    value={encoding}
+                    onChange={(e) => setEncoding(e.target.value)}
+                    className="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 text-gray-900 dark:text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 cursor-pointer"
+                  >
+                    {encodings.map((enc) => (
+                      <option key={enc.id} value={enc.id}>
+                        {enc.label} — {enc.usedBy.split(',')[0]}
+                      </option>
+                    ))}
+                  </select>
+                  {encodingInfo && (
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Used by: {encodingInfo.usedBy}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
