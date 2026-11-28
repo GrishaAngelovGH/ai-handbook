@@ -1,6 +1,5 @@
 import express from "express";
 import { analyze, getEncoding, SUPPORTED_ENCODINGS, ENCODING_INFO } from "./tokenizer.js";
-import { EXAMPLE_TEXTS } from "./examples.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -35,7 +34,6 @@ app.get("/api/health", (_req, res) => {
 app.get("/api/encodings", (_req, res) => {
   res.json({
     encodings: SUPPORTED_ENCODINGS.map((id) => ({ id, ...ENCODING_INFO[id] })),
-    examples: EXAMPLE_TEXTS,
   });
 });
 

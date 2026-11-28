@@ -24,9 +24,6 @@ export default function TokenVisualizer() {
         return res.json()
       })
       .then((data) => {
-        if (data.examples && data.examples.length > 0) {
-          setExamples(data.examples)
-        }
         if (data.encodings && data.encodings.length > 0) {
           setEncodings(data.encodings)
         }
