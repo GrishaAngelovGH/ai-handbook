@@ -8,6 +8,7 @@ import { EXAMPLE_TEXTS } from '../data/examples'
 import TextToBytes from '../components/TextToBytes'
 import PreTokenizer from '../components/PreTokenizer'
 import MergeTrace from '../components/MergeTrace'
+import TokenIds from '../components/TokenIds'
 
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
@@ -195,6 +196,8 @@ export default function TokenVisualizer() {
             {result && <PreTokenizer result={result} />}
 
             {result && <MergeTrace result={result} />}
+
+            {result && <TokenIds result={result} />}
 
             {result && result.comparison && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
