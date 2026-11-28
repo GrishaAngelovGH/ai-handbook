@@ -83,6 +83,14 @@ export default function StoryMode() {
   return (
     <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-12 md:py-16 w-full">
+        <div className="flex mb-8">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-600 dark:bg-blue-500 text-white transition-all text-sm font-medium hover:bg-blue-700 dark:hover:bg-blue-600"
+          >
+            ← Back to home
+          </Link>
+        </div>
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
             Story Mode
