@@ -98,7 +98,7 @@ export default function TokenIds({ result }) {
         key={t.index}
         type="button"
         onClick={() => setSelectedToken(t.index)}
-        className={`inline-flex items-center gap-1 px-2 py-1 rounded border text-xs font-mono max-w-[9rem] cursor-pointer hover:opacity-80 ${rar.chip}`}
+        className={`inline-flex items-center gap-1 px-2 py-1 rounded border text-xs font-mono max-w-36 cursor-pointer hover:opacity-80 ${rar.chip}`}
         title={`id ${t.id}`}
       >
         <span className="truncate">{visible(t.text)}</span>
@@ -221,6 +221,18 @@ export default function TokenIds({ result }) {
               {ids}
             </code>
           </div>
+
+          {/* Verification badge */}
+          {result.matchesReference === true && (
+            <p className="mt-3 text-xs text-emerald-700 dark:text-emerald-400">
+              ✓ Verified: this list is byte-for-byte identical to the official <code className="font-mono">tiktoken</code> encoder.
+            </p>
+          )}
+          {result.matchesReference === false && (
+            <p className="mt-3 text-xs text-amber-700 dark:text-amber-400">
+              ⚠ This list differs from the reference encoder (an unusual edge case in the pre-tokeniser regex).
+            </p>
+          )}
 
           {/* Insights */}
           <div className="mt-5 border-t border-gray-200 dark:border-gray-700 pt-4">

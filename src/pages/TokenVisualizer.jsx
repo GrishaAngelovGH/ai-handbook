@@ -184,10 +184,22 @@ export default function TokenVisualizer() {
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-6">
-            {!result && (
+            {!result && !tokenizeError && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   {text ? 'Waiting for result…' : 'Enter some text on the left to see the step-by-step tokenization process.'}
+                </p>
+              </div>
+            )}
+
+            {tokenizeError && (
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">API unavailable</h3>
+                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                  The tokenization server is not responding. The rest of the handbook continues to work.
+                </p>
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Error: {tokenizeError}
                 </p>
               </div>
             )}
