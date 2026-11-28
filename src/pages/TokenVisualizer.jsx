@@ -4,6 +4,7 @@ import BackToTop from '../components/BackToTop'
 import { useTokenize } from '../hooks/useTokenize'
 import { EXAMPLE_TEXTS } from '../data/examples'
 import TextToBytes from '../components/TextToBytes'
+import PreTokenizer from '../components/PreTokenizer'
 
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
@@ -203,6 +204,8 @@ export default function TokenVisualizer() {
             )}
 
             {result && <TextToBytes result={result} />}
+
+            {result && <PreTokenizer result={result} />}
 
             {result && result.comparison && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
