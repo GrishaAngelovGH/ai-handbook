@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { fetchEncodings } from '../api/encodings'
 import BackToTop from '../components/BackToTop'
 import { useTokenize } from '../hooks/useTokenize'
 import { EXAMPLE_TEXTS } from '../data/examples'
@@ -9,30 +11,17 @@ import PreTokenizer from '../components/PreTokenizer'
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
   const [encoding, setEncoding] = useState('o200k_base')
-  const [encodings, setEncodings] = useState([])
-  const [examples, setExamples] = useState(EXAMPLE_TEXTS)
-  const { result, loading, error } = useTokenize(text, encoding)
+  const [examples] = useState(EXAMPLE_TEXTS)
+  const { data } = useQuery({
+    queryKey: ['encodings'],
+    queryFn: fetchEncodings,
+  })
+  const encodings = data?.encodings ?? []
+  const { result, loading, error: tokenizeError } = useTokenize(text, encoding)
   const encodingInfo = encodings.find((e) => e.id === encoding)
   const comparisonCounts = result ? result.comparison.map((c) => c.count) : []
   const cheapestCount = comparisonCounts.length ? Math.min(...comparisonCounts) : 0
   const countsDiffer = comparisonCounts.length ? cheapestCount !== Math.max(...comparisonCounts) : false
-
-  useEffect(() => {
-    fetch('/api/encodings')
-      .then((res) => {
-        if (!res.ok) throw new Error('API unavailable')
-        return res.json()
-      })
-      .then((data) => {
-        if (data.encodings && data.encodings.length > 0) {
-          setEncodings(data.encodings)
-        }
-      })
-      .catch((err) => {
-        // Fallback to local examples if server is starting or restarting
-        console.warn('API encodings fetch failed, using local presets:', err)
-      })
-  }, [])
 
   const handleKeyDown = (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -133,9 +122,9 @@ export default function TokenVisualizer() {
                 </div>
               )}
 
-              {error && (
+              {tokenizeError && (
                 <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-xs text-red-600 dark:text-red-400">
-                  {error}
+                  {tokenizeError}
                 </div>
               )}
 
