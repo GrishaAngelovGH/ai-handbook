@@ -9,6 +9,7 @@ import TextToBytes from '../components/TextToBytes'
 import PreTokenizer from '../components/PreTokenizer'
 import MergeTrace from '../components/MergeTrace'
 import TokenIds from '../components/TokenIds'
+import SummaryStrip from '../components/SummaryStrip'
 
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
@@ -190,6 +191,8 @@ export default function TokenVisualizer() {
                 </p>
               </div>
             )}
+
+            {result && <SummaryStrip result={result} />}
 
             {result && <TextToBytes result={result} />}
 
