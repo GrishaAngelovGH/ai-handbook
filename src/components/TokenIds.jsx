@@ -13,6 +13,70 @@ function hexToBytes(hex) {
   return hex.split(' ').filter(Boolean).map((b) => parseInt(b, 16))
 }
 
+function buildInsights(result) {
+  const out = []
+  const s = result.stats
+
+  // Group tokens by piece index
+  const byPiece = new Map()
+  for (const token of result.tokens) {
+    if (token.pieceIndex < 0) continue
+    if (!byPiece.has(token.pieceIndex)) byPiece.set(token.pieceIndex, [])
+    byPiece.get(token.pieceIndex).push(token)
+  }
+
+  // Overall stats
+  out.push(
+    `Your ${s.characters.toLocaleString('en-US')} characters become ${s.tokens.toLocaleString('en-US')} tokens – about ${s.charsPerToken} characters per token.`
+  )
+
+  // Word that needed most tokens
+  const split = result.pieces.filter((p) => p.tokenIds.length > 1)
+  if (split.length) {
+    const worst = split.reduce((a, b) => (b.tokenIds.length > a.tokenIds.length ? b : a))
+    const texts = (byPiece.get(worst.index) ?? []).map((t) => t.text)
+    out.push(
+      `${visible(worst.text)} needed the most tokens of any word here — ${worst.tokenIds.length} (${texts.join(' + ')}), because that exact sequence isn't in the vocabulary.`
+    )
+  } else {
+    out.push('Every word in this text was already a single token — the vocabulary covers it perfectly.')
+  }
+
+  // Leading space effect
+  const glued = result.pieces.filter((p) => p.text.startsWith(' ') && p.text.trim() !== '')
+  if (glued.length) {
+    out.push(
+      `${glued.length} of the ${s.pieces.toLocaleString('en-US')} pre-tokens start with a space, and that space is part of the token — so " word" and "word" are different tokens.`
+    )
+  }
+
+  // Rare tokens
+  const rare = result.tokens.filter((t) => !t.special && t.id / s.vocabSize > 0.8)
+  if (rare.length) {
+    out.push(
+      `${rare.length} token${rare.length === 1 ? ' is' : 's are'} very rare in the training data (high ids), which usually means unusual words, names or non-English scripts.`
+    )
+  }
+
+  // Special tokens
+  const special = result.tokens.filter((t) => t.special)
+  if (special.length) {
+    out.push(
+      `This text contains ${special.length} special token${special.length === 1 ? '' : 's'} (${special.map((t) => `<code class="font-mono">${visible(t.text)}</code>`).join(', ')}). These are control markers, not text — they take one token each no matter how long they look.`
+    )
+  }
+
+  // Vocabulary comparison
+  const best = result.comparison.reduce((a, b) => (b.count < a.count ? b : a))
+  if (best.id !== result.encoding) {
+    out.push(
+      `The same text needs only ${best.count.toLocaleString('en-US')} tokens in the ${best.label} vocabulary, against ${s.tokens.toLocaleString('en-US')} here — different vocabularies split the same text differently.`
+    )
+  }
+
+  return out
+}
+
 export default function TokenIds({ result }) {
   const { tokens, stats, pieces } = result
   const [tokenLimit, setTokenLimit] = useState(400)
@@ -156,6 +220,19 @@ export default function TokenIds({ result }) {
             <code className="block overflow-x-auto text-[11px] leading-relaxed font-mono text-emerald-700 dark:text-emerald-300">
               {ids}
             </code>
+          </div>
+
+          {/* Insights */}
+          <div className="mt-5 border-t border-gray-200 dark:border-gray-700 pt-4">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">What this text tells us</h3>
+            <ul className="mt-2 space-y-2">
+              {buildInsights(result).map((insight, idx) => (
+                <li key={idx} className="flex gap-2 text-sm text-gray-600 dark:text-gray-400">
+                  <span className="text-blue-600 dark:text-blue-400">▸</span>
+                  <span dangerouslySetInnerHTML={{ __html: insight }} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
