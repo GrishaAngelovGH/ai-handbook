@@ -81,7 +81,7 @@ export default function StoryMode() {
   const buttonLabel = anyComplete ? 'Continue' : 'Begin'
 
   return (
-    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-12 md:py-16 w-full">
         <div className="flex mb-8">
           <Link
@@ -135,7 +135,7 @@ export default function StoryMode() {
                     setProgressTick((t) => t + 1)
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${'border-red-200 bg-white text-red-600 hover:bg-red-50 dark:border-red-800/50 dark:bg-gray-900 dark:text-red-400 dark:hover:bg-red-950/20'}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${'border-red-200 bg-white text-red-600 hover:bg-red-50 dark:border-red-800/50 dark:bg-gray-800 dark:text-red-400 dark:hover:bg-red-950/20'}`}
               >
                 <TrashIcon />
                 Clear all progress
@@ -154,7 +154,7 @@ export default function StoryMode() {
                   key={topicItem.id}
                   className={`flex flex-col justify-between items-center h-full rounded-xl border p-4 ${completed
                     ? 'border-emerald-300/80 border-l-4 border-l-emerald-500 bg-emerald-50/70 dark:border-emerald-800/70 dark:border-l-emerald-500 dark:bg-emerald-950/20'
-                    : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900'
+                    : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800'
                     }`}
                 >
                   <span className="block text-sm font-semibold leading-snug text-center text-gray-900 dark:text-white min-h-11">

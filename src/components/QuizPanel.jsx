@@ -333,7 +333,7 @@ export default function QuizPanel({
       {open && (
         <div
           id={panelId}
-          className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-900 md:p-6"
+          className="mt-3 rounded-3xl border border-gray-200/60 bg-white p-5 shadow-md dark:border-gray-800/60 dark:bg-gray-800 md:p-6"
         >
           <QuizAttempt
             quiz={quiz}

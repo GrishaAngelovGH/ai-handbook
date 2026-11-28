@@ -6,7 +6,7 @@ export default function Card({ className, progress, children }) {
         overflow-hidden
         rounded-3xl
         border border-gray-200/60 dark:border-gray-800/60
-        bg-white dark:bg-gray-900
+        bg-white dark:bg-gray-800
         p-5
         shadow-md
         ${className || ''}

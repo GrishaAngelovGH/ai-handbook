@@ -26,7 +26,7 @@ export default function SummaryStrip({ result }) {
   })
 
   return (
-    <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+    <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <div className="flex items-baseline gap-2">
           <span className="text-4xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">

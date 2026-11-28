@@ -142,7 +142,7 @@ export default function Features() {
   }, [canAdvance, openQuizWithHint])
 
   return (
-    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center w-full">
         <TopicHeader
           topicIndex={index}
@@ -237,7 +237,7 @@ export default function Features() {
               onClick={handleBackdropClick}
             />
             <div
-              className="relative w-full max-w-md max-h-[90vh] bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-2xl p-6 mx-4"
+              className="relative w-full max-w-md max-h-[90vh] bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-2xl p-6 mx-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-center mb-6">

@@ -144,9 +144,9 @@ export default function TopicHeader({
   else if (!hasVoice) listenTitle = 'No English speech voice is available in this browser'
 
   return (
-    <div className="w-full max-w-3xl mb-5 rounded-2xl border border-gray-200/80 dark:border-gray-800/80 bg-white dark:bg-gray-900 shadow-xs transition-colors overflow-hidden">
+    <div className="w-full max-w-3xl mb-5 rounded-2xl border border-gray-200/80 dark:border-gray-800/80 bg-white dark:bg-gray-800 shadow-xs transition-colors overflow-hidden">
       {/* Top tier: Topic navigation status & Topic Finder */}
-      <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900">
+      <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-800">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
@@ -165,7 +165,7 @@ export default function TopicHeader({
         >
           <SearchIcon className="h-3.5 w-3.5 text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300 transition-colors" />
           <span>Find topic</span>
-          <kbd className="hidden sm:inline-block text-[10px] font-mono text-gray-400 dark:text-gray-400 bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 px-1.5 py-0.5 rounded shadow-2xs">
+          <kbd className="hidden sm:inline-block text-[10px] font-mono text-gray-400 dark:text-gray-400 bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80 px-1.5 py-0.5 rounded shadow-2xs">
             Ctrl+F
           </kbd>
         </button>
@@ -175,7 +175,7 @@ export default function TopicHeader({
       <div className="h-px w-full bg-gray-100 dark:bg-gray-800/80" />
 
       {/* Bottom tier: Unified audio reading toolbar */}
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-gray-50/60 dark:bg-gray-950/40">
+      <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-gray-50/60 dark:bg-gray-900/40">
         <button
           type="button"
           onClick={togglePlayback}

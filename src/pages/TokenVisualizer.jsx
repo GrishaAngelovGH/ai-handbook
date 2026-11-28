@@ -41,7 +41,7 @@ export default function TokenVisualizer() {
   }
 
   return (
-    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col">
         <div className="w-full flex items-center justify-between gap-4 mb-8">
           <div>
@@ -63,7 +63,7 @@ export default function TokenVisualizer() {
         {/* Two-column layout: Input on the left, steps on the right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
-            <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col gap-4">
+            <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col gap-4">
               {/* Examples row */}
               {examples.length > 0 && (
                 <div className="flex flex-col gap-2">
@@ -185,7 +185,7 @@ export default function TokenVisualizer() {
 
           <div className="lg:col-span-7 flex flex-col gap-6">
             {!result && !tokenizeError && (
-              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   {text ? 'Waiting for result…' : 'Enter some text on the left to see the step-by-step tokenization process.'}
                 </p>
@@ -193,7 +193,7 @@ export default function TokenVisualizer() {
             )}
 
             {tokenizeError && (
-              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">API unavailable</h3>
                 <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                   The tokenization server is not responding. The rest of the handbook continues to work.
@@ -215,7 +215,7 @@ export default function TokenVisualizer() {
             {result && <TokenIds result={result} />}
 
             {result && result.comparison && (
-              <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xs">
+              <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">The six vocabularies</h2>
                 <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                   Each one is a different dictionary with a different pre-tokenisation pattern. The token count

@@ -35,11 +35,11 @@ export default function Glossary() {
   }, [])
 
   return (
-    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-7xl mx-auto px-6 py-8 md:py-16 flex flex-col">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 dark:from-white via-gray-800 dark:via-gray-800 to-gray-600 dark:to-gray-400 mb-6 leading-tight">
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 via-gray-800 to-gray-600 dark:bg-none dark:text-white mb-6 leading-tight">
             AI Agent Glossary
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto">
@@ -86,7 +86,7 @@ export default function Glossary() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search terms, definitions, categories…"
-              className="w-full pl-10 pr-4 py-3.5 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 dark:focus:border-blue-400 outline-none transition-all shadow-sm"
+              className="w-full pl-10 pr-4 py-3.5 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 dark:focus:border-blue-400 outline-none transition-all shadow-sm"
             />
             {search && (
               <button
@@ -152,7 +152,7 @@ export default function Glossary() {
         <div className="grid grid-cols-1 gap-5 md:gap-6">
           {filteredTerms.length === 0 ? (
             <div
-              className="col-span-full flex flex-col items-center justify-center py-24 text-center rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-900/50"
+              className="col-span-full flex flex-col items-center justify-center py-24 text-center rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50"
             >
               <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-4 text-gray-400 dark:text-gray-500">
                 <svg
@@ -203,7 +203,7 @@ function GlossaryCard({ term, searchQuery }) {
 
   return (
     <article
-      className="group relative flex flex-col rounded-3xl border border-gray-200/70 dark:border-gray-800/60 bg-white dark:bg-gray-900 p-6 shadow-sm hover:shadow-lg transition-all duration-200 cursor-default"
+      className="group relative flex flex-col rounded-3xl border border-gray-200/70 dark:border-gray-800/60 bg-white dark:bg-gray-800 p-6 shadow-sm hover:shadow-lg transition-all duration-200 cursor-default"
     >
       {/* Category accent */}
       <div className={`absolute top-0 left-0 right-0 h-1 ${categoryColor} opacity-90`} />

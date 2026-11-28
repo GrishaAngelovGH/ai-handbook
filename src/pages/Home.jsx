@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 
 export default function Home() {
   return (
-    <section className="min-h-screen flex flex-col justify-center bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col justify-center bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-6 md:py-8 w-full">
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 dark:from-white via-gray-800 dark:via-gray-800 to-gray-600 dark:to-gray-400 mb-3 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-b from-gray-900 via-gray-800 to-gray-600 dark:bg-none dark:text-white mb-3 leading-tight">
             Introduction to AI Agents
           </h1>
           <h2 className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-4 font-light max-w-xl mx-auto leading-relaxed">
@@ -47,27 +47,27 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-6 grid gap-3 grid-cols-1 md:grid-cols-2 text-left">
-            <div className="rounded-xl border border-purple-200 dark:border-purple-800 bg-white dark:bg-gray-900 p-4">
+            <div className="rounded-xl border border-purple-200 dark:border-purple-800 bg-white dark:bg-gray-800 p-4">
               <h3 className="font-semibold text-purple-700 dark:text-purple-300 mb-1">Story Mode</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 A step-by-step story that builds the ideas in order, from the first
                 prompt to a working project.
               </p>
             </div>
-            <div className="rounded-xl border border-orange-300 dark:border-orange-700 bg-white dark:bg-gray-900 p-4">
+            <div className="rounded-xl border border-orange-300 dark:border-orange-700 bg-white dark:bg-gray-800 p-4">
               <h3 className="font-semibold text-orange-700 dark:text-orange-300 mb-1">Agentic Workflow</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 A practical walkthrough of the core process: the stages, and the files you create
                 at each one.
               </p>
             </div>
-            <div className="rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-gray-900 p-4">
+            <div className="rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-gray-800 p-4">
               <h3 className="font-semibold text-blue-700 dark:text-blue-300 mb-1">Glossary</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 Plain-language definitions of the terms used in the guide.
               </p>
             </div>
-            <div className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-gray-900 p-4">
+            <div className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-gray-800 p-4">
               <h3 className="font-semibold text-emerald-700 dark:text-emerald-300 mb-1">Token Visualizer</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 An interactive look at how text becomes tokens, byte by byte and merge by merge.

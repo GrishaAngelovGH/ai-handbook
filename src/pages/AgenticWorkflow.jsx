@@ -13,7 +13,7 @@ export default function AgenticWorkflow() {
   const markdownContent = Object.values(content)[0] || ''
 
   return (
-    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
+    <section className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors cursor-default">
       <main className="max-w-5xl mx-auto px-6 py-8 md:py-10 flex flex-col items-center">
         <div className="w-full max-w-3xl flex items-center gap-3 mb-8">
           <Link

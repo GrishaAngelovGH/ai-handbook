@@ -53,7 +53,7 @@ function QuizQuestion({ term, options, selectedOption, feedback, currentIndex, t
 
   return (
     <article
-      className="flex-1 rounded-2xl border border-white/30 dark:border-white/10 bg-white/90 dark:bg-gray-900/95 backdrop-blur-md shadow-2xl p-6 md:p-10 text-gray-900 dark:text-gray-100"
+      className="flex-1 rounded-2xl border border-white/30 dark:border-white/10 bg-white/90 dark:bg-gray-800/95 backdrop-blur-md shadow-2xl p-6 md:p-10 text-gray-900 dark:text-gray-100"
     >
       <div className="mb-6 flex items-center justify-between">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/30 dark:border-white/10 bg-white/20 dark:bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
@@ -110,7 +110,7 @@ function QuizResult({ score, total, percent, onRestart, onClose }) {
 
   return (
     <article
-      className="flex-1 flex flex-col items-center justify-center rounded-2xl border border-white/30 dark:border-white/10 bg-white/90 dark:bg-gray-900/95 backdrop-blur-md shadow-2xl p-8 md:p-12 text-center text-gray-900 dark:text-gray-100"
+      className="flex-1 flex flex-col items-center justify-center rounded-2xl border border-white/30 dark:border-white/10 bg-white/90 dark:bg-gray-800/95 backdrop-blur-md shadow-2xl p-8 md:p-12 text-center text-gray-900 dark:text-gray-100"
     >
       <div className="mb-6">
         <span className="text-6xl font-bold text-transparent bg-clip-text bg-linear-to-r from-purple-600 via-blue-500 to-pink-500 dark:from-purple-400 dark:via-blue-400 dark:to-pink-400">
@@ -303,7 +303,7 @@ export default function GlossaryQuiz({ open = false, onClose }) {
       </div>
 
       <div
-        className="relative z-10 w-full max-w-4xl rounded-3xl border border-white/30 dark:border-white/10 bg-white/20 dark:bg-gray-900/80 backdrop-blur-lg shadow-2xl p-6 md:p-10 transition-all"
+        className="relative z-10 w-full max-w-4xl rounded-3xl border border-white/30 dark:border-white/10 bg-white/20 dark:bg-gray-800/80 backdrop-blur-lg shadow-2xl p-6 md:p-10 transition-all"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex justify-between items-start mb-8">
