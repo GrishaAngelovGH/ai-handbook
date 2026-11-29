@@ -1,5 +1,5 @@
 import express from "express";
-import { analyze, getEncoding, SUPPORTED_ENCODINGS, ENCODING_INFO, compareEncodings } from "./tokenizer.js";
+import { analyze, SUPPORTED_ENCODINGS, ENCODING_INFO, compareEncodings } from "./tokenizer.js";
 
 const app = express();
 const port = process.env.PORT || 3000;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { fetchTokenize } from '../api/tokenize'
 
 /**
@@ -20,8 +20,10 @@ export function useTokenize(text, encoding) {
 
   return useQuery({
     queryKey: ['tokenize', debouncedText, debouncedEncoding],
-    queryFn: () => fetchTokenize(debouncedText, debouncedEncoding),
+    queryFn: ({ signal }) => fetchTokenize(debouncedText, debouncedEncoding, signal),
     enabled: Boolean(debouncedText && debouncedText.trim()),
+    placeholderData: keepPreviousData,
+    retry: false,
     staleTime: 0,
   })
 }

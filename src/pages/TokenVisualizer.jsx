@@ -14,13 +14,13 @@ import SummaryStrip from '../components/SummaryStrip'
 export default function TokenVisualizer() {
   const [text, setText] = useState(EXAMPLE_TEXTS[0].text)
   const [encoding, setEncoding] = useState('o200k_base')
-  const [examples] = useState(EXAMPLE_TEXTS)
   const { data } = useQuery({
     queryKey: ['encodings'],
     queryFn: fetchEncodings,
   })
   const encodings = data?.encodings ?? []
-  const { data: result, isLoading: loading, error: tokenizeError } = useTokenize(text, encoding)
+  const { data: tokenizeData, isFetching: loading, error: tokenizeError } = useTokenize(text, encoding)
+  const result = (text.trim() && !tokenizeError) ? tokenizeData : null
   const encodingInfo = encodings.find((e) => e.id === encoding)
   const comparisonCounts = result ? result.comparison.map((c) => c.count) : []
   const cheapestCount = comparisonCounts.length ? Math.min(...comparisonCounts) : 0
@@ -65,28 +65,26 @@ export default function TokenVisualizer() {
           <div className="lg:col-span-5 lg:sticky lg:top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
             <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col gap-4">
               {/* Examples row */}
-              {examples.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                    Examples
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {examples.map((ex, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => handleSelectExample(ex.text)}
-                        className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${text === ex.text
-                            ? 'bg-blue-50 border-blue-300 text-blue-700 dark:bg-blue-950/60 dark:border-blue-700 dark:text-blue-300 font-medium'
-                            : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-gray-300 dark:bg-gray-800/60 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'
-                          }`}
-                      >
-                        {ex.label}
-                      </button>
-                    ))}
-                  </div>
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  Examples
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {EXAMPLE_TEXTS.map((ex) => (
+                    <button
+                      key={ex.label}
+                      type="button"
+                      onClick={() => handleSelectExample(ex.text)}
+                      className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${text === ex.text
+                        ? 'bg-blue-50 border-blue-300 text-blue-700 dark:bg-blue-950/60 dark:border-blue-700 dark:text-blue-300 font-medium'
+                        : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-gray-300 dark:bg-gray-800/60 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'
+                        }`}
+                    >
+                      {ex.label}
+                    </button>
+                  ))}
                 </div>
-              )}
+              </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
                 <label htmlFor="token-input" className="text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">
@@ -127,7 +125,7 @@ export default function TokenVisualizer() {
 
               {tokenizeError && (
                 <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-xs text-red-600 dark:text-red-400">
-                  {tokenizeError}
+                  {tokenizeError?.message}
                 </div>
               )}
 
@@ -187,20 +185,26 @@ export default function TokenVisualizer() {
             {!result && !tokenizeError && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {text ? 'Waiting for result…' : 'Enter some text on the left to see the step-by-step tokenization process.'}
+                  {text.trim() ? 'Waiting for result…' : 'Enter some text on the left to see the step-by-step tokenization process.'}
                 </p>
               </div>
             )}
 
             {tokenizeError && (
               <div className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-800 shadow-xs">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">API unavailable</h3>
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Tokenization failed</h3>
                 <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                  The tokenization server is not responding. The rest of the handbook continues to work.
+                  The result could not be computed. The rest of the handbook continues to work.
                 </p>
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                  Error: {tokenizeError}
+                  Error: {tokenizeError?.message}
                 </p>
+              </div>
+            )}
+
+            {result?.truncated && (
+              <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300">
+                Your text has {result.originalLength.toLocaleString('en-US')} characters. Only the first 10,000 are tokenized.
               </div>
             )}
 
@@ -246,8 +250,8 @@ export default function TokenVisualizer() {
                                 onClick={() => setEncoding(c.id)}
                                 title={`Switch to ${c.label}`}
                                 className={`font-mono text-[12px] transition-colors cursor-pointer ${active
-                                    ? 'font-semibold text-blue-700 dark:text-blue-300'
-                                    : 'text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400'
+                                  ? 'font-semibold text-blue-700 dark:text-blue-300'
+                                  : 'text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400'
                                   }`}
                               >
                                 {c.label}
