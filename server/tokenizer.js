@@ -435,3 +435,25 @@ export function analyze(text, encodingName, options = {}) {
     matchesReference,
   };
 }
+
+/**
+ * Token counts for every supported vocabulary – used for the comparison bar.
+ */
+export function compareEncodings(text) {
+  return SUPPORTED_ENCODINGS.map((id) => {
+    const enc = getEncoding(id);
+    let count = 0;
+    try {
+      count = enc.wasm.encode(text, "all", "all").length;
+    } catch {
+      count = enc.wasm.encode_ordinary(text).length;
+    }
+    return {
+      id,
+      label: ENCODING_INFO[id].label,
+      count,
+      usedBy: ENCODING_INFO[id].usedBy,
+      vocabSize: ENCODING_INFO[id].vocabSize,
+    };
+  });
+}

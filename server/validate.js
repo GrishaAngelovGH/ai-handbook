@@ -4,7 +4,7 @@
  *
  *   node server/validate.js
  */
-import { analyze, getEncoding, SUPPORTED_ENCODINGS } from "./tokenizer.js";
+import { analyze, getEncoding, SUPPORTED_ENCODINGS, compareEncodings } from "./tokenizer.js";
 
 const SAMPLES = [
   "",
@@ -86,6 +86,18 @@ for (const encName of SUPPORTED_ENCODINGS) {
     }
   }
   console.log(`${encName}: done`);
+}
+
+for (const encName of SUPPORTED_ENCODINGS) {
+  const result = compareEncodings("Hello world!");
+  const entry = result.find((c) => c.id === encName);
+  const expected = Array.from(getEncoding(encName).wasm.encode("Hello world!", "all", "all")).length;
+
+  checks++;
+  if (!entry || entry.count !== expected) {
+    failures++;
+    console.error(`\nMISMATCH compareEncodings [${encName}] expected ${expected}, got ${entry?.count ?? "missing"}`);
+  }
 }
 
 console.log(`\n${checks - failures}/${checks} checks passed`);
