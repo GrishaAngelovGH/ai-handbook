@@ -18,17 +18,17 @@ export const SUPPORTED_ENCODINGS = [
 export const ENCODING_INFO = {
   o200k_base: {
     label: "o200k_base",
-    usedBy: "GPT-4o, GPT-4.1, o1, o3, o4-mini, GPT-4.5, GPT-5",
+    usedBy: "GPT-5, GPT-4.1, GPT-4o, o3 and other recent OpenAI models",
     vocabSize: 199_998,
   },
   cl100k_base: {
     label: "cl100k_base",
-    usedBy: "GPT-4 / GPT-4 Turbo, GPT-3.5-turbo, text-embedding-3",
+    usedBy: "GPT-4, GPT-3.5-turbo, text-embedding-3",
     vocabSize: 100_256,
   },
   p50k_base: {
     label: "p50k_base",
-    usedBy: "Codex, older GPT-3 models (text-davinci-003)",
+    usedBy: "Codex, text-davinci-003",
     vocabSize: 50_256,
   },
   p50k_edit: {
@@ -43,7 +43,7 @@ export const ENCODING_INFO = {
   },
   gpt2: {
     label: "gpt2",
-    usedBy: "GPT-2 / BERT era tokenizers",
+    usedBy: "GPT-2",
     vocabSize: 50_257,
   },
 };
@@ -252,7 +252,7 @@ export function bytePairEncode(bytes, ranks) {
   let parts = [];
   for (let i = 0; i < n; i++) parts.push({ start: i, len: 1 });
 
-  for (;;) {
+  while (true) {
     let bestIndex = -1;
     let bestId = Infinity;
 
@@ -376,13 +376,13 @@ export function analyze(text, encodingName, options = {}) {
         byteCount: bytes.length,
         rounds: detailed
           ? rounds.slice(0, maxRounds).map((r) => ({
-              round: r.round,
-              left: decodeBytes(r.left),
-              right: decodeBytes(r.right),
-              merged: decodeBytes(r.merged),
-              mergedHex: hexOf(r.merged),
-              id: r.id,
-            }))
+            round: r.round,
+            left: decodeBytes(r.left),
+            right: decodeBytes(r.right),
+            merged: decodeBytes(r.merged),
+            mergedHex: hexOf(r.merged),
+            id: r.id,
+          }))
           : [],
         roundsTruncated: rounds.length > maxRounds,
         roundsOmitted: !detailed,
