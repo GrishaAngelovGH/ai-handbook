@@ -20,7 +20,7 @@ export default function TokenVisualizer() {
     queryFn: fetchEncodings,
   })
   const encodings = data?.encodings ?? []
-  const { result, loading, error: tokenizeError } = useTokenize(text, encoding)
+  const { data: result, isLoading: loading, error: tokenizeError } = useTokenize(text, encoding)
   const encodingInfo = encodings.find((e) => e.id === encoding)
   const comparisonCounts = result ? result.comparison.map((c) => c.count) : []
   const cheapestCount = comparisonCounts.length ? Math.min(...comparisonCounts) : 0

@@ -1,58 +1,27 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { fetchTokenize } from '../api/tokenize'
 
 /**
- * Custom hook to debounce text tokenization and cancel in-flight requests.
+ * Custom hook to debounce text tokenization using React Query.
  */
 export function useTokenize(text, encoding) {
-  const [result, setResult] = useState(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const abortControllerRef = useRef(null)
+  const [debouncedText, setDebouncedText] = useState(text)
+  const [debouncedEncoding, setDebouncedEncoding] = useState(encoding)
 
   useEffect(() => {
-    if (!text.trim()) {
-      setResult(null)
-      setError(null)
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
-
-    const timer = setTimeout(async () => {
-      // Abort previous in-flight request if any
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort()
-      }
-
-      const controller = new AbortController()
-      abortControllerRef.current = controller
-
-      try {
-        const data = await fetchTokenize(text, encoding, controller.signal)
-        setResult(data)
-        setError(null)
-      } catch (err) {
-        if (err.name !== 'AbortError') {
-          console.error(err)
-          setError(err.message || 'Request failed')
-          setResult(null)
-        }
-      } finally {
-        if (abortControllerRef.current === controller) {
-          setLoading(false)
-        }
-      }
+    const timer = setTimeout(() => {
+      setDebouncedText(text)
+      setDebouncedEncoding(encoding)
     }, 220)
 
-    return () => {
-      clearTimeout(timer)
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort()
-      }
-    }
+    return () => clearTimeout(timer)
   }, [text, encoding])
 
-  return { result, loading, error }
+  return useQuery({
+    queryKey: ['tokenize', debouncedText, debouncedEncoding],
+    queryFn: () => fetchTokenize(debouncedText, debouncedEncoding),
+    enabled: Boolean(debouncedText && debouncedText.trim()),
+    staleTime: 0,
+  })
 }
